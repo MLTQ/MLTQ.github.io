@@ -3,8 +3,8 @@
 
 export default {
   name: 'MLTQ Archive',
-  homeTitle: 'Max Turnquist',
-  tagline: 'PROJECTS',
+  homeTitle: 'AZOA ONLINE',
+  tagline: '',
   about:
     'Parallel development of tricks and tools. Some things here are finished; ' +
     'some are technically alive.',

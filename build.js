@@ -343,7 +343,7 @@ ${filed ? `<div class="footband lilac"><h2>FILED UNDER</h2><p>${filed}</p></div>
 
 function shell({ title, description, depth = 0, canonical, body }) {
   const full = title === site.name
-    ? `${site.name} — ${site.tagline.toLowerCase()}`
+    ? `${site.homeTitle || site.name}${site.tagline ? ` — ${site.tagline.toLowerCase()}` : ''}`
     : `${title} — ${site.name}`
   const desc = strip(description || site.description)
   return `<!DOCTYPE html>
@@ -643,7 +643,7 @@ function buildIndex(posts) {
 <div>
 <div class="identity">
 <h1>${esc(site.homeTitle)}</h1>
-<p class="sub"><span class="sr-only">${esc(site.tagline)}</span>${[...site.tagline].map(letter => `<span aria-hidden="true">${esc(letter)}</span>`).join('')}</p>
+${site.tagline ? `<p class="sub"><span class="sr-only">${esc(site.tagline)}</span>${[...site.tagline].map(letter => `<span aria-hidden="true">${esc(letter)}</span>`).join('')}</p>` : ''}
 </div>
 <p class="about">${site.about}</p>
 ${genusNav(0)}
