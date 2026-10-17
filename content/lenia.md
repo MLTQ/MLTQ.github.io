@@ -1,7 +1,7 @@
 # lenia.js
 
 ## Purpose
-Permanent project-to-species assignments for all 28 archive projects. Each record is an unmodified single-channel species from Bert Chan's original Lenia catalog, with its own seed and kernel/growth parameters. The homepage keeps its Orbium colony.
+Permanent project-to-species assignments for all 29 archive projects. Each record is an unmodified single-channel species from Bert Chan's original Lenia catalog, with its own seed and kernel/growth parameters. The homepage keeps its Orbium colony.
 
 ## Provenance
 - https://github.com/Chakazul/Lenia/blob/master/Python/animals.json (retrieved 2026-09-05)
@@ -12,3 +12,8 @@ Permanent project-to-species assignments for all 28 archive projects. Each recor
 
 ## Contracts
 `project-lenia.js` embeds only the requested project's record. Each slug and species code must be unique. Preserve assignments when adding/reordering projects: these also define the archive's static 2D footprints. Do not assign by list position or randomly per visit.
+
+FRC uses `C0v`, Circium ventilans, copied intact from the local original catalog.
+A 1,000-step 96² FFT convolution check with this repository’s seed/kernel and
+polynomial growth retained mass 146.36 → 146.40 (minimum 135.14), with 1.63%
+final occupancy. Existing project assignments remain unchanged.

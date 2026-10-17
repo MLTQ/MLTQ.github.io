@@ -24,3 +24,9 @@ NEUROVEIL is the public name of the Synchroflow project; its `synchroflow` URL a
 Bonsai combines the Neural-Cellular-Automatar and Bonsai histories because its gallery contains both projects. LENIA combines Lenia-Rust and Lenia-3d. The project legend identifies both sources on hover; their GitHub contribution counts are summed consistently with the overall account history. Repository mappings were checked against the public MLTQ repository inventory; gong, modular, fusor, ttb, and prints remain unmapped.
 
 LENS is filed under STRATA with a featured row. Its page links to the interactive viewer in `static/lens/`, a static export of the MLTQ/Lens viewer with five pre-rendered sentences (see `static/lens/lens.md`). Its history maps to the public MLTQ/Lens repository.
+
+FRC (Field-Reversed Configuration) is a featured CAMPI entry immediately after
+FUSOR. Its separate `static/frc/` viewer plays a bounded export of actual saved
+local simulation fields. The project page has one Lenia specimen and a static
+preview; the scientific GPU viewer starts only when opened. The local research
+repository has no configured remote, so no source link or commit field is invented.

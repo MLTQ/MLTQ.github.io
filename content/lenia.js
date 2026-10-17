@@ -266,6 +266,20 @@ export default {
     },
     "cells": "5.yD5yOyD$3.yM9yOyM$2.13yO$.yM3yO7.3yOyM$.3yO9.3yO$yD2yO11.2yOyD$3yO4.3yO4.3yO$3yO3.yOyJ.yJyO3.3yO$3yO3.yO3.yO3.3yO$3yO3.yOyJ.yJyO3.3yO$3yO4.3yO4.3yO$yD2yO11.2yOyD$.3yO9.3yO$.yM3yO7.3yOyM$2.13yO$3.yM9yOyM$5.yD5yOyD!"
   },
+  "frc": {
+    "code": "C0v",
+    "name": "Circium ventilans",
+    "params": {
+      "R": 13,
+      "T": 10,
+      "b": "1",
+      "m": 0.38,
+      "s": 0.07,
+      "kn": 1,
+      "gn": 1
+    },
+    "cells": "7.LQ$4.pItDyG3yIuKqR$3.rVyI6yOyLtQ$2.rVyL9yOuF$.pIyI10yOyLrV$.tD5yOvRvExH4yOyG$.yG4yOtDqMqErXwN3yOyLpU$LyI3yOvRqMLEpPtQ4yOrD$QyI3yOvEqEE.pItJ4yOrG$.yI3yOxHrXpPpIrAvO3yOyLqE$.uK4yOwNtQtJvO4yOyGG$.qRyL11yOsW$2.tQ10yOyDL$3.uFyL7yOyDpN$4.rVyGyL2yOyLyGsWL$6.pUrDrGqEG!"
+  },
   "ttb": {
     "code": "C0la",
     "name": "Circium lithos apertus",

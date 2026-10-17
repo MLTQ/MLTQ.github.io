@@ -1,0 +1,296 @@
+{
+  "source": "material_experiment_volume_20mt_10ns_display",
+  "original_states": 351,
+  "exported_states": 36,
+  "selection": "Every tenth saved state plus final endpoint; original numeric arrays and timestamps.",
+  "assets": [
+    {
+      "source": "frames/step_00000.json",
+      "sha256": "288b739c8ab9a30bf6b12b528f606d67d378ae7ce32ff3c3c7bc61fbb1e729f1"
+    },
+    {
+      "source": "volumes/step_00000.f32",
+      "sha256": "7247a61dd600e97ab59ecfb483dd016988ed38948a6810cf87eac6e0bf639b68"
+    },
+    {
+      "source": "frames/step_00114.json",
+      "sha256": "5223c2d1a46c4ddc7146feed64766b3622a5528c4c69f3a6e4249ccec0b71f87"
+    },
+    {
+      "source": "volumes/step_00114.f32",
+      "sha256": "ea8cf38da700807043ffc11fc838f82658908992ade995629208f1c5ddeaaaad"
+    },
+    {
+      "source": "frames/step_00229.json",
+      "sha256": "621860e93b9bcc7d0544b1de59b0ba8be1095d1341667fe77d12b952a3fab3ff"
+    },
+    {
+      "source": "volumes/step_00229.f32",
+      "sha256": "afc10ea683074f57a3eadf0d241f8f26c9054ce2a74781ce8dff7e5b5dc682dd"
+    },
+    {
+      "source": "frames/step_00343.json",
+      "sha256": "efa1023488ae43f93506ebcc9ffd45bcff1abdf256661da3c8f11fb899fd1524"
+    },
+    {
+      "source": "volumes/step_00343.f32",
+      "sha256": "5e1194266c72d7a24bebfb47c33740506699ce6bc7942c3d7995fe7abf1b9dfa"
+    },
+    {
+      "source": "frames/step_00457.json",
+      "sha256": "a920a9a7c01af1deec5abd37d000dbeb22c45dfc66b72ae6c15a61e045c68497"
+    },
+    {
+      "source": "volumes/step_00457.f32",
+      "sha256": "5f0f3aebb808d0b0b6ade0ee9de0664ecdaa72db44427e874beb659c26597865"
+    },
+    {
+      "source": "frames/step_00571.json",
+      "sha256": "d30edfa2564e6dc27099c07073b5af1c0f2df223ec8778fb5af41b47d52df648"
+    },
+    {
+      "source": "volumes/step_00571.f32",
+      "sha256": "5e3417612225109a9e40aae33636565417f903156576ed66cb2da6aff7c5f046"
+    },
+    {
+      "source": "frames/step_00686.json",
+      "sha256": "a8c40f1e19b1c0de63a57f5b1c3e8360d2ba48ee626c80c975b4f3b700b450cd"
+    },
+    {
+      "source": "volumes/step_00686.f32",
+      "sha256": "e329267a4aad4e037ad3fc52c85533063b0a981a0b0e1d47d2ac150ecc2b8241"
+    },
+    {
+      "source": "frames/step_00800.json",
+      "sha256": "be8c41f4e97ae77aae1389b22886322d7922e66ed97ba54da598a15abfd41516"
+    },
+    {
+      "source": "volumes/step_00800.f32",
+      "sha256": "8901f973f2f631296a9c6829d5521e316b89040f307255dab6b549b992fa826a"
+    },
+    {
+      "source": "frames/step_00914.json",
+      "sha256": "5b8352aff9695b918757a1fcad4fc6443714955ff4333dfc927ce8311882db22"
+    },
+    {
+      "source": "volumes/step_00914.f32",
+      "sha256": "7f3516b87a51f0db015b7b8a926046a70ce07bb37af53e722698f5405d927ef2"
+    },
+    {
+      "source": "frames/step_01029.json",
+      "sha256": "7af31bbed8f974444f7f755a9194b5465c0d2f6fb6e96a3e1509796bee467cde"
+    },
+    {
+      "source": "volumes/step_01029.f32",
+      "sha256": "08640725a394994f13b1d82001cabb2d6e56abf39f546a1899a5c9c7ca53148e"
+    },
+    {
+      "source": "frames/step_01143.json",
+      "sha256": "cc950b8bbf9c0d0cc8ea401150b90cfe62a5b4fe7171721c6cdd774743344099"
+    },
+    {
+      "source": "volumes/step_01143.f32",
+      "sha256": "2e792d85dd1c68c368b852d5be9993f4ade516775d7374ae51791ae4a4371e6a"
+    },
+    {
+      "source": "frames/step_01257.json",
+      "sha256": "5e4c2030ab82694cb6bbd2cc7a1702e1e2f96c1326f1d206887ccb6359568568"
+    },
+    {
+      "source": "volumes/step_01257.f32",
+      "sha256": "6139f060899155fabc55df1a3c72ef2cbf298bd3c12660e7e10ea4151ec1cff3"
+    },
+    {
+      "source": "frames/step_01371.json",
+      "sha256": "98e8378b5e6bd3a1d32396eda98175719add4e2610b9813c7cea9e7926042439"
+    },
+    {
+      "source": "volumes/step_01371.f32",
+      "sha256": "081b1144239ed7391aaa5984bbeac85606e9bcf1ae1869716c6c089313d86e6b"
+    },
+    {
+      "source": "frames/step_01486.json",
+      "sha256": "28b2e56972f8452f37d99d346116ed82835444c9cf0148eabd7262b8538d0285"
+    },
+    {
+      "source": "volumes/step_01486.f32",
+      "sha256": "19fd1fb000baedfed10d55e8466d3ae6d6b33d28de03644a575dd5a0579c04f7"
+    },
+    {
+      "source": "frames/step_01600.json",
+      "sha256": "377bff827f5aae47fbc97e3b86b485effef698c5caba3d3630c02c71353473a8"
+    },
+    {
+      "source": "volumes/step_01600.f32",
+      "sha256": "49f62dc3672563944e424a515ccbac0b53824feb283529d35b5bd3370187fb8a"
+    },
+    {
+      "source": "frames/step_01714.json",
+      "sha256": "e505560a6fab548a691eda7accd5bf82753eb8c8450f6eca6d75b69f8af1f24e"
+    },
+    {
+      "source": "volumes/step_01714.f32",
+      "sha256": "a97df88cb82f966e159eb66200eccadd160bab604ff2932df0bcd62808f9f7f6"
+    },
+    {
+      "source": "frames/step_01829.json",
+      "sha256": "484cf63ee11106229c3d310388e853e2340e1e8d8d0be8359789cac35ff264b1"
+    },
+    {
+      "source": "volumes/step_01829.f32",
+      "sha256": "68a23d43c20b812fcc404e73d898c30a417c88c457227436603d81ad1dfa5a1d"
+    },
+    {
+      "source": "frames/step_01943.json",
+      "sha256": "f02f1c3ca377fb291fcb90248bb01246224c66e09f902009639ce315dffdc89d"
+    },
+    {
+      "source": "volumes/step_01943.f32",
+      "sha256": "6d112ed8d23f8a093d7e7c2a75d971ead8c9753d9ba87f705d1438dc7f603af6"
+    },
+    {
+      "source": "frames/step_02057.json",
+      "sha256": "42f80b5dd49d3f7191be0f9fcc2a04fe99534f204d1b110fe9f2cd45a03c44b5"
+    },
+    {
+      "source": "volumes/step_02057.f32",
+      "sha256": "b2f479fbe903e9182c462ba795b45d7d9ff70bd7070b660bae8833001ee97948"
+    },
+    {
+      "source": "frames/step_02171.json",
+      "sha256": "214f6c47548fce9622a5ccbc66eb57a93b77986ca21011be271fbfbea0a61312"
+    },
+    {
+      "source": "volumes/step_02171.f32",
+      "sha256": "5bc9ad934c066e54c74ecfe9464067ca35ec412ac028ea1a6d0cb22f4bbaa1be"
+    },
+    {
+      "source": "frames/step_02286.json",
+      "sha256": "2697b72715577a0340c2f3cd563926bcb9eef410a2ce998df09d08b52b8cc30a"
+    },
+    {
+      "source": "volumes/step_02286.f32",
+      "sha256": "3206d5e940051ac5f66788ec386f20e3b8806c70d7c2b547fce6cc095423a4c8"
+    },
+    {
+      "source": "frames/step_02400.json",
+      "sha256": "426a8d12c2a4107dc99939f5aba8731c602eb6ae5da7d0418475b561bf9e8eff"
+    },
+    {
+      "source": "volumes/step_02400.f32",
+      "sha256": "254032b920ea6af8de2c8d19bf784b22a2694f9443c3a7d9301dbe30db0d3fd4"
+    },
+    {
+      "source": "frames/step_02514.json",
+      "sha256": "2b2c06d95250d28723c214b01e79478158582a034d957496f4a01d12b9dee586"
+    },
+    {
+      "source": "volumes/step_02514.f32",
+      "sha256": "d6b034248b5029bac2f9235357a6eba322e32261be30821c6bc04299a8843d1d"
+    },
+    {
+      "source": "frames/step_02629.json",
+      "sha256": "fd5dd85c486c8eaa8be87408fedd55e10efb380cef20fc7f484e5893dab25053"
+    },
+    {
+      "source": "volumes/step_02629.f32",
+      "sha256": "bce46af1a2066c84e2a17e197150fe1ae07fbe7ff578f9aaca4c1ea07ed78b52"
+    },
+    {
+      "source": "frames/step_02743.json",
+      "sha256": "b25695f9a09fafd1709f28212cc345a74571fac6dc9a3f37e23df09349319aa9"
+    },
+    {
+      "source": "volumes/step_02743.f32",
+      "sha256": "83a06bc701d69ff7ce182fb21a752402de2457a28ac7c6a97d15ef4e9c828e7b"
+    },
+    {
+      "source": "frames/step_02857.json",
+      "sha256": "ecf4e174d31f77dc728c6ea4c39a4402d7aecf3eeaa1d95e173a5467f08cde6d"
+    },
+    {
+      "source": "volumes/step_02857.f32",
+      "sha256": "089254e2beef4adcf289aa0767a6ae23fef378f78cf31d027cac6c3d010b84ec"
+    },
+    {
+      "source": "frames/step_02971.json",
+      "sha256": "94e13249f0a0435258d1d2809306de5f02ce0608913bc8d300114e462a54a20b"
+    },
+    {
+      "source": "volumes/step_02971.f32",
+      "sha256": "abcbc2949623e1b64bf3f29c9be515f1cb42c27ac09e115281f7984f739608a4"
+    },
+    {
+      "source": "frames/step_03086.json",
+      "sha256": "ffb046d7934e2bdb0f4403b70da96702654c59d6d8371c414a72a0580312fb35"
+    },
+    {
+      "source": "volumes/step_03086.f32",
+      "sha256": "847876379fe5e01b684de028d9c1db25b12000ebd310bf079b7a9dfa335bdb7f"
+    },
+    {
+      "source": "frames/step_03200.json",
+      "sha256": "efe52c854de6d835fed4e198c456dee525a601087e8e65f4cf4a14fe2cfdc335"
+    },
+    {
+      "source": "volumes/step_03200.f32",
+      "sha256": "fd9c83984d5bccc3d0ae149c0ad9c35803f953c6584c2b574a354c48a2c72a7f"
+    },
+    {
+      "source": "frames/step_03314.json",
+      "sha256": "a0683b9ca51b5d7fbbd71fdb758135d013df5edc1b644a865a334b33aaf16618"
+    },
+    {
+      "source": "volumes/step_03314.f32",
+      "sha256": "3e0608b11319157822823d26ca21c8c92aa8c5fd50d345f236a89a486f14d1fd"
+    },
+    {
+      "source": "frames/step_03429.json",
+      "sha256": "2f39f7fa9ab1f17c9dae7dc07ee3cfab163e8a5157981db771925a49ab03df8a"
+    },
+    {
+      "source": "volumes/step_03429.f32",
+      "sha256": "0e20ce0c26c66f55b034135ecc00c6764949cfa2d27ba74bf364a81318f6fe42"
+    },
+    {
+      "source": "frames/step_03543.json",
+      "sha256": "542b0b5486b5f33dc21f60c30d0a1c3e5875eb5eda61a20f91e40327ae94c3af"
+    },
+    {
+      "source": "volumes/step_03543.f32",
+      "sha256": "e583ad5e30c552d0d2d3f394d905dd38c119f340b0f61c1620440c66241a1204"
+    },
+    {
+      "source": "frames/step_03657.json",
+      "sha256": "393d5832e8b27f24e569d5170e9ebc8a8cd8d87d3f4af2a0da926ff244707054"
+    },
+    {
+      "source": "volumes/step_03657.f32",
+      "sha256": "c7ba2a2c40dae61f859e483c1e0a7a45bba456d8eb3b3ad955bff9801d19fc73"
+    },
+    {
+      "source": "frames/step_03771.json",
+      "sha256": "abf1c3fae8c4671be3c6f7d63c6938e87eaa18035d84727daf84dfcb19564397"
+    },
+    {
+      "source": "volumes/step_03771.f32",
+      "sha256": "b612101f194e1b68de54dc58f8cf41850c53088a95d49e8838a1e7cf2f2b8d16"
+    },
+    {
+      "source": "frames/step_03886.json",
+      "sha256": "2208b0dc939ec995dc6b378a37902fa4e1e1af9d0a1533513491397736687644"
+    },
+    {
+      "source": "volumes/step_03886.f32",
+      "sha256": "3829e4888eb84a6d167619d729771c870a718e759b7b329c8127adccd8388f14"
+    },
+    {
+      "source": "frames/step_04000.json",
+      "sha256": "981ac98e2caf7e8340d67b41b1694e5c98aab3017e7856d8cd6592f5122c417f"
+    },
+    {
+      "source": "volumes/step_04000.f32",
+      "sha256": "e6e4a4230d807aa97be9efef00697ba83c9c5eba5e25921c5f3c7de7011cbf65"
+    }
+  ]
+}

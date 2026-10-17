@@ -344,6 +344,17 @@ export default [
   tags: ['Plasma', 'Dynomak', 'Bench physics'],
 },
 {
+  slug: 'frc', name: 'FRC', genus: 'campi', status: 'ACTIVE', featured: true,
+  repo: null,
+  summary: 'Field-Reversed Configuration: a virtual plasma bench for moving plasma, magnetic fields and pulsed coils. An interactive 3D viewer follows the current density and magnetic structure through a saved simulation.',
+  log: [
+    { text: 'rotate the current volume and magnetic field together; step through a 20 mT pulse' },
+    { text: '36 saved states across 3.5 µs; original fields and timestamps' },
+    { text: 'axisymmetric research model; formation and confinement remain open questions' },
+  ],
+  tags: ['Plasma', 'Field-Reversed Configuration', 'Simulation'],
+},
+{
   slug: 'ttb', name: 'TTB', genus: 'campi', status: 'DORMANT', featured: true,
   repo: null,
   summary: 'An investigation into the claims of Thomas Townsend Brown. Replicate first; explain never.',
