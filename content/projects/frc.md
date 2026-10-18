@@ -6,8 +6,12 @@ links:
   Open the simulation viewer | ../frc/index.html
 ---
 
-FRC stands for **Field-Reversed Configuration**. This is a virtual plasma bench:
-a place to explore how a moving plasma responds to magnetic fields and pulsed coils.
+You don't need millions of dollars and a dozen PhDs to make an FRC plasma torus.
+You need some lengths of copper wire, a glass tube, and some trickery with pulsed
+power systems. Plasma is cheap, it's just kinda inconvenient.
+
+I'm working on a way to make an FRC at home; check back in later as I make progress
+on this, but this project is my sim and plan for a desktop FRC chamber.
 
 **[Open the simulation viewer](../frc/index.html)** to rotate the current-density
 volume and magnetic field together, step through the saved states, or play the pulse.
