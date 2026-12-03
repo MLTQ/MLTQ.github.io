@@ -405,5 +405,47 @@ export default {
       "gn": 1
     },
     "cells": "22.ETJ$21.pXtDvJvMtBpI$19.OtD3yOyBuSpI6.JpIpUpXpNpAB$18.JtL4yOyLvJpU4.GrDuPxR2yOxWuSrG$18.qWxH5yOxPtG4.qJvM5yOyIwNsF$10.J7.rVxU6yOyBuPqC2.rSxR5yOxHtLpP$8.LrG2tLrV5.qMwQyOyIxPyG4yOxUwIvW7yOwNqW$8.qRvWyGwLsUB4.LuA2yOxRvRuFuKyG11yOxHqO$7.LuK2yOxRvRtBqC2.pAuF3yOyLvTrD2.pPvR5yOyGxH3yOtB$7.qM5yOyIxU2xJyD5yOwXqT3.pXxC4yOwQrXpPyDyOxHJ$7.tD15yOyDrQ4.tV4yOuA3.wNyOuX2.pDrArNqCE$6.EuA4yOxEtVpNBLpUsMxC4yOtG4.rL3yOyBrG3.qT2yOuApKsUwDyBxPtVpP$6.BsU2yOyLwIsK6.qHwI3yOvG4.pP3yOwQT3.pX3yOxRwS4yOwFqJ$7.qEuU2yOxUuSqJ6.pUwI2yOwV4.BxC2yOuU4.rX10yOvOpU$8.pXuA2yOyIwLtDpN5.LtGyLwI5.pSwXwSrD3.pPwL10yOyLsH$9.pA5yOyIwIrQ5.pFrG11.TvR5yOxPyG3yOxJwFtG$9.uA7yOyGrG17.sF4yOyLvErLsF2yOxUtQrLsK$8.rL9yOtG17.sH4yOuN3.vWyOvRpI$.pXrXrA2.BtTyLyOuPtLvT5yO19.3yOvR4.qHyOtD$.sMwNuAsRtVwXyOyDpI2.QrS2yOwX20.uAxUwIpX4.sKyOqJ$JuKxWxExMyL2yO6.QB22.pXqM5.wNyL$OvT5yO36.JsHyOyL$GvR4yOvR5.qHrD8.pPV15.ErNtQuUwN3yO$.tV4yOwDsUrNsRvMxRyLyDtL6.3yO6.3yO6.tJ7yOrArIrLqEB$.qT4yOyIxWyD6yO6.3yO6.3yO6.8yOxJxMxPvWqW$.JuU12yO6.3yO6.3yO6.12yOvRO$2.pPtTvGvEvB4yOyL2yOvT6.3yO6.3yO6.xM3yOyLxEwDwNyD4yOqM$3.OpDVT4yOyLyDvGpD6.tV2yO6.rLyOB6.sFwAvWtVrGpDpArXxP4yOsF$7.2yOuKqTpNTB26.V5.pS5yOsW$6.JyOwSO29.G6.wX2yOyLyIyOsM$6.qWyOrX5.sPtG21.VyOxEQ4.qWyOyLwLvEwAwLrN$6.tOyOpK4.tDyDyOxM19.tQ3yOwIrNpFpNuIyOxErXpDpNsWsFqJ$5.QwDyOL3.rSyD3yOpA17.J6yOxE2yOwA4.QTG$3.qHpXtBxWyOvJ2.rVxP4yOrS17.tJ8yOxU$2.pIvEuSwQ3yOuXvGxW4yOxRpX11.G5.pNwS7yOB$2.pPwDxUyL9yOxPrN3.B8.uAtQQ5.sRvWxU3yOwSqTE$2.GtL11yOsP4.uNyIyOrL5.yByOxUrD6.rGuPxJ2yOvTrLJ$3.pXvO9yOxJpF3.OwV2yOxJE4.xC2yOyIrN6.qRuSxM2yOvMqH$4.pSuU3yOyGuNuA2yOxUQ3.rDyD3yOpN4.vJ3yOxMrVJ4.rSvRyB2yOyDrV$5.LrNuSvJtLqJErLyIyOqC3.tQ4yOrG4.tO5yOvTtLtVyL7yOsC$7.GpAT3.tQ2yO2.pPwD4yOtO4.sHyD15yOqT$13.BwV2yOtLuKxU4yOxEqC3.rQxE4yOyGvTuIuFvEwQyB3yOvGT$14.tL3yOyDyL5yOwVqJ.QsHwIyL3yOqC4.rLvBxRyOxJrD$14.sCxR13yOwIwVyD2yOuIV4.GtGwXvMrSO$13.LtDxM6yOuNsHtLwIyL7yOwNqM6.pKpSG$12.pSsRvTyD5yOwFqJ3.sWxH6yOwVqR$13.rGxM5yOxWtGV4.tBxJ5yOuNpA$14.qHsRuSvTvMtVrIT5.rAwAyL3yOwAqE$15.GJGB8.rLwDyI2yOuFpP$28.qEsHrXqHG$30.E!"
+  },
+  "squidling": {
+    "code": "1P4cp",
+    "name": "Paracaudopteryx cavus pedes",
+    "params": {
+      "R": 13,
+      "T": 10,
+      "b": "1",
+      "m": 0.25,
+      "s": 0.036,
+      "kn": 1,
+      "gn": 1
+    },
+    "cells": "7.PpVqOqQqHpORC$5.PrHtIuCtXtOtFsQrQqGVC$4.pRtLvVwAuRtLsXtCtQtTsUrCpKH$3.pMuBxJxPvIsUrKrErXtLuSuRtFrEpKH$3.sMxMyOxFtOrCqDqIrTuAvXwKvBsRqOpCF$2.XvH2yOvVsBqGqBrAtGwCyByCwLuBrSqBUB$2.qVyK2yOuDqUqEqXtBwC3yOxQvItBrFpTP$2.wCyM2yOtCqMqWsRvNyG4yOwXuQsPrCpRL$.uMxD2yOwXsArKsPuBvTxV4yOyNwBtTsEqXpMG$pTuWxI2yOqXpCqCrOtGvBxF4yOxWvFtIsJrTqPpB$qPvAxLwNqQD.SqLsFuAvXxTyNyOvOsVrMrFrOsBrPpXH$qUuXvCsJqID2.pIrAsPuDvHuSqM3.RqLsHsOqTS$qTtPsDsBqKH2.FpTrArRrP6.qBtFtQrLpHH$qMpOrCrTqTS3.K2pD7.qQvCuSsBqEpKpDSH$2.pXrKrJpWK12.tHxMvLsUrVrSrPrCqGpGI$2.KqKrNrGpXK11.xUyOvXuJuHuBtGsJrTrFqGpCH$3.RqPrUrPpU10.uK2yOxCwOvVtSrUrBrFrRrUrDqDpEMC$4.pFrLtBrCB8.pC4yOxRtXqJUSpPrCsKsTsGrJqLpLM$5.rVtWrS9.5yOuRpJ3.KqNsWuDuBtHsJrIqEV$5.sCvMrL8.yF4yOwNV4.CrBuGvTvRvAtXsTrNqGT$5.tIwUqT7.tL4yOyLS5.pFtKwWxSxGwJvGtWsNrIpVK$5.uQxMqW6.X5yOpF6.sIxH2yOyFxPwOuXtJsCqQpD$5.vKxTsPC5.yK4yOrE6.pXvNyC4yOyEwDuDsPrHpRG$5.vAxRvErNO3.yL4yOvN7.tFvXyA5yOxOvAtCrRqDL$5.uAwTwPvLtVsQsX6yO8.tMvRxHyG5yOwDtQsAqHO$5.tPwExExPxSyJ6yOO7.TtFuWwBwVxOyEyM2yOxPuMsEqGO$4.qHuWxG9yOpCA7.pSsHtJuCuRvLvVuUwCyNyOvQsFpXJ$4.uGxN4yOyIxQxIxKxP10.PqJrErOrXpV.DrSxIyOwXrUpLD$3.sVxEyJyDwRyOwOuJtEsCC5.AEJNRJ2.FL4.pRxOyOxOqUQ$2.RvJwMuWrWUsFpWpDC6.OpLqHqRqXqWqGR7.rG2yOwNpGB$2.rFuQtVsFpXD9.QqIrHrEqOqJqQrBqIN5.JwV2yOsTA$2.rKsTsOrNpSE8.MqMrQqPpF2IVqBqWqLpFKHQpWwW3yO$2.qKrIrWrPqJS7.pCqXrQqIK4.LpUqXrGrHrMuA2yOyNxWqS$2.pGqDrCrOrIqJpGpC2GQpQqWrPrGpTC7.pCqDsNxBxUxIwLvIrO$2.CpBpTqRrItLwKxMyIsKrTrMqQpQTE10.tBuNuCtIsLqF$4.MpEqXxE2xJxFwQtMVHKpFJ10.rWrKqVqFA$6.uEuKuJuFtXtTtQtPsUsVrR11.pPpBM$7.sIsDrTrPrSsBsFsDrO11.B$7.qTqJpK.WrArJpR$7.qCpO$6.ApV!"
+  },
+  "braid": {
+    "code": "H5s",
+    "name": "Pentahelicium solidus",
+    "params": {
+      "R": 13,
+      "T": 10,
+      "b": "1",
+      "m": 0.34,
+      "s": 0.045,
+      "kn": 1,
+      "gn": 1
+    },
+    "cells": "11.BHNTpApEpFpEpARKD$8.AKpBpQqEqPrBrJrPrSrQrLrCqRqFpPXI$7.OpNqLrHrXsPtFtRuFuM2uRuOuJuBtOsWrXqRpKH$5.GpHqPrTsTtPuKvDvUwNxDxNxTxXyByCxXxNwSvLtSrTpUI22.pFpAG$4.LpXrLsTtWuWvWwUxR12yOwMtWrKpHB21.HrAqGpKpApBN$3.OqGsBtLuRvVxByE7yOyLyM6yOvUtBqNP21.BtAsFrHqPqLqT$2.JqGsHtXvEwKxS6yOyIxJwMwEwOxNyL5yOwEtLqPL20.LtGuFtFsIrVsBpS$.BpSsFuEvNwPyA5yOyNxPvUuDtEsXtOuWxA7yOxQtGpA17.DUpHtHwEvDuCtLtJsC$.VrOuDvUwXyA4yOyMyDwWuRsJqRpUpSqNsDuOxP9yOsE15.XpVqGqMtJxVwWvTuXuTuHpU$BqFtKvVxIyF2yOyLyExRxCwBuCrKpB4.pFsAwA6yOyByN3yO13.pKqJqKqBqDsJyOyHxLwNwDwGrV$MrQvCxM3yOyIxKwNvTuXtOrEH6.pGuMyN3yOtX4.3yOqL9.HpSqRqDV2JqBwLyOyLxUxKxJtMK$pEtAwR4yOxGvRuPtTsSrBJ8.uC3yOvW6.wEyOyJtRsJtFpBpDpGpHpJpQqKqTpUJ3.OuA3yOyHyGuQpO$pTuEyC3yOyMvUtVsSrTqOQ9.wP3yO8.2yOyIxDxGsTsDrMrAqPqKqApDB4.pHsV5yOvIqH$qFuW4yOyNuLsEqWpUM8.EpR4yO8.pU4yOtCqWpJOHC5.MpOqUtJyM4yOvLqN$qGvF5yOtLqKpC5.BJOpBpWrJtL4yOqX8.4yOpE9.pDqJrJsNuPyG4yOvAqI$pVuXyN4yOtPpB4.GpKqHqOqUrCrNsBsPwUwQyC2yO8.3yOvT9.pGrFsItHuJwEyK3yOxVuBpU$pAuDyAyByJ2yOvLpD3.PqEqTqEpKXUVSOsNrOsRyA2yO6.yM3yOtS8.WrPtJuJvEwExM4yOwKsVpE$.sSxCxAxLyFyOyFrGVTpLqKqOpK10.pD3yOqQ3.xH3yOyJuKpP6.UrRuCvNwJxBxSyK2yOyJxEuUrLK$.rBvKvRvXwUxWyOtMqMqKqMqEX13.4yOyN5yOyNvXsFpOA2.BpOrWuOwOxOyDyJ3yOxUwWvLtBqA$.WtJuHuKvDwGxHuCqGqApIJ15.pU9yOxNuSsJqVqFqIrEsUvExIyJ5yOxPwNvKtSrGR$2.rCsWsUtJuIvJtWpGH18.XsUwV6yOyNxAvBtTtHtNuMwFxW6yOxNwHvDtUrVpM$2.QrPrIrOsJtJuDQ20.NqVtQwFyN4yOyLxOwRwKwTxQyM6yOxHvXuTtNrWpVF$3.2pVpWqMrJsEQ21.UqXtLwE6yO2yN7yOxSwPvKuGtCrPpWI$4.NIQpJqEpH21.DpNrRuDwO11yOyDxGwJvLuMtLsIrBpNH$8.DS22.KpWrTtPvFwLxFxOxQxPxMxJxDwQwDvKuRtXtEsHrHqEXC$33.GpHqNrRsPtHtSuAuF2uIuDtStHsRsErNqUqBpDI$35.GVpLqAqMqVrE2rIrGqXqOqFpSpGSG$38.CHOS2WURMHD!"
+  },
+  "scuttle": {
+    "code": "S4v",
+    "name": "Tetrascutium valvatus",
+    "params": {
+      "R": 13,
+      "T": 10,
+      "b": "1",
+      "m": 0.39,
+      "s": 0.0745,
+      "kn": 1,
+      "gn": 1
+    },
+    "cells": "13.ADFGHIHGECA$10.FPpBpKpSqBqGqJqKqIqFpXpRpKpCTMGB$7.BNpGqAqSrKsBsMsUtB2tEtBsVsPsHrVrLqXqLpWpKWLD$6.LpKqNrQsRtOuJuWvJvPvRvQvNvKvFuXuRuJtXtMsWsJrRrAqHpOVH$4.BXqIrVtIuPvRwOxGxQxTxRxNxHxBwUwRwOwKwHwAvQvFuRuCtKsQrUqWqApELB$3.DpIrDtBuTwJxQ7yOyDxSxMxJxKxLxNxMxIxCwRwEvPuWuDtIsJrJqIpHLA$2.BpKrOtWwCxX9yOyJxWxQxPxTyCyH2yOyNyGxVxKwTwEvLuQtRsQrNqIpEH$2.pCrOuJxA10yOyNyGxSxOxPxUyH7yOyHxRxCwKvQuUtUsQrJpXTC$.JrAuFxK7yOyKyFyBxVxQxLxG2xDxHxPyByK7yOyExOwXwJvQuUtQsHqRpHG$.pRtIxB5yOyNxVxDwPwKwIwHwFwCvVvSvRvUwEwQxHxVyIyN5yOyExQxFwUwIvPuNtArJpQM$.rMvR5yOyMwUvHuJ2uAuEuKuOuPuLuH2uEuKuUvLwEwVxMxWyFyJyLyNyHxVxOxJxGwXwIvEtPrSqAO$StHyA5yOwPtRsGrPrLrPsBsOtCtItFsWsPsLsNsTtItXuRvKwCwPxBxKxRyAxS2xOxRxUxQwXvSuAsAqCO$pSuV6yOtLqMpL2pCpKqBrAsAsNsKrVrGqTqPqRrCrPsItBtTuMvCvRwGwUxJxLxPxXyJyOyJxOwDuEsApXL$qPwDyHyM3yOxFqI5.GqBrVsTsOrQqNpMVRVpIpXqQrMsItDtWuRvLwFxBxPyD4yOyAwGuBrRpPF$rFwWxOyC3yOvVA6.qRtGuEtSsMqXpKE4.MpIqHrHsGtFuDvBvXwWxTyL4yOyFwCtPrDpC$rMwFwLxEyF2yOvQE5.pAsVvAvHuMtIrXqRpXpENE3.OpRqVsAtBtXuVvTwTxSyL4yOyBvNsUqIL$rKuUvBvVxIyLyOwJpRMEFRqArTuJuXuJtMsRsIsHsArNqUqBpGRHCpBqErHsGtCtUuOvLwMxOyK4yOxLuPrSpIA$qWtEtJuJwBxQyNwVrWqUqIqPrMsPtCtHsNrPrArErOsAsL2sQsIrSrBqHpQpXqUrQsFsOsUtGtVuTvXxJyK4yOwJtGqJI$pXrFrMsQuLwIxSwFsVsNsMsPsVsSrSqLpJVTpBpMqDqTrMsCsNsRsOsGrTrRsMtCtDsNrVrPsAsTtXvNxIyN3yOyBuSrMW$PXpLqTsQuOwCuDsB2sCrXrLqLpA7.pAqDqVrHrJrVsFsIsLtOuMuLtBqXpVqAqTrWtLvOxV4yOwEsOpN$3.UqSsPuBrE2pWpTpKP10.EpApLpQpSqLrDrRtCuTvJtPqF2.SpWrLtQwQ4yOxMtPqEB$4.TqMrT22.pBqBrItPvEtXpR4.pNrUvK5yOuMqPE$5.JE23.ApKrOtXtTqA5.qHuR5yOvCqXE$32.pNsCtDrLQ4.pGvF5yOvIqXB$33.qNsUsPqFH3.qAxX5yOvDqP$33.pArStAsAqDUIJuE6yOuKpT$34.qCsDsSsDrFqTsO4yO2yMyDtCN$34.CqKrWsPsTsWyG2yOyJyAxTxWwHrF$35.GqBrJsHvAyHyBxOwXwNwPxAtWS$37.pIqPwMwNwEvMuWuTvHvVqX$38.qBuDuCtQtBsQtAtUsO$38.pMrOrLqX2qKrEsHT$38.RXRE.EpHpE!"
   }
 };

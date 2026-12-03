@@ -30,3 +30,8 @@ FUSOR. Its separate `static/frc/` viewer plays a bounded export of actual saved
 local simulation fields. The project page has one Lenia specimen and a static
 preview; the scientific GPU viewer starts only when opened. The local research
 repository has no configured remote, so no source link or commit field is invented.
+
+SQUIDLING and BRAID are featured STRATA entries after LENS, mapped to `MLTQ/Squidling`
+and `MLTQ/braid`. SCUTTLE is a featured RETIA entry after STARCHAN, cross-filed into
+STRATA and mapped to `MLTQ/scuttle`, with its four benchmark figures copied verbatim
+into `static/media/scuttle/`.

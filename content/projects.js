@@ -300,6 +300,19 @@ export default [
   tags: ['p2p', 'Tauri', 'DAG threads', 'Encryption'],
 },
 {
+  slug: 'scuttle', name: 'SCUTTLE', genus: 'retia', status: 'ACTIVE', featured: true,
+  repo: 'MLTQ/scuttle', cross: ['strata'],
+  summary: 'Frontier-calibrated 1.7B single-pass decision model and MCP server for parallel swarm search over linked document graphs — citations, federal statutes, wikis, Obsidian vaults, dataswamps, and read-only SQLite databases. Like crawling, but faster.',
+  log: [
+    { text: 'one forward pass scores page relevance (0.949 AUC) and 100 links across 6 ordinal distance heads' },
+    { text: '0.93 GiB pure-PyTorch packed 4-bit default captures 46/60 zero-index CTF flags in 1.42 s' },
+    { text: 'rescues 38.9% of BM25 misses across 1,049 queries; ships as CLI, MCP server, and Hermes plugin' },
+  ],
+  tags: ['Graph search', 'MCP', 'Quantization', 'Decision models', 'Swarm'],
+
+  // Long-form page content, stats and media: content/projects/scuttle.md
+},
+{
   slug: 'orbweaver', name: 'ORBWEAVER', short: 'ORBWEAV', genus: 'retia', status: 'CYCLING', featured: false,
   repo: 'MLTQ/OrbWeaver',
   summary: "The original, native Rust Graphchan — backend, egui frontend, MCP server. Starchan's parent.",
@@ -473,6 +486,32 @@ export default [
   tags: ['Interpretability', 'Jacobian lens', 'Attention', 'Ternary models'],
 
   // Long-form page content, stats and media: content/projects/lens.md
+},
+{
+  slug: 'squidling', name: 'SQUIDLING', genus: 'strata', status: 'ACTIVE', featured: true,
+  repo: 'MLTQ/Squidling',
+  summary: 'RTX 4090 (sm_89) CUDA inference engine for Inkling-2-Mini — rotated 4-bit and 3-bit looped KV compression (TurboQuant-4, LoopDelta-TQ), a zero-P2P multi-GPU Split-Attention Sidecar up to 1M context, zero-backprop GPU evolution and null-space Cholesky editing, live affect steering, and a native Qt6 telemetry loader.',
+  log: [
+    { text: 'LoopDelta-TQ compresses looped full-attention KV to 6.375 KiB/tok; 1M context across 4090 + 2070S with zero P2P' },
+    { text: 'zero-backprop FP-Solve + EGGROLL RSI lifts 3-pass AIME/Olympiad math 66.7% → 87.5% at 0% decode overhead' },
+    { text: 'adaptive Markov tree speculation (up to 329 tok/s), live affect-neuron steering, and Fourier optical-circuit synthesis' },
+  ],
+  tags: ['CUDA', 'Inference', 'KV compression', 'Evolution strategies', 'Steering'],
+
+  // Long-form page content, stats and links: content/projects/squidling.md
+},
+{
+  slug: 'braid', name: 'BRAID', genus: 'strata', status: 'ACTIVE', featured: true,
+  repo: 'MLTQ/braid',
+  summary: 'Native Qt6 runner, mechanistic interpretability workbench, and two-stage strand trainer for Kotodama Strands — plural language models whose middle layers split into multiple selves connected by cross-self attention links and a per-token merge choke point.',
+  log: [
+    { text: 'per-token StrandMerge attribution, 6-layer Link Attention Mass heatmap, and 1-click 4-way causal lesions' },
+    { text: 'interactive K×K hearing matrix, multi-self private memory planting, and orthogonal EGV steering levers' },
+    { text: 'two-stage Grow trainer adds new selves from PDFs, text folders, or character scripts on a single GPU' },
+  ],
+  tags: ['Interpretability', 'Plural models', 'Qt6', 'Steering', 'Training'],
+
+  // Long-form page content, stats and links: content/projects/braid.md
 },
 
 ]
