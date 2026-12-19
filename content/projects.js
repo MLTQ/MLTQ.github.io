@@ -45,6 +45,23 @@ export default [
 
 /* ============ BIOTA — things that live ============ */
 {
+  slug: 'toroid', name: 'TOROID TRANSFORMER', short: 'TOROID', genus: 'biota', status: 'ACTIVE', featured: true,
+  repo: null, cross: ['strata'],
+  summary: 'A 520M-parameter weight-shared recurrent transformer (2 prelude + 6×N phase-conditioned core + 2 coda) grown from scratch on a staged Trivium-to-Quadrivium curriculum, with progressive recurrence depth unlocking and closed-loop Xenobrane surgical training.',
+  log: [
+    { date: '2026.12.18', text: '520M surgical gap-fill cuts unseen gap PPL 5.0× faster than uniform data (+0.44% tokens) and beats LFM3-1.7B on math BPB' },
+    { date: '2026.12.17', text: '83 archived checkpoints (0 → 5.24B tok) reach 69.5% 7-family Platonic overlap — exceeding 763B DeepSeek-V4.1' },
+    { date: '2026.12.16', text: 'progressive greebling verified: macro shape locks 53× before fine detail; 18× test-time refinement inside one forward pass' },
+  ],
+  glyph: [
+    { x: 6,  y: 6,  w: 44, h: 44, r: '50%', ring: 5 },
+    { x: 18, y: 18, w: 20, h: 20, r: '50%', ring: 3 },
+  ],
+  tags: ['Recurrent transformers', 'Curriculum', 'Interpretability', 'CUDA'],
+
+  // Long-form page content, stats, media and links: content/projects/toroid.md
+},
+{
   slug: 'bonsai', name: 'BONSAI', genus: 'biota', status: 'ACTIVE', featured: true,
   repo: 'MLTQ/Neural-Cellular-Automatar',
   historyRepos: ['MLTQ/Neural-Cellular-Automatar', 'MLTQ/Bonsai'],

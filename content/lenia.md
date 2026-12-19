@@ -1,7 +1,7 @@
 # lenia.js
 
 ## Purpose
-Permanent project-to-species assignments for all 32 archive projects. Each record is an unmodified single-channel species from Bert Chan's original Lenia catalog, with its own seed and kernel/growth parameters. The homepage keeps its Orbium colony.
+Permanent project-to-species assignments for all 33 archive projects. Each record is an unmodified single-channel species from Bert Chan's original Lenia catalog, with its own seed and kernel/growth parameters. The homepage keeps its Orbium colony.
 
 ## Provenance
 - https://github.com/Chakazul/Lenia/blob/master/Python/animals.json (retrieved 2026-09-05)
@@ -24,3 +24,4 @@ checked over 1,000 steps on a 96² periodic grid with this repository’s
 - Squidling uses `1P4cp`, Paracaudopteryx cavus pedes (mass 389.38 → 391.39, minimum 385.69, 7.94% final occupancy).
 - Braid uses `H5s`, Pentahelicium solidus (mass 561.95 → 561.19, minimum 558.88, 9.57% final occupancy).
 - Scuttle uses `S4v`, Tetrascutium valvatus (mass 545.09 → 542.77, minimum 526.64, 9.67% final occupancy).
+- Toroid Transformer (`toroid`) uses `K4t`, Kronium tardus (mass 255.65 → 259.52, minimum 247.35, 3.48% final occupancy), copied intact from the official catalog and checked over 1,000 steps on a 96² periodic grid.

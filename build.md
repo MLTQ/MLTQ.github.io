@@ -4,7 +4,7 @@
 Builds the static archive from the structured ledger, Markdown content, and static assets. Content and navigation remain usable without client JavaScript.
 
 ## Components
-- `buildIndex` / `leniaMarkup`: assemble the homepage and its progressively enhanced Lenia colony with a green-to-purple density legend and a small reset button inside the stage's bottom-right corner. The canvas is hidden from assistive technology until it is interactive.
+- `buildIndex` / `leniaMarkup`: assemble the homepage (leading with `SCRIPTA`, followed by the genera in `site.js` order and `CHRONICA`) and its progressively enhanced Lenia colony with a green-to-purple density legend and a small reset button inside the stage's bottom-right corner. The canvas is hidden from assistive technology until it is interactive.
 - The homepage heading and browser title use `site.homeTitle`. A nonempty `site.tagline` adds a justified subtitle; decorative letter spans are hidden from assistive technology, which receives the complete tagline once. Empty taglines render no subtitle.
 - The invitation below the controls links “mathematical life forms” to the original Lenia paper on arXiv.
 - `shell`: shared metadata, styles, and document structure. The homepage and project detail pages each load one specimen module.

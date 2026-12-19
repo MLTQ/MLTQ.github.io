@@ -447,5 +447,19 @@ export default {
       "gn": 1
     },
     "cells": "13.ADFGHIHGECA$10.FPpBpKpSqBqGqJqKqIqFpXpRpKpCTMGB$7.BNpGqAqSrKsBsMsUtB2tEtBsVsPsHrVrLqXqLpWpKWLD$6.LpKqNrQsRtOuJuWvJvPvRvQvNvKvFuXuRuJtXtMsWsJrRrAqHpOVH$4.BXqIrVtIuPvRwOxGxQxTxRxNxHxBwUwRwOwKwHwAvQvFuRuCtKsQrUqWqApELB$3.DpIrDtBuTwJxQ7yOyDxSxMxJxKxLxNxMxIxCwRwEvPuWuDtIsJrJqIpHLA$2.BpKrOtWwCxX9yOyJxWxQxPxTyCyH2yOyNyGxVxKwTwEvLuQtRsQrNqIpEH$2.pCrOuJxA10yOyNyGxSxOxPxUyH7yOyHxRxCwKvQuUtUsQrJpXTC$.JrAuFxK7yOyKyFyBxVxQxLxG2xDxHxPyByK7yOyExOwXwJvQuUtQsHqRpHG$.pRtIxB5yOyNxVxDwPwKwIwHwFwCvVvSvRvUwEwQxHxVyIyN5yOyExQxFwUwIvPuNtArJpQM$.rMvR5yOyMwUvHuJ2uAuEuKuOuPuLuH2uEuKuUvLwEwVxMxWyFyJyLyNyHxVxOxJxGwXwIvEtPrSqAO$StHyA5yOwPtRsGrPrLrPsBsOtCtItFsWsPsLsNsTtItXuRvKwCwPxBxKxRyAxS2xOxRxUxQwXvSuAsAqCO$pSuV6yOtLqMpL2pCpKqBrAsAsNsKrVrGqTqPqRrCrPsItBtTuMvCvRwGwUxJxLxPxXyJyOyJxOwDuEsApXL$qPwDyHyM3yOxFqI5.GqBrVsTsOrQqNpMVRVpIpXqQrMsItDtWuRvLwFxBxPyD4yOyAwGuBrRpPF$rFwWxOyC3yOvVA6.qRtGuEtSsMqXpKE4.MpIqHrHsGtFuDvBvXwWxTyL4yOyFwCtPrDpC$rMwFwLxEyF2yOvQE5.pAsVvAvHuMtIrXqRpXpENE3.OpRqVsAtBtXuVvTwTxSyL4yOyBvNsUqIL$rKuUvBvVxIyLyOwJpRMEFRqArTuJuXuJtMsRsIsHsArNqUqBpGRHCpBqErHsGtCtUuOvLwMxOyK4yOxLuPrSpIA$qWtEtJuJwBxQyNwVrWqUqIqPrMsPtCtHsNrPrArErOsAsL2sQsIrSrBqHpQpXqUrQsFsOsUtGtVuTvXxJyK4yOwJtGqJI$pXrFrMsQuLwIxSwFsVsNsMsPsVsSrSqLpJVTpBpMqDqTrMsCsNsRsOsGrTrRsMtCtDsNrVrPsAsTtXvNxIyN3yOyBuSrMW$PXpLqTsQuOwCuDsB2sCrXrLqLpA7.pAqDqVrHrJrVsFsIsLtOuMuLtBqXpVqAqTrWtLvOxV4yOwEsOpN$3.UqSsPuBrE2pWpTpKP10.EpApLpQpSqLrDrRtCuTvJtPqF2.SpWrLtQwQ4yOxMtPqEB$4.TqMrT22.pBqBrItPvEtXpR4.pNrUvK5yOuMqPE$5.JE23.ApKrOtXtTqA5.qHuR5yOvCqXE$32.pNsCtDrLQ4.pGvF5yOvIqXB$33.qNsUsPqFH3.qAxX5yOvDqP$33.pArStAsAqDUIJuE6yOuKpT$34.qCsDsSsDrFqTsO4yO2yMyDtCN$34.CqKrWsPsTsWyG2yOyJyAxTxWwHrF$35.GqBrJsHvAyHyBxOwXwNwPxAtWS$37.pIqPwMwNwEvMuWuTvHvVqX$38.qBuDuCtQtBsQtAtUsO$38.pMrOrLqX2qKrEsHT$38.RXRE.EpHpE!"
+  },
+  "toroid": {
+    "code": "K4t",
+    "name": "Kronium tardus",
+    "params": {
+      "R": 18,
+      "T": 10,
+      "b": "1,1/3",
+      "m": 0.34,
+      "s": 0.062,
+      "kn": 1,
+      "gn": 1
+    },
+    "cells": "7.JpSqWrQrSrApUJ$5.ErDwA5yOyGvErXV$5.vM10yOvOqO$4.vO12yOxWrI$3.wV14yOyDqR$2.sW6yOwDuAuPxC6yOwApA$2.xR4yOvM5.sHyB5yOrS$.sP4yOpA7.rGyG4yOvEG$.xC3yO3.tO2yOuNL2.tV4yOxUpA$.yI2yOpF2.6yOB.pKyI4yOpP$pU3yO2.tD2yOxUwV2yOrD2.xM4yOpU$rI3yO2.vW2yO.qJ2yOsU2.xP4yOpI$qW3yO2pAwI2yO.wN2yOqC2.4yOxEL$OyG2yOuNrLvB6yO2.sH4yOuA$.xE3yOuAtOvMyG3yO3.5yOqO$.uPyL3yOqOpIpK2qH3.5yOvOE$2.xE3yOxCO4.rA6yOpD$2.rNxU4yOuAqTrS7yOpX$3.sFxP11yOyIpF$4.pIvWyI7yOxJvB$6.pKuAwD2wXwDuArG!"
   }
 };

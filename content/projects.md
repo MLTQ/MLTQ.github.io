@@ -35,3 +35,8 @@ SQUIDLING and BRAID are featured STRATA entries after LENS, mapped to `MLTQ/Squi
 and `MLTQ/braid`. SCUTTLE is a featured RETIA entry after STARCHAN, cross-filed into
 STRATA and mapped to `MLTQ/scuttle`, with its four benchmark figures copied verbatim
 into `static/media/scuttle/`.
+
+TOROID TRANSFORMER (`toroid`) is a featured BIOTA entry at the top of BIOTA, cross-filed
+into STRATA (`repo: null`, weights and checkpoints hosted on Hugging Face under
+`Multiqueue/braid-toroid-520m` and `Multiqueue/braid-toroid-520m-surgical`). It shares the
+verified Xenobrane benchmark figures in `static/media/xenobrane/`.

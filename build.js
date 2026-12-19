@@ -318,8 +318,8 @@ function leniaMarkup() {
 /* Plain section navigation is always available, with or without graphics. */
 function genusNav(depth) {
   const items = [
-    ...site.genera.map(g => ({ label: g.label, href: u(depth, `index.html#${g.id}`) })),
     { label: 'SCRIPTA', href: u(depth, 'writing.html') },
+    ...site.genera.map(g => ({ label: g.label, href: u(depth, `index.html#${g.id}`) })),
     { label: 'CHRONICA', href: u(depth, 'chronica.html') },
   ]
   return `<nav class="gnav" aria-label="Sections">${items
@@ -651,15 +651,15 @@ ${genusNav(0)}
 ${leniaMarkup()}
 </header>
 <main id="main">
-${site.genera.map(genusSection).join('\n')}
-
 <section id="scripta" aria-labelledby="scripta-h">
-<div class="band band-lilac"><h2 id="scripta-h">SCRIPTA</h2><span class="count">${posts.length} WRITTEN</span></div>
+<div class="band band-gray"><h2 id="scripta-h">SCRIPTA</h2><span class="count">${posts.length} WRITTEN</span></div>
 ${posts.length
     ? posts.slice(0, 4).map(p => postRow(p, 0)).join('\n')
     : '<div class="loglist"><p>Nothing written yet.</p></div>'}
 <div class="loglist"><p class="more"><a href="writing.html">ALL WRITING →</a></p></div>
 </section>
+
+${site.genera.map(genusSection).join('\n')}
 
 <section id="chronica" aria-labelledby="chronica-h">
 <div class="band band-lilac"><h2 id="chronica-h">CHRONICA</h2><span class="count">ALL SYSTEMS, INTERLEAVED</span></div>
