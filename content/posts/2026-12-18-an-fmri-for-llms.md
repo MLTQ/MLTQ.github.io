@@ -115,6 +115,31 @@ Instead of collapsing a prompt to a 2D scatter path (which drops multi-domain id
 <div class="xeno-cap"><span>Live 3D layer stack across 10,000 concepts in 20 domains of human knowledge. Hover anywhere over the field to inspect which concepts are activating on each spike (click a spike to pin it), pause on any word, and scrub the vertical Layer rail on the left to watch L-1 and L+1 morph live.</span><a href="../xenobrane/index.html">Open fullscreen viewer →</a></div>
 </figure>
 
+### Asking the model directly: live SelfIE peak decoding
+
+Hovering over the 10,000-concept map is instant and works well for exploring surrounding terrain, but a fixed encyclopedic atlas has two natural limits. First, conversational states do not always have a Wikipedia article title — when a model thinks *"I do not have conscious experience or subjective feelings"*, the nearest fixed title on the map is only an approximation. Second, in the final layers of a network (`L29`–`L39`), activations rotate toward next-token output logits, compressing cosine similarities so nearest-neighbor lookups on a tall spike can land on an unrelated nearby concept.
+
+In the native desktop inference runners, we pair the 10,000-concept map with **Localized Patchscopes / SelfIE** peak decoding (adapted from Patchscopes and SelfIE for multi-stream residual networks). Because this requires running a live forward pass through the active model, it is not available in the static browser demo above, but it runs interactively on a single local GPU:
+
+- **Quiet terrain (`spike < 35%`):** stays an instant `0 ms` lookup in the 10,000-concept atlas so you can explore the conceptual neighborhood freely.
+- **Active primary peaks:** after a short hover dwell (or click), the viewer sends the layer's full unprojected hidden state (all `3,072` dimensions on `NemoChonk-95B`, with zero 64-D bottleneck) back into the live model at an empirically calibrated semantic layer (`block 8` of `40`), RMS-matched per residual stream inside a prefix-cached few-shot completion prompt. The model verbalizes the exact concept driving that peak in **`120–240 ms`** without interrupting chat generation.
+- **Cross-layer Plato's Key bridge for late layers (`L24`–`L39`):** directly patching an `L29` or `L39` residual into `block 8` fails (`0/5` coherent labels) because the late residual has rotated into logit coordinates. Projecting the late vector through Plato's Key into the shared 64-D Xenobrane and lifting it back through the mid-layer pseudoinverse (`W_PK+` at `L19`) translates it back into the semantic basis before patching — restoring `5/5` accuracy at the final layer (for example, decoding `"Political sovereignty"` from `L39` on an English Civil War prompt, and `"Artificial intelligence"` in `100 ms` from `L39` on a live consciousness-disclaimer response).
+- **Secondary sub-peaks (`35% <= spike < 72%`):** hovering a secondary mountain lifts that cluster's local 64-D direction back to native residual space via `W_PK+` blended with live context (`0.85 / 0.15`), so hovering two separate peaks on the same token decodes two distinct ideas (for example, `"General relativity spacetime curvature"` on one peak and `"Fundamental physical interaction"` on another during a Hawking radiation prompt).
+
+<table class="xeno-tbl">
+<thead><tr><th>Prompt Hidden State (NemoChonk-95B, raw 3,072-D vector, zero text input)</th><th>Model-Decoded SelfIE Concept</th><th class="num">Cached Latency</th></tr></thead>
+<tbody>
+<tr><td>Quantum Chromodynamics (gluons binding quarks via color confinement)</td><td>Strong nuclear force carrier</td><td class="num">205–307 ms</td></tr>
+<tr><td>English Civil War (Parliamentarians vs Charles I over sovereignty)</td><td>English constitutional monarchy</td><td class="num">167 ms</td></tr>
+<tr class="hi"><td>Consciousness disclaimer (no qualia or subjective feelings)</td><td>Human consciousness</td><td class="num">120 ms</td></tr>
+<tr><td>CRISPR-Cas9 (guide RNA directing nuclease DNA cleavage)</td><td>DNA sequence recognition</td><td class="num">206 ms</td></tr>
+<tr><td>Modal jazz improvisation (chord-scale melodies over vamps)</td><td>Musical pitch interval</td><td class="num">236 ms</td></tr>
+<tr><td>Late-layer bridge (L39 live per-token EMA on consciousness disclaimer)</td><td>Artificial intelligence</td><td class="num">100 ms</td></tr>
+</tbody>
+</table>
+
+If you want to try the live Xenobrane viewer and SelfIE peak decoding on your own machine, the reference implementation is in [LeChatonFat](https://github.com/MLTQ/LeChatonFat) (`NemoChonk-95B`), with companion native CUDA/Qt6 runners built for [Qwunner](https://github.com/MLTQ/Qwunner) (`Qwen4-35B`), [Whalord](https://github.com/MLTQ/Whalord) (`DeepSeek-V4.1`), [Squidling](https://github.com/MLTQ/Squidling) (`Inkling-2-Mini`), and [Braid](https://github.com/MLTQ/braid) (`Braid-520M`).
+
 ---
 
 ## Closing the loop: targeted training from the map
