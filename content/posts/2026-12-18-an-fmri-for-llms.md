@@ -53,7 +53,7 @@ I trained Braid-520M for 80,000 steps (5.24B tokens) on a staged curriculum movi
 
 <figure class="xeno-embed">
 <iframe src="../xenobrane/evolution.html" loading="lazy" title="Xenobrane training evolution viewer"></iframe>
-<div class="xeno-cap"><span>Braid-520M evolving from Step 0 to Step 80,000 underneath the frozen 7-model consensus wireframe canopy, centered on Newtonian Gravitation. Drag to orbit, switch planes, or compare against individual reference models.</span><a href="../xenobrane/evolution.html">Open fullscreen viewer →</a></div>
+<div class="xeno-cap"><span>Braid-520M evolving from Step 0 to Step 80,000 underneath the frozen 7-model consensus wireframe canopy, centered on Newtonian Gravitation. Hover anywhere on the surface to inspect local concepts, click to pin, or drag to orbit.</span><a href="../xenobrane/evolution.html">Open fullscreen viewer →</a></div>
 </figure>
 
 What you're watching in the above viewer is the model's "autobrane" growing and evolving through training. So what actually is that? Imagine embedding a few thousand concepts onto a unit hypersphere around a focal topic: every other concept sits along some direction on that sphere, and we push the shell outward for closely related concepts and pull it inward for distant ones, deforming the sphere into a jagged polyhedron. If you then unwrap that deformed shell like a globe unwraps to a flat map, you have the general intuition for a brane representation. The Autobrane is the model's own space, and the Xenobrane is the averaged alien-model representation. Watching the surface move across 83 archived checkpoints (including two branch forks at Steps 26k and 50k that measure run-to-run SGD noise) turned up three patterns and one failed hypothesis included to correct intuitions:
@@ -112,7 +112,7 @@ Instead of collapsing a prompt to a 2D scatter path (which drops multi-domain id
 
 <figure class="xeno-embed">
 <iframe src="../xenobrane/index.html" loading="lazy" title="Xenobrane 3D layer stack viewer across 10,000 concepts"></iframe>
-<div class="xeno-cap"><span>Live 3D layer stack across 10,000 concepts in 20 domains of human knowledge. Pause on any word and scrub the vertical Layer rail on the left to watch L-1 and L+1 morph around the active surface. Switch to Inkling-2-Mini and press Sweep to watch looped-transformer breathing.</span><a href="../xenobrane/index.html">Open fullscreen viewer →</a></div>
+<div class="xeno-cap"><span>Live 3D layer stack across 10,000 concepts in 20 domains of human knowledge. Hover anywhere over the field to inspect which concepts are activating on each spike (click a spike to pin it), pause on any word, and scrub the vertical Layer rail on the left to watch L-1 and L+1 morph live.</span><a href="../xenobrane/index.html">Open fullscreen viewer →</a></div>
 </figure>
 
 ---

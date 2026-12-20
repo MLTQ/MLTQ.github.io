@@ -42,7 +42,11 @@
   #ovCanvas { pointer-events:none; }
   .hud-tl { position:absolute; top:10px; left:12px; background:rgba(11,12,16,0.86); border:1px solid #282c3e; border-radius:3px; padding:5px 9px; font-size:10.5px; color:#f4f5f8; pointer-events:none; max-width:72%; }
   .hud-bl { position:absolute; bottom:10px; left:12px; background:rgba(11,12,16,0.84); border:1px solid #242838; border-radius:3px; padding:6px 9px; font-size:9.5px; color:#b8bccd; pointer-events:none; line-height:1.55; }
+  .hud-br { position:absolute; bottom:10px; right:12px; background:rgba(11,12,16,0.92); border:1px solid #fde047; border-radius:3px; padding:5px 10px; font-size:10px; color:#fef08a; pointer-events:none; display:none; max-width:54%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
   .dot-leg { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .mbar { margin-bottom:4px; padding:2px 4px; border-radius:2px; cursor:pointer; border:1px solid transparent; transition:.12s; }
+  .mbar:hover { background:#1b1f2e; border-color:#3a405c; }
+  .mbar.pinned { background:rgba(253,224,71,0.12); border-color:#fde047; }
 
   aside { width:310px; background:#0f1118; border-left:1px solid #222534; padding:10px 11px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
   .card { background:#141720; border:1px solid #242838; border-radius:3px; padding:8px 10px; }
@@ -54,7 +58,6 @@
   .pill-group { display:flex; gap:5px; margin-top:5px; }
   .pill { flex:1; text-align:center; font-size:10px; padding:4px 6px; border-radius:3px; border:1px solid #2c3146; background:#0c0e14; color:#9498aa; cursor:pointer; }
   .pill.active { border-color:#8f93d9; background:rgba(143,147,217,.22); color:#f4f5f8; font-weight:700; }
-  .mbar { margin-bottom:4px; }
   .mbar-top { display:flex; justify-content:space-between; font-size:10px; margin-bottom:1.5px; }
   .mbar-track { height:4px; background:#1e2230; border-radius:2px; overflow:hidden; }
   .mbar-fill { height:100%; border-radius:2px; }
@@ -116,8 +119,9 @@
       <div><span class="dot-leg" style="background:#f59e0b"></span><b>Active layer L(d)</b> -- 64-D similarity across 10,000 concepts</div>
       <div><span class="dot-leg" style="background:#38bdf8"></span><b>Upper reference (L+1)</b> -- next layer above</div>
       <div><span class="dot-leg" style="background:#fb7185"></span><b>Lower reference (L-1)</b> -- previous layer below</div>
-      <div><span class="dot-leg" style="background:#fde047"></span><b>Consensus canopy</b> -- frozen 6-model reference map and depth column</div>
+      <div><span class="dot-leg" style="background:#fde047"></span><b>Consensus canopy</b> -- hover brane to inspect spikes · click spike to pin</div>
     </div>
+    <div class="hud-br" id="hoverPill"></div>
   </div>
 
   <!-- RIGHT CONTROL & NEAREST-CONCEPT SIDEBAR -->
@@ -158,6 +162,7 @@
       <label class="chk"><input type="checkbox" id="chkCanopy" checked> Consensus canopy</label>
       <label class="chk"><input type="checkbox" id="chkPillar" checked> Depth column &amp; path</label>
       <label class="chk"><input type="checkbox" id="chkDomLbl" checked> 20 domain labels</label>
+      <label class="chk"><input type="checkbox" id="chkPeaks"> Static peak labels (hover always active)</label>
       <label class="chk"><input type="checkbox" id="chkSpin"> Auto-rotate</label>
     </div>
 
@@ -434,8 +439,66 @@ void main() {
 }`;
 const wireFS = `precision highp float; uniform vec4 uColor; void main() { gl_FragColor = uColor; }`;
 
+const pickVS = `
+precision highp float;
+attribute vec3 aCoordH;
+uniform float uYaw, uPitch, uZoom, uW, uH, uWrap, uYOff, uHScale;
+varying vec2 vLonLat01;
+void main() {
+  float lonN = aCoordH.x, latN = aCoordH.y, zb = aCoordH.z;
+  vec3 pFlat = vec3(lonN * 1.68, -0.30 + uYOff + zb * uHScale, latN * 0.94);
+  float lon = lonN * 3.14159265, lat = latN * 1.44513262;
+  float cl = cos(lat), rad = 0.72 + uYOff * 0.42 + zb * (uHScale * 0.62);
+  vec3 pSph = vec3(cl * cos(lon), sin(lat), cl * sin(lon)) * rad;
+  vec3 pos = mix(pFlat, pSph, uWrap);
+  float cy = cos(uYaw), sy = sin(uYaw), cp = cos(uPitch), sp = sin(uPitch);
+  float x1 = pos.x * cy - pos.z * sy, z1 = pos.x * sy + pos.z * cy;
+  float y2 = pos.y * cp - z1 * sp,    z2 = pos.y * sp + z1 * cp;
+  float persp = 5.4 / (5.4 - z2);
+  float sc = min(uW, uH) * 0.305 * uZoom * persp;
+  float yScr = mix(0.06, 0.0, uWrap);
+  vLonLat01 = vec2((lonN + 1.0) * 0.5, (latN + 1.0) * 0.5);
+  gl_Position = vec4((2.0 * x1 * sc) / uW, (2.0 * y2 * sc) / uH - yScr, -z2 / 4.8, 1.0);
+}`;
+const pickFS = `
+precision highp float;
+varying vec2 vLonLat01;
+void main() {
+  float u = clamp(vLonLat01.x, 0.0, 1.0) * 4095.0;
+  float v = clamp(vLonLat01.y, 0.0, 1.0) * 4095.0;
+  float uHi = floor(u / 16.0), uLo = floor(u - uHi * 16.0);
+  float vHi = floor(v / 16.0), vLo = floor(v - vHi * 16.0);
+  gl_FragColor = vec4(uHi / 255.0, vHi / 255.0, (uLo * 16.0 + vLo) / 255.0, 1.0);
+}`;
+
 const progT = linkPr(terrainVS, terrainFS);
 const progW = linkPr(wireVS, wireFS);
+const progP = linkPr(pickVS, pickFS);
+const pLoc = {
+  aCoordH: gl.getAttribLocation(progP, "aCoordH"),
+  uYaw: gl.getUniformLocation(progP, "uYaw"), uPitch: gl.getUniformLocation(progP, "uPitch"),
+  uZoom: gl.getUniformLocation(progP, "uZoom"), uW: gl.getUniformLocation(progP, "uW"),
+  uH: gl.getUniformLocation(progP, "uH"), uWrap: gl.getUniformLocation(progP, "uWrap"),
+  uYOff: gl.getUniformLocation(progP, "uYOff"), uHScale: gl.getUniformLocation(progP, "uHScale"),
+};
+const PW = 256, PH = 160;
+const pickTex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, pickTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, PW, PH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const pickDepth = gl.createRenderbuffer();
+gl.bindRenderbuffer(gl.RENDERBUFFER, pickDepth);
+gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, PW, PH);
+const pickFBO = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, pickFBO);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, pickTex, 0);
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, pickDepth);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+const pickPixels = new Uint8Array(PW * PH * 4);
+let pickSig = "";
 const tLoc = {
   aCoordH: gl.getAttribLocation(progT, "aCoordH"), aGradC: gl.getAttribLocation(progT, "aGradC"),
   uYaw: gl.getUniformLocation(progT, "uYaw"), uPitch: gl.getUniformLocation(progT, "uPitch"),
@@ -485,6 +548,7 @@ const terrainVerts = new Float32Array(NGRID * 6);
 const coarseCan = new Float32Array(GGRID), coarseAct = new Float32Array(GGRID), coarseGhost = new Float32Array(GGRID);
 const curZCan = new Float32Array(NGRID), curZAct = new Float32Array(NGRID);
 const curRes = new Float32Array(C), rawSims = new Float32Array(C);
+const ghostRes = new Float32Array(C), ghostSims = new Float32Array(C);
 
 function uploadWireFromCoarse(vbo, coarseArr) {
   let vo = 0;
@@ -549,8 +613,12 @@ let playingWords = false, sweepingLayers = false, sweepDir = 1;
 let fullStack = false;
 let wrapTarget = 0, wrapAmt = 0;
 let yaw = -0.20, pitch = 0.46, zoom = 0.98;
-let dragging = false, lx = 0, ly = 0;
-let pinnedIdx = -1;
+let dragging = false, dragMoved = false, downX = 0, downY = 0, lx = 0, ly = 0;
+let pinnedIdx = -1, sidebarHoverIdx = -1;
+let hoverActive = false, hoverMX = 0, hoverMY = 0, hoverSurfaceValid = false;
+let hoverLon = 0, hoverLat = 0, hoverH = 0, hoverSpikes = [];
+let lastStageW = 800, lastStageH = 500;
+const hoverPillEl = document.getElementById("hoverPill");
 
 let rawZ = null, emaZ = null, flightPos = null; // [nL * W * K], [nL * W * 3]
 let curNL = 6, curW = 1;
@@ -643,10 +711,12 @@ function onSearch() {
   pinnedIdx = hits.length ? hits[0] : -1;
   box.innerHTML = hits.map(i => {
     const dm = D.domains[cDom[i]];
-    return `<div class="search-hit" onclick="pinConcept(${i})"><span>${D.c_names[i]}</span><span style="color:${dm.c};font-size:9.5px">${dm.n.split("&")[0].trim()}</span></div>`;
+    const isPin = (pinnedIdx === i);
+    return `<div class="search-hit" style="${isPin ? "border-color:#fde047;background:rgba(253,224,71,0.12)" : ""}" onmouseenter="setSidebarHover(${i})" onmouseleave="setSidebarHover(-1)" onclick="pinConcept(${i})"><span>${D.c_names[i]}</span><span style="color:${dm.c};font-size:9.5px">${dm.n.split("&")[0].trim()}</span></div>`;
   }).join("");
 }
-function pinConcept(i) { pinnedIdx = i; }
+function pinConcept(i) { pinnedIdx = (pinnedIdx === i ? -1 : i); updateUiReadout(); }
+function setSidebarHover(i) { sidebarHoverIdx = i; }
 
 function buildVerticalTicks() {
   const sp = D.species[curSpIdx];
@@ -662,7 +732,7 @@ function buildVerticalTicks() {
     el.className = "vtick"; el.id = "vt-" + li;
     el.textContent = sp.layers[li];
     el.onclick = () => {
-      sweepingLayers = false; document.getElementById("sweepBtn").textContent = "↕ Sweep"; document.getElementById("sweepBtn").classList.remove("active");
+      sweepingLayers = false; document.getElementById("sweepBtn").textContent = "Sweep"; document.getElementById("sweepBtn").classList.remove("active");
       layerT = li; sl.value = li; syncAll(true);
     };
     vt.appendChild(el);
@@ -708,7 +778,7 @@ function ensureDecoded() {
   P.words.forEach((w, i) => {
     const el = document.createElement("span");
     el.className = "tok"; el.id = "wt-" + i; el.textContent = w;
-    el.onclick = () => { playingWords = false; document.getElementById("playBtn").textContent = "▶ Play Words"; playT = i; document.getElementById("scrub").value = i; syncAll(true); };
+    el.onclick = () => { playingWords = false; document.getElementById("playBtn").textContent = "Play"; playT = i; document.getElementById("scrub").value = i; syncAll(true); };
     tb.appendChild(el);
   });
   document.getElementById("scrub").max = Math.max(0, curW - 1);
@@ -757,27 +827,29 @@ function sampleZ64(tVal, lVal, outZ) {
 }
 
 function evalZ64ToCoarse(z64, outCoarse, captureTop10) {
+  const sims = captureTop10 ? rawSims : ghostSims;
+  const res = captureTop10 ? curRes : ghostRes;
   let meanR = 0;
   for (let i = 0; i < C; i++) {
     let dot = 0; const uo = i * K;
     for (let k = 0; k < K; k++) dot += uXeno[uo + k] * z64[k];
-    rawSims[i] = dot; meanR += dot;
+    sims[i] = dot; meanR += dot;
   }
   meanR /= C;
   let maxEx = 0.08;
   for (let i = 0; i < C; i++) {
-    const ex = Math.max(0, rawSims[i] - meanR);
-    curRes[i] = ex;
+    const ex = Math.max(0, sims[i] - meanR);
+    res[i] = ex;
     if (ex > maxEx) maxEx = ex;
   }
   const invE = 1.0 / maxEx;
-  for (let i = 0; i < C; i++) curRes[i] = Math.pow(curRes[i] * invE, 1.45);
-  evalCoarseField(curRes, outCoarse);
+  for (let i = 0; i < C; i++) res[i] = Math.pow(res[i] * invE, 1.45);
+  evalCoarseField(res, outCoarse);
 
   if (captureTop10) {
     const topI = new Int32Array(10), topV = new Float32Array(10).fill(-9);
     for (let i = 0; i < C; i++) {
-      const v = rawSims[i];
+      const v = sims[i];
       if (v > topV[9]) {
         let p = 9;
         while (p > 0 && v > topV[p-1]) { topV[p] = topV[p-1]; topI[p] = topI[p-1]; p--; }
@@ -853,6 +925,7 @@ function syncAll(forceUi) {
   }
 
   if (forceUi) updateUiReadout();
+  pickSig = "";
 }
 
 function updateUiReadout() {
@@ -878,7 +951,8 @@ function updateUiReadout() {
   document.getElementById("mindBars").innerHTML = top10Cur.map((it, rk) => {
     const dm = D.domains[cDom[it.id]];
     const pct = Math.max(5, Math.min(100, (it.cos / denom) * 100));
-    return `<div class="mbar"><div class="mbar-top"><span>${rk+1}. ${D.c_names[it.id].slice(0,26)}</span><span style="color:${dm.c};font-weight:700">${it.cos.toFixed(3)}</span></div><div class="mbar-track"><div class="mbar-fill" style="width:${pct}%;background:${dm.c}"></div></div></div>`;
+    const isPin = (pinnedIdx === it.id);
+    return `<div class="mbar${isPin ? " pinned" : ""}" onmouseenter="setSidebarHover(${it.id})" onmouseleave="setSidebarHover(-1)" onclick="pinConcept(${it.id})"><div class="mbar-top"><span style="${isPin ? "color:#fef08a;font-weight:700" : ""}">${rk+1}. ${D.c_names[it.id].slice(0,26)}</span><span style="color:${dm.c};font-weight:700">${it.cos.toFixed(3)}</span></div><div class="mbar-track"><div class="mbar-fill" style="width:${pct}%;background:${dm.c}"></div></div></div>`;
   }).join("");
 }
 
@@ -913,14 +987,270 @@ function drawWireMesh(vbo, yOff, hScale, rgba, widthPx, W, H) {
   gl.drawElements(gl.TRIANGLES, nWSeg * 6, gl.UNSIGNED_SHORT, 0);
 }
 
-// Mouse drag + wheel camera
-glCvs.onmousedown = e => { dragging = true; lx = e.clientX; ly = e.clientY; };
-window.onmouseup = () => { dragging = false; };
+// ===================== LECHATONFAT-STYLE SURFACE PICK & FOCUS INSPECTOR =====================
+function refreshPickBuffer(W, H) {
+  const sig = `${yaw.toFixed(4)}|${pitch.toFixed(4)}|${zoom.toFixed(4)}|${wrapAmt.toFixed(4)}|${W}|${H}|${playT.toFixed(2)}|${layerT.toFixed(2)}|${curSpIdx}|${curPIdx}|${tMode}`;
+  if (pickSig === sig) return;
+  pickSig = sig;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, pickFBO);
+  gl.viewport(0, 0, PW, PH);
+  gl.disable(gl.BLEND);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(progP);
+  gl.uniform1f(pLoc.uYaw, yaw); gl.uniform1f(pLoc.uPitch, pitch); gl.uniform1f(pLoc.uZoom, zoom);
+  gl.uniform1f(pLoc.uW, W); gl.uniform1f(pLoc.uH, H); gl.uniform1f(pLoc.uWrap, wrapAmt);
+  gl.uniform1f(pLoc.uYOff, 0.0); gl.uniform1f(pLoc.uHScale, 0.86);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufTVBO);
+  gl.enableVertexAttribArray(pLoc.aCoordH); gl.vertexAttribPointer(pLoc.aCoordH, 3, gl.FLOAT, false, 24, 0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufTIBO);
+  gl.drawElements(gl.TRIANGLES, triCount, gl.UNSIGNED_SHORT, 0);
+  gl.readPixels(0, 0, PW, PH, gl.RGBA, gl.UNSIGNED_BYTE, pickPixels);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
+
+function updateSurfaceHover(W, H) {
+  if (!hoverActive || dragging || W <= 0 || H <= 0) {
+    hoverSurfaceValid = false;
+    hoverSpikes = [];
+    glCvs.style.cursor = dragging ? "grabbing" : "grab";
+    if (!hoverActive) hoverPillEl.style.display = "none";
+    return;
+  }
+  refreshPickBuffer(W, H);
+  const px0 = Math.max(0, Math.min(PW - 1, Math.round((hoverMX / W) * (PW - 1))));
+  const py0 = Math.max(0, Math.min(PH - 1, Math.round((1.0 - hoverMY / H) * (PH - 1))));
+  let hitOff = -1;
+  if (pickPixels[(py0 * PW + px0) * 4 + 3] >= 128) {
+    hitOff = (py0 * PW + px0) * 4;
+  } else {
+    // 4-texel spiral search so hovering the needle tip of a sharp spike snaps cleanly
+    for (let r = 1; r <= 4 && hitOff < 0; r++) {
+      for (let dy = -r; dy <= r && hitOff < 0; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+          const nx = px0 + dx, ny = py0 + dy;
+          if (nx < 0 || nx >= PW || ny < 0 || ny >= PH) continue;
+          const off = (ny * PW + nx) * 4;
+          if (pickPixels[off + 3] >= 128) { hitOff = off; break; }
+        }
+      }
+    }
+  }
+  if (hitOff < 0) {
+    hoverSurfaceValid = false;
+    hoverSpikes = [];
+    glCvs.style.cursor = "grab";
+    hoverPillEl.style.display = "none";
+    return;
+  }
+
+  const rB = pickPixels[hitOff], gB = pickPixels[hitOff + 1], bB = pickPixels[hitOff + 2];
+  const u12 = (rB << 4) | ((bB >> 4) & 15);
+  const v12 = (gB << 4) | (bB & 15);
+  hoverLon = (u12 / 4095.0) * 2.0 - 1.0;
+  hoverLat = (v12 / 4095.0) * 2.0 - 1.0;
+  hoverH = sampleGrid(curZAct, hoverLon, hoverLat);
+
+  const lonR = hoverLon * Math.PI, latR = hoverLat * 0.46 * Math.PI, cl = Math.cos(latR);
+  const hx = cl * Math.cos(lonR), hy = cl * Math.sin(lonR), hz = Math.sin(latR);
+
+  const deg = +document.getElementById("binSl").value;
+  const rad = deg * Math.PI / 180.0;
+  const kappa = 1.0 / Math.max(1e-5, rad * rad);
+  const spikeBias = (hoverH > 0.20) ? 0.50 : 1.0;
+  const effKappa = kappa * spikeBias;
+  const thetaCut = Math.max(0.13, Math.min(0.55, rad * 1.65));
+  const dCut = Math.cos(thetaCut);
+
+  const kMax = 4;
+  const best = [];
+  let closestId = 0, closestDot = -2.0;
+  for (let i = 0; i < C; i++) {
+    const d = hx * cU3[i * 3] + hy * cU3[i * 3 + 1] + hz * cU3[i * 3 + 2];
+    if (d > closestDot) { closestDot = d; closestId = i; }
+    if (d < dCut) continue;
+    const wGeo = Math.exp(effKappa * (d - 1.0));
+    const cVal = rawSims[i];
+    const score = wGeo * (curRes[i] + 0.015 * Math.max(0.02, cVal + 0.30));
+    if (best.length < kMax || score > best[best.length - 1].score) {
+      const hit = { id: i, cos: cVal, score, h: sampleGrid(curZAct, cLon[i], cLat[i]) };
+      if (best.length < kMax) best.push(hit);
+      else best[best.length - 1] = hit;
+      let p = best.length - 1;
+      while (p > 0 && best[p].score > best[p - 1].score) {
+        const tmp = best[p - 1]; best[p - 1] = best[p]; best[p] = tmp; p--;
+      }
+    }
+  }
+  if (best.length === 0 && C > 0) {
+    best.push({ id: closestId, cos: rawSims[closestId], score: 1.0, h: sampleGrid(curZAct, cLon[closestId], cLat[closestId]) });
+  }
+  hoverSpikes = best;
+  hoverSurfaceValid = best.length > 0;
+  glCvs.style.cursor = hoverSurfaceValid ? "crosshair" : "grab";
+  if (hoverSurfaceValid) {
+    const top = hoverSpikes[0], dm = D.domains[cDom[top.id]];
+    const sgn = top.cos >= 0 ? "+" : "";
+    const pct = Math.round(Math.max(0, Math.min(1, hoverH)) * 100);
+    hoverPillEl.textContent = `${D.c_names[top.id]}  ·  ${dm.n}  ·  cos ${sgn}${top.cos.toFixed(3)}  ·  spike ${pct}%`;
+    hoverPillEl.style.borderColor = dm.c;
+    hoverPillEl.style.display = "block";
+  } else {
+    hoverPillEl.style.display = "none";
+  }
+}
+
+function roundRectPath(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+  c.closePath();
+}
+
+function elideTxt(c, txt, maxW) {
+  if (c.measureText(txt).width <= maxW) return txt;
+  let s = txt;
+  while (s.length > 4 && c.measureText(s + "...").width > maxW) s = s.slice(0, -1);
+  return s + "...";
+}
+
+function drawFocusInspectorCard(anchorX, anchorY, primaryId, cluster, localSpikeH, fromCanvas, W, H) {
+  if (primaryId < 0 || primaryId >= C) return;
+  const dm0 = D.domains[cDom[primaryId]];
+  const domCol = dm0 ? dm0.c : "#fde047";
+  const shortDom = dm0 ? dm0.n.split("&")[0].trim() : "";
+  const sp = D.species[curSpIdx];
+  const li = Math.max(0, Math.min(curNL - 1, Math.round(layerT)));
+  const layerLbl = sp.layers[li];
+  const primaryVal = rawSims[primaryId];
+  const nSub = fromCanvas ? Math.min(3, Math.max(0, cluster.length - 1)) : 0;
+
+  const titleTxt = D.c_names[primaryId].slice(0, 34);
+  const scoreTxt = (primaryVal >= 0 ? "+" : "") + primaryVal.toFixed(3);
+  const spikePct = Math.round(Math.max(0, Math.min(1, localSpikeH)) * 100);
+  const metaTxt = `${shortDom}  ·  ${layerLbl}  ·  spike ${spikePct}%`;
+
+  ov.font = "700 11px 'Space Mono', monospace";
+  const wTitle = ov.measureText(titleTxt).width + ov.measureText(scoreTxt).width + 32;
+  ov.font = "400 10px 'Space Mono', monospace";
+  const wMeta = ov.measureText(metaTxt).width + 26;
+  const cardW = Math.max(225, Math.min(336, Math.max(wTitle, wMeta)));
+  const cardH = 48 + (nSub > 0 ? (10 + nSub * 16) : 0) + (fromCanvas ? 16 : 4);
+
+  let bx = anchorX + 18;
+  let by = anchorY - cardH * 0.45;
+  if (bx + cardW > W - 12) bx = anchorX - cardW - 18;
+  bx = Math.max(12, Math.min(Math.max(12, W - cardW - 12), bx));
+  by = Math.max(48, Math.min(Math.max(48, H - cardH - 38), by));
+
+  // Frosted dark glass card + colored domain accent bar
+  roundRectPath(ov, bx, by, cardW, cardH, 6);
+  ov.fillStyle = "rgba(11, 13, 21, 0.94)";
+  ov.fill();
+  ov.strokeStyle = domCol;
+  ov.lineWidth = 1.25;
+  ov.stroke();
+
+  roundRectPath(ov, bx + 1.5, by + 5, 3, cardH - 10, 1.5);
+  ov.fillStyle = domCol;
+  ov.fill();
+
+  // Row 1: Concept Title + live cosine
+  let y = by + 17;
+  ov.font = "700 11px 'Space Mono', monospace";
+  ov.textAlign = "left";
+  ov.fillStyle = "#f8fafc";
+  ov.fillText(elideTxt(ov, titleTxt, cardW - 72), bx + 11, y);
+  ov.textAlign = "right";
+  ov.fillStyle = domCol;
+  ov.fillText(scoreTxt, bx + cardW - 10, y);
+
+  // Row 2: Domain · Layer · spike %
+  y += 15;
+  ov.font = "400 9.5px 'Space Mono', monospace";
+  ov.textAlign = "left";
+  ov.fillStyle = "#a5adc4";
+  ov.fillText(elideTxt(ov, metaTxt, cardW - 20), bx + 11, y);
+
+  // Row 3: Spike intensity micro-bar
+  y += 8;
+  roundRectPath(ov, bx + 11, y, cardW - 22, 3.5, 1.5);
+  ov.fillStyle = "#1e2234";
+  ov.fill();
+  roundRectPath(ov, bx + 11, y, Math.max(4, (cardW - 22) * Math.max(0, Math.min(1, localSpikeH))), 3.5, 1.5);
+  ov.fillStyle = domCol;
+  ov.fill();
+
+  // Runner-up concepts sharing this spike
+  if (nSub > 0) {
+    y += 9;
+    ov.strokeStyle = "#25293c";
+    ov.lineWidth = 1;
+    ov.beginPath(); ov.moveTo(bx + 11, y); ov.lineTo(bx + cardW - 11, y); ov.stroke();
+    y += 13;
+    ov.font = "400 9.5px 'Space Mono', monospace";
+    for (let k = 1; k <= nSub; k++) {
+      const sh = cluster[k], dmk = D.domains[cDom[sh.id]];
+      const subCol = dmk ? dmk.c : "#cbd5e1";
+      const sScore = (sh.cos >= 0 ? "+" : "") + sh.cos.toFixed(3);
+      ov.textAlign = "left";
+      ov.fillStyle = "#cfd5e6";
+      ov.fillText(elideTxt(ov, `${k + 1}. ${D.c_names[sh.id]}`, cardW - 68), bx + 11, y);
+      ov.textAlign = "right";
+      ov.fillStyle = subCol;
+      ov.fillText(sScore, bx + cardW - 10, y);
+      y += 16;
+    }
+  }
+
+  if (fromCanvas) {
+    ov.font = "700 8.5px 'Space Mono', monospace";
+    ov.textAlign = "left";
+    ov.fillStyle = (pinnedIdx === primaryId) ? "#fde047" : "#7e86a0";
+    ov.fillText(pinnedIdx === primaryId ? "Pinned -- click spike to unpin" : "Click spike to pin", bx + 11, by + cardH - 6);
+  }
+}
+
+// Mouse drag + hover pick + click-to-pin + wheel camera
+glCvs.onmousedown = e => {
+  dragging = true; dragMoved = false;
+  downX = lx = e.clientX; downY = ly = e.clientY;
+  glCvs.style.cursor = "grabbing";
+};
+window.onmouseup = e => {
+  if (dragging && !dragMoved && hoverActive && hoverSurfaceValid && hoverSpikes.length > 0) {
+    const topId = hoverSpikes[0].id;
+    pinnedIdx = (pinnedIdx === topId ? -1 : topId);
+    updateUiReadout();
+  }
+  dragging = false;
+  if (!hoverActive) glCvs.style.cursor = "grab";
+};
 window.onmousemove = e => {
-  if (!dragging) return;
-  yaw += (e.clientX - lx) * 0.008;
-  pitch = Math.max(-0.55, Math.min(1.50, pitch + (e.clientY - ly) * 0.008));
-  lx = e.clientX; ly = e.clientY;
+  if (dragging) {
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 4) dragMoved = true;
+    yaw += dx * 0.008;
+    pitch = Math.max(-0.55, Math.min(1.50, pitch + dy * 0.008));
+    lx = e.clientX; ly = e.clientY;
+    return;
+  }
+  const rc = glCvs.getBoundingClientRect();
+  const mx = e.clientX - rc.left, my = e.clientY - rc.top;
+  if (mx >= 0 && mx <= rc.width && my >= 0 && my <= rc.height) {
+    hoverActive = true; hoverMX = mx; hoverMY = my;
+  } else {
+    hoverActive = false; hoverSurfaceValid = false; hoverSpikes = [];
+    hoverPillEl.style.display = "none";
+  }
+};
+glCvs.onmouseleave = () => {
+  hoverActive = false; hoverSurfaceValid = false; hoverSpikes = [];
+  hoverPillEl.style.display = "none";
 };
 glCvs.onwheel = e => { e.preventDefault(); zoom = Math.max(0.55, Math.min(2.4, zoom * (e.deltaY > 0 ? 0.92 : 1.09))); };
 
@@ -984,7 +1314,11 @@ function loop(ts) {
   // 4. Higher Ghost Branes (drawn floating above active brane!)
   activeGhosts.filter(g => g.yOff > 0).forEach(g => drawWireMesh(ghostVBOs[g.vboIdx], g.yOff, g.hScale, g.col, wirePx * 1.05, W * dpr, H * dpr));
 
-  // ===================== 2D OVERLAY: CONTINENTS, DEPTH PILLAR, RIBBON & PEAKS =====================
+  // 5. Refresh 12-bit surface hover pick buffer ONLY when hovering!
+  lastStageW = W; lastStageH = H;
+  if (hoverActive && !dragging) updateSurfaceHover(W, H);
+
+  // ===================== 2D OVERLAY: CONTINENTS, DEPTH PILLAR, RIBBON & FOCUS INSPECTOR =====================
   ov.setTransform(dpr, 0, 0, dpr, 0, 0);
   ov.clearRect(0, 0, W, H);
   const wi = Math.max(0, Math.min(curW - 1, Math.round(playT)));
@@ -1046,30 +1380,78 @@ function loop(ts) {
     });
   }
 
-  // Top-5 Resonating Concept Mountain Peak Pins on the Active Brane!
-  ov.font = "bold 10px Inter, sans-serif"; ov.textAlign = "left";
-  for (let r = 0; r < Math.min(5, top10Cur.length); r++) {
-    const ci = top10Cur[r].id, dm = D.domains[cDom[ci]];
-    const hA = sampleGrid(curZAct, cLon[ci], cLat[ci]);
-    const [sx, sy, sz] = project3D(cLon[ci], cLat[ci], hA + 0.03, 0.0, 0.86, W, H);
-    if (wrapAmt > 0.5 && sz < -0.1) continue;
-    ov.fillStyle = "#ffffff"; ov.beginPath(); ov.arc(sx, sy, r === 0 ? 4.2 : 3.0, 0, Math.PI*2); ov.fill();
-    const txt = `${r+1}. ${D.c_names[ci].slice(0,26)}`;
-    const tw = ov.measureText(txt).width + 10;
-    const ox = sx + 8, oy = sy - 10 - r * 3;
-    ov.fillStyle = "rgba(8,14,28,0.88)"; ov.fillRect(ox, oy - 9, tw, 14);
-    ov.strokeStyle = dm.c; ov.lineWidth = 1; ov.strokeRect(ox, oy - 9, tw, 14);
-    ov.fillStyle = "#f8fafc"; ov.fillText(txt, ox + 5, oy + 1.5);
+  // Static Top-5 Peak Pins (optional via checkbox; auto-hidden while hovering a spike cleanly)
+  const showPeaks = document.getElementById("chkPeaks").checked && !hoverSurfaceValid && sidebarHoverIdx < 0;
+  if (showPeaks) {
+    ov.font = "bold 10px 'Space Mono', monospace"; ov.textAlign = "left";
+    for (let r = 0; r < Math.min(5, top10Cur.length); r++) {
+      const ci = top10Cur[r].id, dm = D.domains[cDom[ci]];
+      const hA = sampleGrid(curZAct, cLon[ci], cLat[ci]);
+      const [sx, sy, sz] = project3D(cLon[ci], cLat[ci], hA + 0.03, 0.0, 0.86, W, H);
+      if (wrapAmt > 0.5 && sz < -0.1) continue;
+      ov.fillStyle = "#ffffff"; ov.beginPath(); ov.arc(sx, sy, r === 0 ? 4.2 : 3.0, 0, Math.PI*2); ov.fill();
+      const txt = `${r+1}. ${D.c_names[ci].slice(0,26)}`;
+      const tw = ov.measureText(txt).width + 10;
+      const ox = sx + 8, oy = sy - 10 - r * 3;
+      ov.fillStyle = "rgba(8,14,28,0.88)"; ov.fillRect(ox, oy - 9, tw, 14);
+      ov.strokeStyle = dm.c; ov.lineWidth = 1; ov.strokeRect(ox, oy - 9, tw, 14);
+      ov.fillStyle = "#f8fafc"; ov.fillText(txt, ox + 5, oy + 1.5);
+    }
   }
 
-  // Search-pinned Concept Beacon!
+  // Pinned Concept Beacon (click spike or sidebar row to pin across layer/word scrubs!)
   if (pinnedIdx >= 0 && pinnedIdx < C) {
-    const hA = sampleGrid(curZAct, cLon[pinnedIdx], cLat[pinnedIdx]);
-    const [sx, sy] = project3D(cLon[pinnedIdx], cLat[pinnedIdx], hA + 0.06, 0.0, 0.86, W, H);
-    ov.strokeStyle = "#fde047"; ov.lineWidth = 2.2;
+    const dmP = D.domains[cDom[pinnedIdx]];
+    const hBase = sampleGrid(curZAct, cLon[pinnedIdx], cLat[pinnedIdx]);
+    const [sbx, sby] = project3D(cLon[pinnedIdx], cLat[pinnedIdx], 0.0, 0.0, 0.86, W, H);
+    const [sx, sy] = project3D(cLon[pinnedIdx], cLat[pinnedIdx], hBase + 0.04, 0.0, 0.86, W, H);
+    ov.strokeStyle = "rgba(253,224,71,0.55)"; ov.lineWidth = 1.6; ov.setLineDash([3, 3]);
+    ov.beginPath(); ov.moveTo(sbx, sby); ov.lineTo(sx, sy); ov.stroke(); ov.setLineDash([]);
+    ov.strokeStyle = "#fde047"; ov.lineWidth = 2.0;
+    ov.beginPath(); ov.arc(sx, sy, 9, 0, Math.PI*2); ov.stroke();
+    ov.fillStyle = "#fef08a"; ov.beginPath(); ov.arc(sx, sy, 3.5, 0, Math.PI*2); ov.fill();
+    if (!hoverSurfaceValid && sidebarHoverIdx < 0) {
+      const pVal = rawSims[pinnedIdx];
+      const lbl = `${D.c_names[pinnedIdx].slice(0, 28)} (${pVal >= 0 ? "+" : ""}${pVal.toFixed(3)})`;
+      ov.font = "700 10px 'Space Mono', monospace"; ov.textAlign = "left";
+      const tw = ov.measureText(lbl).width + 12;
+      roundRectPath(ov, sx + 12, sy - 9, tw, 17, 3);
+      ov.fillStyle = "rgba(11,13,21,0.92)"; ov.fill();
+      ov.strokeStyle = "#fde047"; ov.lineWidth = 1.1; ov.stroke();
+      ov.fillStyle = "#fef08a"; ov.fillText(lbl, sx + 18, sy + 3);
+    }
+  }
+
+  // Live Hover Focus Reticle & LeChatonFat-style Spike Inspector Card!
+  if (sidebarHoverIdx >= 0 && sidebarHoverIdx < C) {
+    const ci = sidebarHoverIdx, dm = D.domains[cDom[ci]];
+    const hA = sampleGrid(curZAct, cLon[ci], cLat[ci]);
+    const [sx, sy] = project3D(cLon[ci], cLat[ci], hA + 0.03, 0.0, 0.86, W, H);
+    ov.strokeStyle = dm.c; ov.lineWidth = 2.0;
     ov.beginPath(); ov.arc(sx, sy, 10, 0, Math.PI*2); ov.stroke();
-    ov.fillStyle = "#fde047"; ov.font = "bold 10.5px 'Space Mono', monospace";
-    ov.fillText(D.c_names[pinnedIdx], sx + 13, sy + 4);
+    ov.fillStyle = "#ffffff"; ov.beginPath(); ov.arc(sx, sy, 3.6, 0, Math.PI*2); ov.fill();
+    drawFocusInspectorCard(sx, sy, ci, [{ id: ci, cos: rawSims[ci], score: 1, h: hA }], hA, false, W, H);
+  } else if (hoverSurfaceValid && hoverSpikes.length > 0) {
+    const top = hoverSpikes[0], dm = D.domains[cDom[top.id]];
+    const [hx2, hy2] = project3D(hoverLon, hoverLat, hoverH + 0.02, 0.0, 0.86, W, H);
+    const [px2, py2] = project3D(cLon[top.id], cLat[top.id], top.h + 0.03, 0.0, 0.86, W, H);
+    const [pbx, pby] = project3D(cLon[top.id], cLat[top.id], 0.0, 0.0, 0.86, W, H);
+    // Vertical stem + soft surface reticle + connector to #1 peak
+    ov.strokeStyle = dm.c + "88"; ov.lineWidth = 1.3; ov.setLineDash([2.5, 2.5]);
+    ov.beginPath(); ov.moveTo(pbx, pby); ov.lineTo(px2, py2); ov.stroke();
+    ov.beginPath(); ov.moveTo(hx2, hy2); ov.lineTo(px2, py2); ov.stroke(); ov.setLineDash([]);
+    ov.strokeStyle = "rgba(255,255,255,0.75)"; ov.lineWidth = 1.2;
+    ov.beginPath(); ov.arc(hx2, hy2, 6.5, 0, Math.PI*2); ov.stroke();
+    ov.strokeStyle = dm.c; ov.lineWidth = 2.0;
+    ov.beginPath(); ov.arc(px2, py2, 9.5, 0, Math.PI*2); ov.stroke();
+    ov.fillStyle = "#ffffff"; ov.beginPath(); ov.arc(px2, py2, 3.6, 0, Math.PI*2); ov.fill();
+    // Runner-up subtle halo dots
+    for (let k = 1; k < hoverSpikes.length; k++) {
+      const sh = hoverSpikes[k], dmk = D.domains[cDom[sh.id]];
+      const [rx, ry] = project3D(cLon[sh.id], cLat[sh.id], sh.h + 0.025, 0.0, 0.86, W, H);
+      ov.fillStyle = dmk.c; ov.beginPath(); ov.arc(rx, ry, 2.8, 0, Math.PI*2); ov.fill();
+    }
+    drawFocusInspectorCard(hoverMX, hoverMY, top.id, hoverSpikes, hoverH, true, W, H);
   }
 
   requestAnimationFrame(loop);

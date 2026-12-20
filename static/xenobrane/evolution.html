@@ -44,8 +44,25 @@
   .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   #tip {
     position: absolute; pointer-events: none; display: none;
-    background: rgba(11, 12, 16, 0.96); border: 1px solid #8f93d9; border-radius: 3px;
-    padding: 8px 10px; font-size: 10.5px; max-width: 310px; z-index: 30;
+    background: rgba(11, 13, 21, 0.95); border: 1px solid #8f93d9; border-left: 3.5px solid #8f93d9; border-radius: 5px;
+    padding: 8px 11px; font-size: 10px; width: 315px; z-index: 30;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55); font-variant-numeric: tabular-nums;
+  }
+  .tip-row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tip-title { font-weight: 700; color: #f8fafc; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tip-score { font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .tip-meta { color: #a5adc4; font-size: 9.5px; margin-top: 3px; }
+  .tip-bar-bg { height: 3.5px; background: #1e2234; border-radius: 2px; margin: 6px 0 4px; overflow: hidden; }
+  .tip-bar-fill { height: 100%; border-radius: 2px; }
+  .tip-sub-list { border-top: 1px solid #25293c; margin-top: 6px; padding-top: 5px; display: flex; flex-direction: column; gap: 3px; }
+  .tip-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 9.5px; color: #cfd5e6; }
+  .tip-sub-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tip-hint { margin-top: 6px; font-size: 8.5px; font-weight: 700; color: #7e86a0; }
+  #hoverPill {
+    position: absolute; bottom: 10px; right: 12px; pointer-events: none; display: none; z-index: 20;
+    background: rgba(11, 12, 16, 0.92); border: 1px solid #8f93d9; border-radius: 3px;
+    padding: 5px 10px; font-size: 10px; color: #e6e7ec; max-width: 44%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
   }
   aside {
     width: 325px; background: #0f1118; border-left: 1px solid #222534;
@@ -125,11 +142,12 @@
       <div class="hd" id="hudDesc">--</div>
     </div>
     <div id="legend">
-      <div class="lg"><span class="dot" style="background:#818cf8"></span><b>Indigo</b> = Undertrained gap</div>
-      <div class="lg"><span class="dot" style="background:#10b981"></span><b>Green</b> = Aligned region</div>
-      <div class="lg"><span class="dot" style="background:#f43f5e"></span><b>Coral</b> = Overshoot / conflation</div>
-      <div class="lg"><span class="dot" style="background:#fde047"></span><b>Gold</b> = 100 out-of-corpus probes</div>
+      <div class="lg"><span class="dot" style="background:#818cf8"></span><b>Indigo</b> Gap</div>
+      <div class="lg"><span class="dot" style="background:#10b981"></span><b>Green</b> Aligned</div>
+      <div class="lg"><span class="dot" style="background:#f43f5e"></span><b>Coral</b> Overshoot</div>
+      <div class="lg"><span class="dot" style="background:#fde047"></span><b>Gold</b> Out-of-corpus</div>
     </div>
+    <div id="hoverPill"></div>
     <div id="tip"></div>
   </div>
   <aside>
@@ -656,8 +674,65 @@ void main() {
 `;
 const wireFS = `precision highp float; uniform vec4 uColor; void main() { gl_FragColor = uColor; }`;
 
+const pickVS = `
+precision highp float;
+attribute vec3 aCoordH;
+uniform float uYaw, uPitch, uZoom, uW, uH, uWrap;
+varying vec2 vLonLat01;
+void main() {
+  float lonN = aCoordH.x, latN = aCoordH.y, zb = aCoordH.z;
+  vec3 pFlat = vec3(lonN * 1.68, -0.34 + zb * 0.84, latN * 0.94);
+  float lon = lonN * 3.14159265, lat = latN * 1.44513262;
+  float cl = cos(lat), rad = 0.72 + zb * 0.52;
+  vec3 pSph = vec3(cl * cos(lon), sin(lat), cl * sin(lon)) * rad;
+  vec3 pos = mix(pFlat, pSph, uWrap);
+  float cy = cos(uYaw), sy = sin(uYaw), cp = cos(uPitch), sp = sin(uPitch);
+  float x1 = pos.x * cy - pos.z * sy, z1 = pos.x * sy + pos.z * cy;
+  float y2 = pos.y * cp - z1 * sp,    z2 = pos.y * sp + z1 * cp;
+  float persp = 5.4 / (5.4 - z2);
+  float sc = min(uW, uH) * 0.305 * uZoom * persp;
+  float yOff = mix(0.08, 0.0, uWrap);
+  vLonLat01 = vec2((lonN + 1.0) * 0.5, (latN + 1.0) * 0.5);
+  gl_Position = vec4((2.0 * x1 * sc) / uW, (2.0 * y2 * sc) / uH - yOff, -z2 / 4.8, 1.0);
+}`;
+const pickFS = `
+precision highp float;
+varying vec2 vLonLat01;
+void main() {
+  float u = clamp(vLonLat01.x, 0.0, 1.0) * 4095.0;
+  float v = clamp(vLonLat01.y, 0.0, 1.0) * 4095.0;
+  float uHi = floor(u / 16.0), uLo = floor(u - uHi * 16.0);
+  float vHi = floor(v / 16.0), vLo = floor(v - vHi * 16.0);
+  gl_FragColor = vec4(uHi / 255.0, vHi / 255.0, (uLo * 16.0 + vLo) / 255.0, 1.0);
+}`;
+
 const progTerrain = linkProg(terrainVS, terrainFS);
 const progWire    = linkProg(wireVS, wireFS);
+const progPick    = linkProg(pickVS, pickFS);
+const pLoc = {
+  aCoordH: gl.getAttribLocation(progPick, "aCoordH"),
+  uYaw: gl.getUniformLocation(progPick, "uYaw"), uPitch: gl.getUniformLocation(progPick, "uPitch"),
+  uZoom: gl.getUniformLocation(progPick, "uZoom"), uW: gl.getUniformLocation(progPick, "uW"),
+  uH: gl.getUniformLocation(progPick, "uH"), uWrap: gl.getUniformLocation(progPick, "uWrap"),
+};
+const PW = 256, PH = 160;
+const pickTex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, pickTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, PW, PH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const pickDepth = gl.createRenderbuffer();
+gl.bindRenderbuffer(gl.RENDERBUFFER, pickDepth);
+gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, PW, PH);
+const pickFBO = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, pickFBO);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, pickTex, 0);
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, pickDepth);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+const pickPixels = new Uint8Array(PW * PH * 4);
+let pickSig = "";
 
 const triCount = (NLON - 1) * (NLAT - 1) * 6;
 const terrainIdx = new Uint16Array(triCount);
@@ -767,9 +842,13 @@ let playing = false;
 let wrapTarget = 0.0, wrapAmt = 0.0, curWrapEase = 0.0; // Smooth 0.0 (Flat Plane) <-> 1.0 (3D Concept Planet)!
 let pinnedPtLocal = -1;
 let yaw = -0.28, pitch = 0.72, zoom = 1.04;
-let dragging = false, lx = 0, ly = 0;
+let dragging = false, dragMoved = false, downX = 0, downY = 0, lx = 0, ly = 0;
 let hoverPts = [];
+let hoverActive = false, hoverMX = 0, hoverMY = 0;
+let hoverSurfaceValid = false, hoverLon = 0, hoverLat = 0, hoverZB = 0, hoverZA = 0;
+let hoverCluster = []; // Top 4 concepts at hovered point/surface
 let lastSidebarKey = "";
+const hoverPill = document.getElementById("hoverPill");
 
 const scrub = document.getElementById("scrub");
 const subjSel = document.getElementById("subjSel");
@@ -911,6 +990,7 @@ function syncTerrainToPlayT(forceAll=false) {
   curCorr = (dA > 1e-9 && dB > 1e-9) ? (num / Math.sqrt(dA * dB)) : 0.0;
   curRmse = Math.sqrt(mse / (NGRID / 4));
   uploadBraidTerrainToGPU();
+  pickSig = "";
 
   // 4. Update HUD + Sidebar cleanly
   const sName = curSubjShort();
@@ -959,7 +1039,7 @@ function syncTerrainToPlayT(forceAll=false) {
     });
     arr.slice(-2).reverse().filter(x => x.diff > 0.14).forEach(x => {
       gh += `<div class="gap-row coral" onclick="pinPoint(${x.i})">` +
-        `<span class="gap-name">▲ ${x.c.n}</span>` +
+        `<span class="gap-name">[+] ${x.c.n}</span>` +
         `<span class="gap-val" style="color:#f43f5e">+${x.diff.toFixed(2)}</span></div>`;
     });
     document.getElementById("gapList").innerHTML = gh;
@@ -1048,42 +1128,215 @@ document.getElementById("playBtn").onclick = () => {
   if (playing && playT >= M_STEPS - 1.01) { playT = 0; scrub.value = 0; syncTerrainToPlayT(false); }
 };
 
-wrap.onmousedown = e => { dragging = true; lx = e.clientX; ly = e.clientY; };
-window.onmouseup = () => { dragging = false; };
+function refreshPickBuffer(W, H) {
+  const sig = `${yaw.toFixed(4)}|${pitch.toFixed(4)}|${zoom.toFixed(4)}|${curWrapEase.toFixed(4)}|${W}|${H}|${playT.toFixed(2)}|${subjKey}|${mapKey}`;
+  if (pickSig === sig) return;
+  pickSig = sig;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, pickFBO);
+  gl.viewport(0, 0, PW, PH);
+  gl.disable(gl.BLEND);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(progPick);
+  gl.uniform1f(pLoc.uYaw, yaw); gl.uniform1f(pLoc.uPitch, pitch); gl.uniform1f(pLoc.uZoom, zoom);
+  gl.uniform1f(pLoc.uW, W); gl.uniform1f(pLoc.uH, H); gl.uniform1f(pLoc.uWrap, curWrapEase);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufTerrainVBO);
+  gl.enableVertexAttribArray(pLoc.aCoordH); gl.vertexAttribPointer(pLoc.aCoordH, 3, gl.FLOAT, false, 24, 0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufTerrainIBO);
+  gl.drawElements(gl.TRIANGLES, triCount, gl.UNSIGNED_SHORT, 0);
+  gl.readPixels(0, 0, PW, PH, gl.RGBA, gl.UNSIGNED_BYTE, pickPixels);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, glCv.width, glCv.height);
+}
+
+function updateSurfaceHover(W, H) {
+  if (!hoverActive || dragging || W <= 0 || H <= 0) {
+    hoverSurfaceValid = false;
+    hoverCluster = [];
+    tip.style.display = "none";
+    hoverPill.style.display = "none";
+    wrap.style.cursor = dragging ? "grabbing" : "grab";
+    return;
+  }
+
+  // 1. Check direct hit on a visible dot/star first (10px radius)
+  let directHit = null, bestD2 = 100;
+  for (let i = 0; i < hoverPts.length; i++) {
+    const dx = hoverPts[i].sx - hoverMX, dy = hoverPts[i].sy - hoverMY;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < bestD2) { bestD2 = d2; directHit = hoverPts[i]; }
+  }
+
+  let qLon = 0, qLat = 0, hasCoord = false;
+  if (directHit) {
+    qLon = directHit.lon; qLat = directHit.lat; hasCoord = true;
+  } else {
+    refreshPickBuffer(W, H);
+    const px0 = Math.max(0, Math.min(PW - 1, Math.round((hoverMX / W) * (PW - 1))));
+    const py0 = Math.max(0, Math.min(PH - 1, Math.round((1.0 - hoverMY / H) * (PH - 1))));
+    let hitOff = -1;
+    if (pickPixels[(py0 * PW + px0) * 4 + 3] >= 128) {
+      hitOff = (py0 * PW + px0) * 4;
+    } else {
+      for (let r = 1; r <= 4 && hitOff < 0; r++) {
+        for (let dy = -r; dy <= r && hitOff < 0; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+            const nx = px0 + dx, ny = py0 + dy;
+            if (nx < 0 || nx >= PW || ny < 0 || ny >= PH) continue;
+            const off = (ny * PW + nx) * 4;
+            if (pickPixels[off + 3] >= 128) { hitOff = off; break; }
+          }
+        }
+      }
+    }
+    if (hitOff >= 0) {
+      const rB = pickPixels[hitOff], gB = pickPixels[hitOff + 1], bB = pickPixels[hitOff + 2];
+      const u12 = (rB << 4) | ((bB >> 4) & 15);
+      const v12 = (gB << 4) | (bB & 15);
+      qLon = (u12 / 4095.0) * 2.0 - 1.0;
+      qLat = (v12 / 4095.0) * 2.0 - 1.0;
+      hasCoord = true;
+    }
+  }
+
+  if (!hasCoord) {
+    hoverSurfaceValid = false;
+    hoverCluster = [];
+    tip.style.display = "none";
+    hoverPill.style.display = "none";
+    wrap.style.cursor = "grab";
+    return;
+  }
+
+  hoverLon = qLon; hoverLat = qLat;
+  hoverZB = sampleGrid(curZB, hoverLon, hoverLat);
+  hoverZA = sampleGrid(curZA, hoverLon, hoverLat);
+
+  const lonR = hoverLon * Math.PI, latR = hoverLat * 0.46 * Math.PI, cl = Math.cos(latR);
+  const hx = cl * Math.cos(lonR), hy = cl * Math.sin(lonR), hz = Math.sin(latR);
+  const M = D.maps[mapKey];
+  const isPeer = (subjKey !== "braid");
+  const useGlide = document.getElementById("chkGlide").checked;
+  const k0 = Math.max(0, Math.min(M_STEPS - 1, Math.floor(playT)));
+  const k1 = Math.min(M_STEPS - 1, k0 + 1);
+  const u = playT - k0;
+  const pMnnArr = isPeer ? peerMnnDecoded[subjKey] : null;
+  const deg = parseFloat(binSl.value);
+  const rad = Math.max(4.5, deg) * Math.PI / 180.0;
+  const kappa = 1.0 / Math.max(1e-5, rad * rad);
+
+  const cands = [];
+  for (let i = 0; i < N_PTS; i++) {
+    const cid = M.ptIds[i], c = D.concepts[cid];
+    if (!matchesFilter(c)) continue;
+    let ux, uy, uz, bLon, bLat;
+    if (useGlide) {
+      if (isPeer) { ux = peerU[i*3]; uy = peerU[i*3+1]; uz = peerU[i*3+2]; bLon = peerLon[i]; bLat = peerLat[i]; }
+      else {
+        const o0 = (k0 * N_PTS + i) * 3, o1 = (k1 * N_PTS + i) * 3;
+        const tx = smU[o0] + u * (smU[o1] - smU[o0]), ty = smU[o0+1] + u * (smU[o1+1] - smU[o0+1]), tz = smU[o0+2] + u * (smU[o1+2] - smU[o0+2]);
+        const inv = 1.0 / (Math.hypot(tx, ty, tz) || 1e-9);
+        ux = tx * inv; uy = ty * inv; uz = tz * inv;
+        const ll = unitToLonLat(ux, uy, uz); bLon = ll[0]; bLat = ll[1];
+      }
+    } else {
+      ux = aU[i*3]; uy = aU[i*3+1]; uz = aU[i*3+2]; bLon = aLon[i]; bLat = aLat[i];
+    }
+    const d = hx * ux + hy * uy + hz * uz;
+    const isDirect = (directHit && directHit.localIdx === i);
+    if (!isDirect && d < 0.72) continue;
+    const wB_i = isPeer ? peerW[i] : (smW[k0 * N_PTS + i] + u * (smW[k1 * N_PTS + i] - smW[k0 * N_PTS + i]));
+    const rA = aW[i] / curScale, rB = wB_i / curScale, diff = rB - rA;
+    const mnn = isPeer ? pMnnArr[cid] : Math.round(mnnAll[k0 * C_TOTAL + cid] + u * (mnnAll[k1 * C_TOTAL + cid] - mnnAll[k0 * C_TOTAL + cid]));
+    const score = isDirect ? 1e6 : Math.exp(kappa * (d - 1.0)) * (0.35 + Math.abs(diff) + 0.5 * rA);
+    cands.push({ localIdx: i, cid, rA, rB, diff, mnn, lon: bLon, lat: bLat, score });
+  }
+  cands.sort((a, b) => b.score - a.score);
+  hoverCluster = cands.slice(0, 4);
+  hoverSurfaceValid = hoverCluster.length > 0;
+  wrap.style.cursor = hoverSurfaceValid ? "crosshair" : "grab";
+
+  if (!hoverSurfaceValid) {
+    tip.style.display = "none"; hoverPill.style.display = "none"; return;
+  }
+
+  const top = hoverCluster[0], c0 = D.concepts[top.cid], dom0 = D.domains[c0.d];
+  const accent = c0.x ? "#fde047" : (top.diff < -0.14 ? "#818cf8" : (top.diff > 0.14 ? "#f43f5e" : "#10b981"));
+  const statusLbl = top.diff < -0.14 ? "Undertrained gap" : (top.diff > 0.14 ? "Overshoot" : "Aligned");
+  const dStr = (top.diff >= 0 ? "+" : "") + top.diff.toFixed(2);
+  const fillPct = Math.max(4, Math.min(100, (top.rB / Math.max(0.08, top.rA)) * 100));
+  const subHtml = hoverCluster.length > 1
+    ? `<div class="tip-sub-list">${hoverCluster.slice(1).map((x, idx) => {
+        const cx = D.concepts[x.cid];
+        const col = cx.x ? "#fde047" : (x.diff < -0.14 ? "#818cf8" : (x.diff > 0.14 ? "#f43f5e" : "#10b981"));
+        const ds = (x.diff >= 0 ? "+" : "") + x.diff.toFixed(2);
+        return `<div class="tip-sub"><span class="tip-sub-n">${idx + 2}. ${cx.n}</span><span style="color:${col};font-weight:700">${ds} (${x.mnn}%)</span></div>`;
+      }).join("")}</div>`
+    : "";
+  const pinHint = (pinnedPtLocal === top.localIdx)
+    ? `<div class="tip-hint" style="color:#fde047">Pinned -- click surface to unpin</div>`
+    : `<div class="tip-hint">Click surface to pin</div>`;
+
+  tip.style.borderColor = accent;
+  tip.style.borderLeftColor = accent;
+  tip.innerHTML =
+    `<div class="tip-row1"><span class="tip-title">${c0.fn}</span><span class="tip-score" style="color:${accent}">${dStr}</span></div>` +
+    `<div class="tip-meta"><span style="color:${accent};font-weight:700">${statusLbl}</span> · ${dom0} · Overlap <b>${top.mnn}%</b></div>` +
+    `<div class="tip-meta">Consensus <b>${top.rA.toFixed(2)}</b> · ${curSubjShort()} <b>${top.rB.toFixed(2)}</b> (${c0.x ? "out-of-corpus" : D.arts[c0.a]})</div>` +
+    `<div class="tip-bar-bg"><div class="tip-bar-fill" style="width:${fillPct.toFixed(0)}%;background:${accent}"></div></div>` +
+    subHtml + pinHint;
+
+  tip.style.display = "block";
+  const tipH = tip.offsetHeight || 135;
+  let bx = hoverMX + 18, by = hoverMY - tipH * 0.45;
+  if (bx + 322 > W - 10) bx = hoverMX - 322 - 14;
+  bx = Math.max(10, Math.min(Math.max(10, W - 325), bx));
+  by = Math.max(54, Math.min(Math.max(54, H - tipH - 38), by));
+  tip.style.left = bx + "px";
+  tip.style.top = by + "px";
+
+  hoverPill.textContent = `${c0.fn}  ·  ${dom0}  ·  delta ${dStr}  ·  overlap ${top.mnn}%`;
+  hoverPill.style.borderColor = accent;
+  hoverPill.style.display = "block";
+}
+
+wrap.onmousedown = e => {
+  dragging = true; dragMoved = false;
+  downX = lx = e.clientX; downY = ly = e.clientY;
+  wrap.style.cursor = "grabbing";
+};
+window.onmouseup = () => {
+  if (dragging && !dragMoved && hoverActive && hoverSurfaceValid && hoverCluster.length > 0) {
+    const locIdx = hoverCluster[0].localIdx;
+    pinnedPtLocal = (pinnedPtLocal === locIdx ? -1 : locIdx);
+  }
+  dragging = false;
+  if (!hoverActive) wrap.style.cursor = "grab";
+};
 window.onmousemove = e => {
   if (dragging) {
-    yaw += (e.clientX - lx) * 0.007;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 4) dragMoved = true;
+    yaw += dx * 0.007;
     const minP = wrapAmt > 0.3 ? -1.45 : 0.05;
-    pitch = Math.max(minP, Math.min(1.53, pitch + (e.clientY - ly) * 0.007));
+    pitch = Math.max(minP, Math.min(1.53, pitch + dy * 0.007));
     lx = e.clientX; ly = e.clientY;
+    return;
   }
   const rect = glCv.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-  let best = -1, bestD = 169;
-  for (let i = 0; i < hoverPts.length; i++) {
-    const dx = hoverPts[i].sx - mx, dy = hoverPts[i].sy - my;
-    const d2 = dx*dx + dy*dy;
-    if (d2 < bestD) { bestD = d2; best = i; }
-  }
-  if (best >= 0) {
-    const p = hoverPts[best], c = D.concepts[p.cid], dom = D.domains[c.d];
-    const badge = c.x ? `<span style="color:#fde047;font-weight:700">OUT-OF-CORPUS</span>` : `<span style="color:${D.artColors[c.a]};font-weight:700">CURRICULUM · ${D.arts[c.a]}</span>`;
-    const diag = p.diff < -0.14
-      ? `<span style="color:#818cf8;font-weight:700">UNDERTRAINED GAP (delta=${p.diff.toFixed(2)})</span>`
-      : (p.diff > 0.14
-        ? `<span style="color:#f43f5e;font-weight:700">OVERSHOOT (delta=+${p.diff.toFixed(2)})</span>`
-        : `<span style="color:#10b981;font-weight:700">ALIGNED (delta=${p.diff >= 0 ? "+" : ""}${p.diff.toFixed(2)})</span>`);
-    tip.style.display = "block";
-    tip.style.left = Math.min(rect.width - 320, mx + 14) + "px";
-    tip.style.top = Math.max(8, my - 14) + "px";
-    tip.innerHTML =
-      `<div style="font-weight:700;color:#f4f5f8;font-size:11.5px">${c.fn}</div>` +
-      `<div style="margin-top:3px">${badge} · <span style="color:#cbd5e1">${dom}</span> (${c.t})</div>` +
-      `<div style="margin-top:4px">${diag}</div>` +
-      `<div style="color:#9498aa;margin-top:3px">Consensus: <b>${p.rA.toFixed(2)}</b> · ${curSubjShort()}: <b>${p.rB.toFixed(2)}</b> · Overlap: <b>${p.mnn}%</b></div>`;
+  if (mx >= 0 && mx <= rect.width && my >= 0 && my <= rect.height) {
+    hoverActive = true; hoverMX = mx; hoverMY = my;
   } else {
-    tip.style.display = "none";
+    hoverActive = false; hoverSurfaceValid = false; hoverCluster = [];
+    tip.style.display = "none"; hoverPill.style.display = "none";
   }
+};
+wrap.onmouseleave = () => {
+  hoverActive = false; hoverSurfaceValid = false; hoverCluster = [];
+  tip.style.display = "none"; hoverPill.style.display = "none";
 };
 wrap.onwheel = e => { e.preventDefault(); zoom = Math.max(0.55, Math.min(3.2, zoom * (e.deltaY > 0 ? 0.92 : 1.09))); };
 
@@ -1159,7 +1412,7 @@ function draw(ts) {
     playT += dt * rate;
     if (playT >= M_STEPS - 1) {
       if (document.getElementById("chkLoop").checked) playT = 0.0;
-      else { playT = M_STEPS - 1; playing = false; document.getElementById("playBtn").textContent = "▶ Play"; }
+      else { playT = M_STEPS - 1; playing = false; document.getElementById("playBtn").textContent = "Play"; }
     }
     scrub.value = playT.toFixed(2);
     syncTerrainToPlayT(false);
@@ -1280,7 +1533,7 @@ function draw(ts) {
     }
 
     if (inFilt && (showDots || (c.x === 1 && showXeno))) {
-      hoverPts.push({ sx: anchor[0], sy: anchor[1], cid, rA, rB: rB_val, diff, mnn: mnnVal });
+      hoverPts.push({ localIdx: i, sx: anchor[0], sy: anchor[1], lon: bLonN, lat: bLatN, cid, rA, rB: rB_val, diff, mnn: mnnVal });
     }
 
     if (c.x === 1 && showXeno) {
@@ -1365,6 +1618,34 @@ function draw(ts) {
     ctx.strokeRect(bx, by, tw, th);
     ctx.fillStyle = item.i === pinnedPtLocal ? "#ffffff" : txtCol;
     ctx.fillText(txt, bx + 4.5, by + 10.5);
+  }
+
+  // Live Surface Hover Pick + Reticle + Canopy Deficit Tether!
+  if (hoverActive && !dragging) {
+    updateSurfaceHover(W, H);
+    if (hoverSurfaceValid && hoverCluster.length > 0) {
+      const top = hoverCluster[0], c0 = D.concepts[top.cid];
+      const accent = c0.x ? "#fde047" : (top.diff < -0.14 ? "#818cf8" : (top.diff > 0.14 ? "#f43f5e" : "#10b981"));
+      const pSurf = proj(rotWorld(mapWorldPos(hoverLon, hoverLat, hoverZB, false, floatOff, wrapEase)), W, H);
+      const pCan  = proj(rotWorld(mapWorldPos(hoverLon, hoverLat, hoverZA, true, floatOff, wrapEase)), W, H);
+      const pTop  = proj(rotWorld(mapWorldPos(top.lon, top.lat, sampleGrid(curZB, top.lon, top.lat), false, floatOff, wrapEase)), W, H);
+      // Dashed vertical tether to reference canopy + reticle
+      ctx.strokeStyle = accent + "bb"; ctx.lineWidth = 1.5; ctx.setLineDash([3, 2.5]);
+      ctx.beginPath(); ctx.moveTo(pSurf[0], pSurf[1]); ctx.lineTo(pCan[0], pCan[1]); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pSurf[0], pSurf[1]); ctx.lineTo(pTop[0], pTop[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(255,255,255,0.82)"; ctx.lineWidth = 1.25;
+      ctx.beginPath(); ctx.arc(pSurf[0], pSurf[1], 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.arc(pTop[0], pTop[1], 9, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(pTop[0], pTop[1], 3.4, 0, Math.PI * 2); ctx.fill();
+      for (let k = 1; k < hoverCluster.length; k++) {
+        const hk = hoverCluster[k];
+        const pk = proj(rotWorld(mapWorldPos(hk.lon, hk.lat, sampleGrid(curZB, hk.lon, hk.lat), false, floatOff, wrapEase)), W, H);
+        ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(pk[0], pk[1], 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
   }
 
   requestAnimationFrame(draw);
