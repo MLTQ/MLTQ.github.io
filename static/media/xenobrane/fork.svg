@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 336" width="1000" height="336" fill="none" stroke-linejoin="round"><title>Replay from a common prefix</title><desc>Three schedules for an added steering direction. The fork token is evaluated again. An impulse is applied only there. The sustained treatment continues on later steps. Persistent locks are cleared.</desc>
+<text transform="translate(9 24) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start">Shared text</text>
+<text transform="translate(291 24) rotate(0)" fill="#b44829" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">Fork</text>
+<text transform="translate(522 24) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">Continuation</text>
+<path d="M9 41 L990 41" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<rect x="13" y="158" width="29" height="14" rx="3" fill="#d8dee7" stroke="none" stroke-width="1"/>
+<rect x="52" y="158" width="29" height="14" rx="3" fill="#d8dee7" stroke="none" stroke-width="1"/>
+<rect x="91" y="158" width="29" height="14" rx="3" fill="#d8dee7" stroke="none" stroke-width="1"/>
+<path d="M119 165 L166 165" stroke="#495a70" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="166" cy="165" r="5" stroke="none" stroke-width="1.5" fill="#495a70"/>
+<path d="M166 165 C220 165 208 87 262 87H696" stroke="#495a70" stroke-width="2.4"/>
+<circle cx="291" cy="87" r="14" stroke="#495a70" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="369" cy="87" r="14" stroke="#495a70" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="447" cy="87" r="14" stroke="#495a70" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="525" cy="87" r="14" stroke="#495a70" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="603" cy="87" r="14" stroke="#495a70" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="681" cy="87" r="14" stroke="#495a70" stroke-width="2.6" fill="#ffffff"/>
+<text transform="translate(733 84) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Resample</text>
+<text transform="translate(733 108) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">No branch pin</text>
+<path d="M166 165 C220 165 208 165 262 165H696" stroke="#5145ab" stroke-width="2.4"/>
+<circle cx="291" cy="165" r="14" stroke="#5145ab" stroke-width="2.6" fill="#5145ab"/>
+<path d="M285 165 L297 165" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M291 159 L291 171" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="369" cy="165" r="14" stroke="#5145ab" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="447" cy="165" r="14" stroke="#5145ab" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="525" cy="165" r="14" stroke="#5145ab" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="603" cy="165" r="14" stroke="#5145ab" stroke-width="2.6" fill="#ffffff"/>
+<circle cx="681" cy="165" r="14" stroke="#5145ab" stroke-width="2.6" fill="#ffffff"/>
+<text transform="translate(733 162) rotate(0)" fill="#5145ab" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Impulse</text>
+<text transform="translate(733 186) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">One application</text>
+<path d="M166 165 C220 165 208 243 262 243H696" stroke="#007364" stroke-width="2.4"/>
+<circle cx="291" cy="243" r="14" stroke="#007364" stroke-width="2.6" fill="#007364"/>
+<path d="M285 243 L297 243" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M291 237 L291 249" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="369" cy="243" r="14" stroke="#007364" stroke-width="2.6" fill="#007364"/>
+<path d="M363 243 L375 243" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M369 237 L369 249" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="447" cy="243" r="14" stroke="#007364" stroke-width="2.6" fill="#007364"/>
+<path d="M441 243 L453 243" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M447 237 L447 249" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="525" cy="243" r="14" stroke="#007364" stroke-width="2.6" fill="#007364"/>
+<path d="M519 243 L531 243" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M525 237 L525 249" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="603" cy="243" r="14" stroke="#007364" stroke-width="2.6" fill="#007364"/>
+<path d="M597 243 L609 243" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M603 237 L603 249" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="681" cy="243" r="14" stroke="#007364" stroke-width="2.6" fill="#007364"/>
+<path d="M675 243 L687 243" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<path d="M681 237 L681 249" stroke="#ffffff" stroke-width="2" stroke-dasharray="none"/>
+<text transform="translate(733 240) rotate(0)" fill="#007364" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Sustained</text>
+<text transform="translate(733 264) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">Apply at every step</text>
+<path d="M291 46 L291 66" stroke="#b44829" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M9 285 L990 285" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(9 317) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">Token being processed</text>
+<text transform="translate(291 317) rotate(0)" fill="#b44829" font-family="Liberation Mono,monospace" font-size="17" font-weight="600" text-anchor="middle">t</text>
+<text transform="translate(369 317) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="600" text-anchor="middle">t + 1</text>
+<text transform="translate(447 317) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="600" text-anchor="middle">t + 2</text>
+<text transform="translate(525 317) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="600" text-anchor="middle">t + 3</text>
+<text transform="translate(603 317) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="600" text-anchor="middle">t + 4</text>
+<text transform="translate(681 317) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="600" text-anchor="middle">t + 5</text>
+</svg>

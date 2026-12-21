@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Layer stack · Xenobrane</title>
+<title>Autobrane layer stack · Xenobrane</title>
 <style>
 /* Inline so a downloaded viewer remains usable without a network connection. */
 :root {
@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--stroke);gap:12px}
 <header>
   <div class="identity">
     <svg viewBox="0 0 36 36" fill="none" stroke-width="1.6" aria-hidden="true"><path stroke="#b5adff" d="M2 22 18 14 34 22 18 30Z M10 18l16 8m-16 0 16-8"/><path fill="#122d31" stroke="#79e8ce" d="M2 13 18 5 34 13 18 21Z M10 9l16 8m-16 0 16-8"/></svg>
-    <div><div class="brand">Xenobrane</div><h1>Layer stack</h1></div>
+    <div><div class="brand">Autobrane</div><h1>Layer stack</h1></div>
   </div>
   <div class="bar">
     <div class="seg" role="group" aria-label="Projection">
@@ -222,7 +222,7 @@ footer{border-top:1px solid var(--stroke);gap:12px}
       <label class="slider-row"><span>Smoothing</span><input id="emaSl" type="range" min="0.0" max="0.85" step="0.05" value="0.45"><output id="emaVal">0.45</output></label>
       <label class="slider-row"><span>Detail</span><input id="binSl" type="range" min="4.5" max="18.0" step="0.5" value="8.5"><output id="binVal">8.5°</output></label>
       <label class="slider-row"><span>Grid width</span><input id="wireSl" type="range" min="0.4" max="3.0" step="0.1" value="1.2"><output id="wireVal">1.2x</output></label>
-      <label class="chk"><input type="checkbox" id="chkAdj" checked> Adjacent layers (L-1 / L+1)</label>
+      <label class="chk"><input type="checkbox" id="chkAdj" checked> Adjacent samples</label>
       <label class="chk"><input type="checkbox" id="chkCanopy" checked> Consensus canopy</label>
       <label class="chk"><input type="checkbox" id="chkPillar" checked> Depth column &amp; path</label>
       <label class="chk"><input type="checkbox" id="chkDomLbl"> 20 domain labels</label>
@@ -236,7 +236,7 @@ footer{border-top:1px solid var(--stroke);gap:12px}
     </section>
     <section><h2>Nearest concepts · cosine</h2><div id="mindBars"></div></section>
     <section><h2>Overlap with consensus</h2><div id="modTable"></div></section>
-    <section><h2>Reading the map</h2><p>Drag to orbit or select a peak to pin it. Play moves through a recorded prompt. Sweep moves across sampled layers or passes.</p><p>Height reflects 64-dimensional cosine similarity, smoothed over the six-model atlas. The layer slider interpolates between recorded samples.</p></section>
+    <section><h2>Reading the map</h2><p>Drag to orbit or select a peak to pin it. Play moves through a recorded prompt. Sweep moves across sampled layers or passes.</p><p>Each layer has its own Autobrane. Height shows smoothed cosine similarity to concepts on the fixed six-model Xenobrane. The slider interpolates between recorded layers.</p></section>
   </aside>
 </main>
 <div id="tokBar" aria-label="Prompt words"></div>

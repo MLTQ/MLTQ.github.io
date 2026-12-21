@@ -1,7 +1,7 @@
 ---
 title: An fMRI for LLMs
 date: 2026-12-18
-summary: Projecting a language model into a shared multi-model concept space to watch representations form across layers, find what the model is missing, and pick its next training data.
+summary: Mapping concepts at every layer of a language model, naming peaks with SelfIE, replaying an answer with a concept activated, and using gaps in the map to select training data.
 tags: Interpretability, Pretraining, Representations
 project: braid
 draft: false
@@ -13,7 +13,7 @@ custom_header: true
 <div>
 <div class="xb-kicker">Mechanistic interpretability</div>
 <h1>An <em>fMRI</em> for LLMs</h1>
-<p>How a language model organizes concepts, where it diverges from other models, and what to train it on next.</p>
+<p>How to follow a concept across layers, replay an answer with that concept turned up or down, and use the same map to choose training data.</p>
 <nav aria-label="Research materials">
 <a class="xb-paper" href="../xenobrane/toroid-xenobrane-preprint.pdf"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h8l4 4v12H4z M11 2v5h5 M7 10h6 M7 13h6"/></svg>Preprint <span>PDF</span></a>
 <a href="#evolution">Training evolution <span>↓</span></a>
@@ -30,15 +30,18 @@ custom_header: true
 <a href="#method">Method</a>
 <a href="#training">Training</a>
 <a href="#alignment">Alignment</a>
-<a href="#inference">Inference</a>
+<a href="#inference">Layers</a>
+<a href="#selfie">SelfIE</a>
+<a href="#branching">Branch replay</a>
 <a href="#selection">Data selection</a>
-<a href="#limits">Limits</a>
+<a href="#limits">Future work</a>
 </nav>
 
 <div class="xb-abstract">
 <h2>Abstract</h2>
 <div>
 <p>I built two maps to study how a language model organizes concepts. The <strong class="auto">Autobrane</strong> represents the model’s own geometry. The <strong class="xeno">Xenobrane</strong> is a frozen reference built by aligning other models on the same set of concepts. Braid, the model I’m studying, contributes nothing to that reference.</p>
+<p>I can also build an Autobrane at every layer as the model writes. I can stop on a token, ask the model to name a peak with SelfIE, and replay the rest of the answer with a concept strengthened or suppressed. An unsteered replay helps separate the effect of that change from the variation I’d get by sampling again.</p>
 <p>Comparing the maps suggests where to look for gaps in training. I tested that idea by continuing Braid’s training on documents selected from those regions. On held-out passages about the target concepts, perplexity fell from 15.89 to 15.64, compared with 15.84 for a matched uniform sample.</p>
 </div>
 </div>
@@ -56,7 +59,7 @@ Instead of asking how surprised a model is by words, you can ask how it organize
 
 Put those together and you get a direct diagnostic instrument. Take several independent model families, extract how each arranges a fixed bank of concepts in its middle layers, and average their aligned geometries into a single frozen reference surface. We call that external consensus surface a **Xenobrane** (*xeno-* because the model being evaluated is excluded from building it, it is an alien brane).
 
-To read the map, choose a focal concept such as Newtonian gravitation. For each other concept, compare its cosine similarity to the focal concept in Braid with the corresponding similarity in the reference. A negative difference means the pair is less closely related in Braid. Whether that difference identifies useful training data is an experimental question.
+The model’s own map, its **Autobrane**, can be measured at any layer. For the training study I use the state just before Braid’s coda. To read the map, choose a focal concept such as Newtonian gravitation. For each other concept, compare its cosine similarity to the focal concept in Braid with the corresponding similarity in the reference. A negative difference means the pair is less closely related in Braid. Whether that difference identifies useful training data is an experimental question.
 
 <div class="xb-formula" role="math" aria-label="Residual equals the similarity of the pair in the Autobrane minus its similarity in the Xenobrane">
 <span>Δ<sub>ij</sub></span> = <span class="auto">cos<sub>Autobrane</sub>(i, j)</span> − <span class="xeno">cos<sub>Xenobrane</sub>(i, j)</span>
@@ -78,7 +81,7 @@ The colored surface is Braid’s Autobrane. Imagine embedding a few thousand con
 
 - **Coarse outline first, fine detail 53× later ("progressive greebling").** Measuring out-of-sample alignment on 159 held-out concepts, the broad macro silhouette (principal axes 1–4) reaches 75% lock-in by Step 1,000, just 1.3% into training, and stays steady for the next 79,000 steps. Fine conceptual distinctions (axes 17–64) take 53 times longer (Step 53,000), sitting far below the run-to-run SGD ceiling at intermediate steps and confirming the late climb is real geometric carving rather than stochastic drift.
 - **Compress, then carve.** During early training (2–3 recurrence passes), concepts pull together and effective dimensionality drops from 285 to 172. When deeper recurrence unlocks (`N = 4` and `N = 6`), effective dimensionality rebounds while unrelated concepts push apart and direct prerequisite links stay glued together, doubling their separation margin.
-- **Test-time refinement inside one forward pass.** At step 71,000, I compared each pass with the eight-pass representation. The coarse axes already reach 99.99% similarity on the first pass. For the finest band (PC 65–192), the residual (`1 − CKA`) falls from 0.01777 at pass 1 to 0.00010 at pass 6. Perplexity also falls across all seven subjects from one pass to four.
+- **How much detail does recurrence add?** At step 71,000 I ran the same 318 probes at six recurrence depths. Each depth uses a different integration schedule. I measured the residual (`1 − CKA`) against the eight-pass run. For PC 65–192 it fell from 0.0177672 at one pass to 0.0000988026 at six, a **179.83× reduction** (about 180×). Starting at two passes instead gives **10.98×**. In a separate test, perplexity fell across all seven subjects from one pass to four.
 - **What did not happen.** I expected each curriculum stage switch to cause a local velocity spike inside whichever domain was being trained. It did not. The relative movement ratio stayed flat (`0.93x–1.04x`). New material re-triangulated the shared manifold globally rather than patching isolated islands.
 
 To test whether the staged curriculum mattered, and whether any ordering produces the same geometry, we trained four matched 31.5M control models with identical per-subject token counts and the same random seed. The ordering was monotonic across language perplexity, prerequisite-graph alignment, and cross-scale CKA (with Spiral + DepthCurr winning every single metric): staged curriculum plus progressive depth beat uniform shuffling plus progressive depth, which beat flat uniform shuffling, which squarely beat reverse order (hardest material first). That makes intuitive sense under the initial mental model — you don't add fine detail to a sculpture before you cut the macro form. The checkpoint curves explain why: reverse and flat schedules harden too early on complex text, whereas staging simpler material first preserves plasticity until deeper passes unlock.
@@ -86,7 +89,7 @@ To test whether the staged curriculum mattered, and whether any ordering produce
 <figure class="xb-plot">
 <div class="xb-heading"><span>Fig. 01 &nbsp; / &nbsp; How concept geometry takes shape</span><a href="media/xenobrane/progressive-greebling.png">Full size ↗</a></div>
 <a class="xb-image" href="media/xenobrane/progressive-greebling.png" aria-label="View figure 01 at full resolution"><img src="media/xenobrane/progressive-greebling.png" loading="lazy" width="3098" height="1878" alt="Progressive greebling, effective rank carving, and test-time recurrence refinement across Braid-520M checkpoints"></a>
-<figcaption>On 159 held-out concepts, the coarse axes reach 75% alignment at step 1,000. The fine axes reach the same threshold at step 53,000. This analysis uses the step 71,000 checkpoint as its reference.</figcaption>
+<figcaption>On 159 held-out concepts, the coarse axes reach 75% alignment at step 1,000. The fine axes reach the same threshold at step 53,000. Panel F holds the checkpoint fixed at step 71,000 and varies the number of recurrent passes. The eight-pass run is the reference.</figcaption>
 </figure>
 
 <h2 class="xb-section" id="alignment"><span>03</span>Seven architectures, one shared map</h2>
@@ -121,18 +124,36 @@ Three patterns stand out in these measurements.
 - **Looped transformers breathe across passes.** Probing `Inkling-2-Mini` across all eight visits of its 3-pass loop produced a three-cycle sawtooth: on every pass, activations pull into shared conceptual agreement mid-loop (layer 11), step out into internal loop-feedback coordinates at the loop boundary (layer 17), and pull back into consensus at final readout.
 - **Weight sharing concentrates conceptual geometry.** Despite being 100x to 1,400x smaller than the frontier models — and excluded from the consensus — `Braid-520M` climbs from 15.0% at initialization to 69.5% neighbor overlap (`CKA = 0.915`), exceeding 763B `DeepSeek-V4.1`. Forcing a shared 6-layer core to act as an iterative fixed point concentrates semantic structure in one place rather than spreading it across dozens of distinct unshared blocks.
 
-<h2 class="xb-section" id="inference"><span>04</span>Inside a forward pass across 10,000 concepts</h2>
+<h2 class="xb-section" id="inference"><span>04</span>An Autobrane at every layer</h2>
 
-Running this map live inside a local inference engine exposed a flaw in the first 1,000-concept bank: because 63% of its nodes came from school-curriculum topics, adult subjects got squeezed into a strip covering only 13% of the map.
+When I’m watching an answer form, I want to ask two different questions. As the model writes about a black hole, when does *event horizon* become a strong match? And at the word *horizon*, which layers are closest to that concept?
 
-We rebuilt the reference map across **20 evenly balanced domains of human knowledge** — from mathematics, physics, and computing to world history, law, medicine, philosophy, literature, and music — scaling first to 1,000 curated topics and then to **10,000 concepts** drawn from Wikipedia's Level 4 and Level 5 Vital Articles (500 concepts per domain, each paired with its encyclopedic lead). The same structure held at 10x scale, where random 25-neighbor overlap drops to 0.25%:
+The first question follows a single layer through time. The second holds the text still and moves through depth. **Every layer has its own Autobrane.** For a recurrent model, I can also sample the same block on successive visits. Shared weights can produce different states on each visit.
 
-- **NemoChonk-95B** leads the 10,000-concept 6-model consensus at **62.9% leave-one-out overlap** (67.2% vs consensus, `CKA = 0.960`, 251x above chance).
-- **Excluded Braid-520M ranks #2 out of all 7 models at 59.7%** (`CKA = 0.899`, 239x above chance), ahead of `Inkling-2-Mini` (59.2%), `RoBERTa-Base` (54.2%), `LFM3-1.7B` (49.8%), and 35B `Qwen4-35B` (49.7%).
-- **Inkling-2-Mini shows the same 3-cycle breathing sawtooth** across all 10,000 topics (`48.8% -> 43.1% -> 41.3% -> 41.6% -> 38.7% -> 41.0% -> 40.3% -> 42.2%`).
-- **Live single-pass recall out of 10,000 topics:** Running `NemoChonk-95B` live through the 6.7 MB 10,000-concept projection pack, prompts about *Quantum Chromodynamics* and *CRISPR gene editing* each land on their corresponding topic #1 out of 10,000 (`cos = 0.837` and `0.825`), while *English Civil War* lands on *Protestant Reformation* and *American, French & Haitian Revolutions* (`cos = 0.797`).
+For each token and layer, the native runner can normalize the hidden state and apply a Plato’s Key projection fitted for that layer. The resulting 64-dimensional vector is scored against the same 10,000 concept directions at every depth. Keeping those directions fixed is what makes the stack readable. A peak can grow, weaken or move to another neighborhood while the reference coordinates stay put.
 
-Instead of collapsing a prompt to a 2D scatter path (which drops multi-domain ideas into empty space between clusters), we compute the 64-D cosine similarity between a layer's hidden state and all 10,000 concepts, then sculpt that similarity as a continuous 3D surface. Stacking the active layer between translucent surfaces for the layer below (`L-1`) and the layer above (`L+1`) lets you watch concepts assemble across depth in real time without training sparse autoencoders — an fMRI for the forward pass.
+The **Autobrane** is the model’s changing surface. The **Xenobrane** is the shared reference. In the training map, height is about the relationship between two concepts. In the live view, it’s about the relationship between a hidden state and each concept. The viewer smooths and rescales the terrain for display, so I use the cosine scores to compare layers. A tall peak is neither a probability nor a measure of how confident the model is in its answer.
+
+### One word, six views
+
+In the recorded Hawking radiation example, stop at display position 14, *horizon*. The replay spaces its 24 word labels across 33 model positions, so they mark approximate locations in the prompt. Keep NemoChonk-95B in **Cumulative** mode with smoothing at 0.45 and move the layer slider. At block 14 the closest atlas entry concerns the Higgs mechanism. By block 32 it’s general relativity. At block 39 it’s *Event horizon*. The same text produces three different nearest neighbors. Reading only the last one would hide the other two.
+
+<figure class="xb-readout" id="horizon">
+<table><caption>Nearest concept at “horizon” · Word 14 of 24</caption>
+<thead><tr><th scope="col">Block</th><th scope="col">Cumulative</th><th scope="col">Single word</th></tr></thead>
+<tbody>
+<tr><th scope="row">B8</th><td>Gravitational waves<span class="xb-score" style="--level:74.8%">0.748</span></td><td>Active galactic nuclei<span class="xb-score" style="--level:61.1%">0.611</span></td></tr>
+<tr><th scope="row">B14</th><td>Higgs mechanism<span class="xb-score" style="--level:78.6%">0.786</span></td><td>Gravitational waves<span class="xb-score" style="--level:57.7%">0.577</span></td></tr>
+<tr><th scope="row">B20</th><td>Higgs mechanism<span class="xb-score" style="--level:71.5%">0.715</span></td><td>Black hole thermodynamics<span class="xb-score" style="--level:61.4%">0.614</span></td></tr>
+<tr><th scope="row">B26</th><td>Schrödinger equation<span class="xb-score" style="--level:53.1%">0.531</span></td><td>Bose–Einstein condensate<span class="xb-score" style="--level:45.1%">0.451</span></td></tr>
+<tr><th scope="row">B32</th><td>General relativity<span class="xb-score" style="--level:82.3%">0.823</span></td><td>Black hole thermodynamics<span class="xb-score" style="--level:69.5%">0.695</span></td></tr>
+<tr><th scope="row">B39</th><td>Event horizon<span class="xb-score" style="--level:66.9%">0.669</span></td><td>Convex set<span class="xb-score" style="--level:55.7%">0.557</span></td></tr>
+</tbody>
+</table>
+<figcaption>Recorded NemoChonk-95B replay, “Hawking radiation.” Each bar shows the winning cosine on a scale from 0 to 1. Titles are shortened. Both modes apply 0.45 smoothing, so even “Single word” carries some signal from earlier words.</figcaption>
+</figure>
+
+In the viewer, switch from **Cumulative** to **Single word** to see how much the readout depends on how the words are pooled. At block 39, *horizon* now picks out *Convex set*. This is a useful failure case. A nearest neighbor always exists, even when the title is a poor description of the passage.
 
 <figure class="xb-viewer" id="layers">
 <div class="xb-heading"><span>Interactive &nbsp; / &nbsp; Layer stack</span><a href="../xenobrane/index.html">Open viewer ↗</a></div>
@@ -140,20 +161,46 @@ Instead of collapsing a prompt to a 2D scatter path (which drops multi-domain id
 <figcaption>Choose a recorded prompt, pause on a word, then move the layer slider. The solid surface shows similarity to 10,000 concepts. The neighboring meshes show the adjacent sampled layers. This demo replays saved activations.</figcaption>
 </figure>
 
-### Decoding a peak with SelfIE
+### The live stack in LeChatonFat
 
-Hovering over the 10,000-concept map is instant and works well for exploring surrounding terrain, but a fixed encyclopedic atlas has two natural limits. First, conversational states do not always have a Wikipedia article title — when a model thinks *"I do not have conscious experience or subjective feelings"*, the nearest fixed title on the map is only an approximation. Second, in the final layers of a network (`L29`–`L39`), activations rotate toward next-token output logits, compressing cosine similarities so nearest-neighbor lookups on a tall spike can land on an unrelated nearby concept.
+The desktop tab is still called **Xenobrane**. The solid surface you inspect there is the active layer’s **Autobrane**. In the capture below I’ve selected block 19. The lower red mesh shows block 9, and the two blue meshes show blocks 29 and 39. The gold mesh is the fixed reference. The vertical path connects the selected token across depths, while the token ribbon traces the sequence at a chosen depth.
 
-In the native desktop inference runners, we pair the 10,000-concept map with **Localized Patchscopes / SelfIE** peak decoding (adapted from Patchscopes and SelfIE for multi-stream residual networks). Because this requires running a live forward pass through the active model, it is not available in the static browser demo above, but it runs interactively on a single local GPU:
+<figure class="xb-plot xb-capture" id="live-stack">
+<div class="xb-heading"><span>Desktop &nbsp; / &nbsp; Autobrane layer stack</span><a href="media/xenobrane/lechaton-layer-stack.png">Full size ↗</a></div>
+<a class="xb-image" href="media/xenobrane/lechaton-layer-stack.png" aria-label="Open the full LeChatonFat capture"><img src="media/xenobrane/lechaton-layer-stack.png" width="1880" height="1031" loading="lazy" alt="LeChatonFat shows four stacked NemoChonk surfaces at L9, L19, L29 and L39, with L19 selected, an active Pirate pin at +1.0, and a forked continuation below."></a>
+<figcaption>NemoChonk-95B on the 10,000-concept atlas. The gold “Pirate” handle is a direction I chose to activate. The ranking at the right is a separate measurement of the current state. A pin label and the nearest atlas title need not agree.</figcaption>
+</figure>
 
-- **Quiet terrain (`spike < 35%`):** stays an instant `0 ms` lookup in the 10,000-concept atlas so you can explore the conceptual neighborhood freely.
-- **Active primary peaks:** after a short hover dwell (or click), the viewer sends the layer's full unprojected hidden state (all `3,072` dimensions on `NemoChonk-95B`, with zero 64-D bottleneck) back into the live model at an empirically calibrated semantic layer (`block 8` of `40`), RMS-matched per residual stream inside a prefix-cached few-shot completion prompt. The model generates a verbal label for that peak in **`120–240 ms`** without interrupting chat generation.
-- **Cross-layer Plato's Key bridge for late layers (`L24`–`L39`):** directly patching an `L29` or `L39` residual into `block 8` fails (`0/5` coherent labels) because the late residual has rotated into logit coordinates. Projecting the late vector through Plato's Key into the shared 64-D Xenobrane and lifting it back through the mid-layer pseudoinverse (`W_PK+` at `L19`) translates it back into the semantic basis before patching — restoring `5/5` accuracy at the final layer (for example, decoding `"Political sovereignty"` from `L39` on an English Civil War prompt, and `"Artificial intelligence"` in `100 ms` from `L39` on a live consciousness-disclaimer response).
-- **Secondary sub-peaks (`35% <= spike < 72%`):** hovering a secondary mountain lifts that cluster's local 64-D direction back to native residual space via `W_PK+` blended with live context (`0.85 / 0.15`), so hovering two separate peaks on the same token decodes two distinct ideas (for example, `"General relativity spacetime curvature"` on one peak and `"Fundamental physical interaction"` on another during a Hawking radiation prompt).
+The number of visible surfaces is configurable. This run recorded four depths. The browser example above recorded six. Four of its six projections use the nearest available calibration block. In the [companion article](autobranes-and-xenobranes.html#profile) you can follow a single concept across all six and see how the pooling rule changes its rank. To measure all 40 blocks of NemoChonk, the [native server](https://github.com/MLTQ/LeChatonFat/blob/main/apps/serve/main.cpp) accepts `--tap-blocks all`, and the [calibration tool](https://github.com/MLTQ/LeChatonFat/blob/main/tools/fit_xenobrane.py) accepts `--blocks all`. The two selections need to match. A smooth transition between two recorded layers is an interpolation. Only the recorded layers supply measurements.
+
+### Why I rebuilt the atlas
+
+Running this map live inside a local inference engine exposed a flaw in the original concept bank. School subjects accounted for 63% of its entries, squeezing adult subjects into just 13% of the map.
+
+We rebuilt the reference map across **20 evenly balanced domains of human knowledge** — from mathematics, physics, and computing to world history, law, medicine, philosophy, literature, and music — scaling first to 1,000 curated topics and then to **10,000 concepts** (1,000 curated anchors and 9,000 Wikipedia Vital Articles, with 500 concepts per domain). With 10,000 entries, two random lists of 25 neighbors overlap by just 0.25% on average.
+
+- **NemoChonk-95B** leads the 10,000-concept 6-model consensus at **62.9% leave-one-out overlap** (67.2% vs consensus, `CKA = 0.960`, 251x above chance).
+- **Excluded Braid-520M ranks #2 out of all 7 models at 59.7%** (`CKA = 0.899`, 239x above chance), ahead of `Inkling-2-Mini` (59.2%), `RoBERTa-Base` (54.2%), `LFM3-1.7B` (49.8%), and 35B `Qwen4-35B` (49.7%).
+- **Inkling-2-Mini shows the same 3-cycle breathing sawtooth** across all 10,000 topics (`48.8% -> 43.1% -> 41.3% -> 41.6% -> 38.7% -> 41.0% -> 40.3% -> 42.2%`).
+- **Live single-pass recall out of 10,000 topics:** Running `NemoChonk-95B` live through the 6.7 MB 10,000-concept projection pack, prompts about *Quantum Chromodynamics* and *CRISPR gene editing* each land on their corresponding topic #1 out of 10,000 (`cos = 0.837` and `0.825`), while *English Civil War* lands on *Protestant Reformation* and *American, French & Haitian Revolutions* (`cos = 0.797`).
+
+<h2 class="xb-section" id="selfie"><span>05</span>Asking the model to name a peak</h2>
+
+An encyclopedia has an entry for *human consciousness*. It’s less likely to contain an entry for *the assistant explaining that it has no subjective experience*. Searching the atlas and asking the model to describe a state give me two ways to inspect that difference.
+
+The first is a lookup. The second adapts [SelfIE](https://arxiv.org/abs/2403.10949) and [Patchscopes](https://arxiv.org/abs/2401.06102). I pause the flight and hover over a peak. At or above the viewer’s 35% display threshold, the desktop app can send a vector to a separate labeling prompt. The runner patches it into the placeholder at block 8, matching the scale of each residual stream, and asks NemoChonk for a short description. The label is generated by the model. It can be wrong.
+
+Which vector goes into the prompt depends on where I point.
+
+- **Main peak at an early or middle layer.** The decoder uses the full 3,072-dimensional direction from the selected state, with the chosen temporal smoothing. It doesn’t have to reconstruct that direction from the atlas.
+- **Main peak at a late layer.** A state close to the output can be hard to read at block 8. For blocks 29 and 39 in this capture, I project the state to the shared space, then lift it into the coordinates of block 19 with a regularized pseudoinverse. This translation is lossy.
+- **A separate peak at the same token.** The viewer uses the neighborhood under the pointer. It lifts the local cluster direction and blends it with the live context in an 85/15 ratio. Proximity to the leading peak determines which route is used, so even a tall secondary peak can get its own label.
+
+For example, two peaks in the Hawking radiation calibration produced “General relativity spacetime curvature” and “Fundamental physical interaction.” The local atlas directions helped form those prompts. I use those labels to plan an intervention. They can’t independently establish that the model used both ideas.
 
 <div class="xb-table" tabindex="0" role="region" aria-label="Labels decoded from NemoChonk-95B hidden states">
 <table><caption>Labels decoded from NemoChonk-95B hidden states</caption>
-<thead><tr><th scope="col">Prompt state (3,072-D, no text input)</th><th scope="col">SelfIE label</th><th scope="col" class="num">Cached Latency</th></tr></thead>
+<thead><tr><th scope="col">Source of the patched state</th><th scope="col">SelfIE label</th><th scope="col" class="num">Cached latency</th></tr></thead>
 <tbody>
 <tr><th scope="row">Quantum Chromodynamics (gluons binding quarks via color confinement)</th><td>Strong nuclear force carrier</td><td class="num">205–307 ms</td></tr>
 <tr><th scope="row">English Civil War (Parliamentarians vs Charles I over sovereignty)</th><td>English constitutional monarchy</td><td class="num">167 ms</td></tr>
@@ -165,11 +212,45 @@ In the native desktop inference runners, we pair the 10,000-concept map with **L
 </table>
 </div>
 
-If you want to try the live Xenobrane viewer and SelfIE peak decoding on your own machine, the reference implementation is in [LeChatonFat](https://github.com/MLTQ/LeChatonFat) (`NemoChonk-95B`), with companion native CUDA/Qt6 runners built for [Qwunner](https://github.com/MLTQ/Qwunner) (`Qwen4-35B`), [Whalord](https://github.com/MLTQ/Whalord) (`DeepSeek-V4.1`), [Squidling](https://github.com/MLTQ/Squidling) (`Inkling-2-Mini`), and [Braid](https://github.com/MLTQ/braid) (`Braid-520M`).
+These examples come from the desktop calibration. Cached timings depend on the machine and the current workload. The browser replay has no model attached, so it can show the nearest atlas entries but cannot generate a new label.
 
-<h2 class="xb-section" id="selection"><span>05</span>Selecting training data from the map</h2>
+<h2 class="xb-section" id="branching"><span>06</span>Replay the answer from a chosen token</h2>
 
-Everything above is observation. The direct implication of having a xeno- and autobrane is that one might train the model by targeting the largest delta between them. The causal test is simple: if a valley between Braid's brane and the reference brane marks what the model does not know, does training on natural documents drawn from that valley close the gap faster than uniform data or high-perplexity selection?
+Suppose the model is explaining the English Civil War. At the point where it starts discussing Parliament, I want to know how much the rest of the answer depends on the idea of monarchy. I can keep the words up to that point exactly the same and change a direction inside the model before it predicts the next word.
+
+### From a concept to an intervention
+
+In **Search · Sculpt**, I can choose an atlas entry or type a phrase such as *monarchy, kings, Charles I, crown, throne*. The atlas route lifts a concept vector back into the model. The phrase route runs the text through the model, averages the selected block’s states without the beginning-of-sequence token, and subtracts the calibration mean. I can inspect the nearest atlas entries before committing to either direction.
+
+Dragging a handle changes a **local preview** of the surface. That’s a sketch of the intervention I’m requesting. When I select **Re-run from tok**, the preview switches off. The server keeps the prefix through the selected token, recomputes that token with the intervention, and generates a fresh continuation. The old trajectory remains as a translucent trail. I can compare both where the paths separate and what changes in the text.
+
+In the current NemoChonk configuration, a positive pin adds a scaled direction across blocks 16–28 in all three residual streams. A negative pin pushes the other way and attenuates any positive projection onto that direction. This is a temporary change to activations. The model weights stay fixed.
+
+<figure class="xb-schedule" id="pin-timing">
+<table><caption>When does the branch apply a pin?</caption>
+<thead><tr><th scope="col">Branch</th><th scope="col">Fork</th><th scope="col">+1</th><th scope="col">+2</th><th scope="col">+3</th><th scope="col">+4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Resample</th><td><span>Off</span></td><td><span>Off</span></td><td><span>Off</span></td><td><span>Off</span></td><td><span>Off</span></td></tr>
+<tr><th scope="row">Impulse</th><td class="active"><span>On</span></td><td><span>Off</span></td><td><span>Off</span></td><td><span>Off</span></td><td><span>Off</span></td></tr>
+<tr><th scope="row">Sustained</th><td class="active"><span>On</span></td><td class="active"><span>On</span></td><td class="active"><span>On</span></td><td class="active"><span>On</span></td><td class="active"><span>On</span></td></tr>
+</tbody>
+</table>
+<figcaption>The fork is the last token of the shared prefix. The next four columns show successive tokens in the new answer. “On” marks a direct intervention at that step. Its effects can persist after the pin switches off. This example assumes all locks are clear.</figcaption>
+</figure>
+
+**Impulse** applies the branch pins only as the model processes the selected token. **Sustained** keeps them active during the continuation. A **lock** is different again. It stays active across prompts on that server until cleared. In the screenshot, “Pirate” is locked at +1.0. The output monitor says “unsteered resample” because the branch added no *extra* pins. The lock was still active.
+
+### What would count as evidence?
+
+I would start by clearing the locks and resampling the same prefix with no pins. Then I’d compare an impulse, sustained suppression, and an unrelated direction of matched strength. The desktop fork can draw a fresh seed. For a controlled comparison, the branch API accepts an explicit seed and temperature. I’d repeat the comparison across seeds and score the resulting answers for historical accuracy, treatment of the monarchy, and coherence.
+
+The [calibration script](https://github.com/MLTQ/LeChatonFat/blob/main/tools/calibrate_sculpt_branch.py) pairs the history prompt with an unrelated question about photosynthesis. That second prompt matters. If the model stops mentioning kings but also struggles to explain a leaf, I’ve damaged more than the behavior I meant to study. A single fork is useful for finding a question. The matched runs are how I’d test it.
+
+The [LeChatonFat desktop viewer](https://github.com/MLTQ/LeChatonFat/blob/main/desktop/src/xenobrane_flight.cpp) and [model runtime](https://github.com/MLTQ/LeChatonFat/blob/main/src/model/runtime.cu) implement this workflow. Related native runners include [Qwunner](https://github.com/MLTQ/Qwunner), [Whalord](https://github.com/MLTQ/Whalord), [Squidling](https://github.com/MLTQ/Squidling), and [Braid](https://github.com/MLTQ/braid).
+
+<h2 class="xb-section" id="selection"><span>07</span>Selecting training data from the map</h2>
+
+A fork changes one continuation while the weights stay fixed. I also wanted to know whether the maps could change what Braid learned next. Where the two surfaces disagree most, does training on documents from that region help more than an equally large uniform sample or a batch chosen by token loss?
 
 Selecting those documents does not require running a large teacher model over the training corpus, sharing a tokenizer, or generating synthetic data. You fit one small linear rotation matrix on the fixed probe bank (under a tenth of a second), then stream candidate web documents through **the student model alone**. Each document lands at a coordinate on the map; we keep documents that land inside the deepest valleys and away from already-converged peaks. In a way you can imagine the xenobrane as a shared contribution of many teacher models, but at the point of "select what material you need to train on" you need only the student.
 
@@ -214,14 +295,30 @@ Streaming 250,000 fresh FineWeb-Edu documents through Braid-520M alone, we kept 
 
 At the same token budget, the targeted arm produced a **fivefold larger drop** in held-out gap perplexity than uniform web text (sixfold in Philosophy and Ethics), improved general validation **1.7x more** than uniform continuation, edged out the 22-trillion-token `LFM3-1.7B` baseline on math bits-per-byte (`0.763` vs `0.767`), with no regression on any existing benchmark.
 
-<h2 class="xb-section" id="limits"><span>06</span>Limits and what comes next</h2>
+<h2 class="xb-section" id="limits"><span>08</span>Limits and future work</h2>
 
-There are real boundaries to what this proves so far:
+The 520M experiment tested one round of targeted continuation. The live viewer adds a way to intervene during a single answer. The next four experiments ask whether either effect survives a harder test.
 
-- **Single round at 520M scale.** The 520M continuation ran for one round at sequence length 512 on one RTX 4090. Multi-round, multi-seed closed-loop cartography wired directly into the native CUDA trainer at full context is next.
-- **A frozen reference cannot see past what the reference models know.** A consensus brane accelerates catching up across established human knowledge, where independent models already agree. It cannot by itself point toward discoveries absent from existing models. Past that point, the handoff is straightforward: close known conceptual gaps with the reference map, then turn the canopy off and steer with formal verifiers, self-consistency, and task-level signals.
-- **Direct activation transfer.** Because middle-layer alignment is a closed-form orthogonal map, the next experiment is injecting Braid's middle-layer states directly into frozen frontier models to test how well cross-architecture concepts survive transfer without gradient updates.
+### 1. Can the curriculum follow a moving target?
+
+After the model learns from a batch of selected documents, rebuild its Autobrane and score the gaps again against the same frozen Xenobrane. Does the next batch still need to cover the same subjects? I’d compare this feedback loop with a ranking frozen on day one, uniform sampling and selection by token loss. Each arm gets the same budget. I’d run at least three seeds at a context length of 1,024 and up to six passes, track forgotten material, and evaluate generated examples separately from retrieved text.
+
+### 2. Can a temporary ablation guide permanent pruning?
+
+Start with a reversible change. Suppress a direction, then check what the model can still do on tasks I want to preserve. Profile which experts, attention heads and MLP channels those tasks use. Components that stay idle are candidates for pruning. For components that serve several purposes, test removing just the targeted direction from their output. Compare one large edit with small rounds of pruning and recalibration. The important numbers are retained accuracy, memory saved and how quickly the suppressed skill returns with further training.
+
+### 3. Can a model correct drift without constant steering?
+
+A sustained pin pushes at every step, even when the model is already following the instruction. I’d collect matched answers to the same questions, with and without successful instruction following, and fit directions to the differences. Then I’d set a **floor** near the low end of the successful examples. If the current projection falls short, add a fraction of the shortfall. Otherwise, leave it alone. A ceiling applies the same rule in reverse.
+
+I’d test these constraints against ordinary prompting and constant steering in long conversations and under conflicting instructions. I’d also measure unnecessary refusals and errors on benign tasks. A model can satisfy a bound along one direction and still change its answer in another direction or at a later layer.
+
+### 4. Can specialists share a trunk without getting in each other’s way?
+
+Give each of Braid’s nine Muses five smaller specialists. Urania, for example, could route a physics question to plasma physics or astrophysics. At each token, choose one or two Muses and one or two specialists within each. Compare the hierarchy with a flat router at equal active compute, including the cost of routing. Then swap or prune one specialist and measure what happens to its siblings.
+
+A frozen reference has a limit of its own. It can only point to structure its members already share. Beyond that, I’d turn to formal verifiers and task-level feedback. I also want to test whether a middle-layer state transferred from Braid into a different frozen model changes factual recall. Similar geometry alone doesn’t answer that question.
 
 <h3 id="materials">Paper, demos and checkpoints</h3>
 
-Full derivations, tables, and all five controlled studies are in the [preprint PDF](../xenobrane/toroid-xenobrane-preprint.pdf). Both interactive viewers open standalone at [Training Evolution](../xenobrane/evolution.html) and [10,000-Concept Layer Stack](../xenobrane/index.html). Open weights and all 83 training checkpoints are hosted on Hugging Face at [Multiqueue/braid-toroid-520m](https://huggingface.co/Multiqueue/braid-toroid-520m) and [Multiqueue/braid-toroid-520m-surgical](https://huggingface.co/Multiqueue/braid-toroid-520m-surgical).
+For the definitions and a worked inference example, see [Autobranes and Xenobranes](autobranes-and-xenobranes.html) and the [methods paper](../xenobrane/autobranes-and-xenobranes.pdf). The five Braid studies are in the [preprint PDF](../xenobrane/toroid-xenobrane-preprint.pdf). Both interactive viewers open standalone at [Training Evolution](../xenobrane/evolution.html) and [10,000-Concept Layer Stack](../xenobrane/index.html). Open weights and all 83 training checkpoints are hosted on Hugging Face at [Multiqueue/braid-toroid-520m](https://huggingface.co/Multiqueue/braid-toroid-520m) and [Multiqueue/braid-toroid-520m-surgical](https://huggingface.co/Multiqueue/braid-toroid-520m-surgical).

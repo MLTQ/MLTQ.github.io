@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 453" width="1000" height="453" fill="none" stroke-linejoin="round"><title>One focal row in two geometries</title><desc>Braid-520M at 80,000 steps and the seven-family atlas. Eight selected probe pairs share Newtonian gravitation as their anchor. The signed difference uses unrounded values.</desc>
+<circle cx="12" cy="21" r="7" stroke="none" stroke-width="1.5" fill="#5145ab"/>
+<text transform="translate(29 28) rotate(0)" fill="#5145ab" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start">Braid at step 80k</text>
+<rect x="251" y="14" width="14" height="14" rx="0" fill="#007364" stroke="none" stroke-width="1"/>
+<text transform="translate(275 28) rotate(0)" fill="#007364" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start">Seven-family reference</text>
+<text transform="translate(986 28) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end">Model − reference</text>
+<path d="M7 48 L991 48" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M279.0 88 L279.0 434" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(279.0 77) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="400" text-anchor="middle">0.2</text>
+<path d="M356.0 88 L356.0 434" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(356.0 77) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="400" text-anchor="middle">0.3</text>
+<path d="M433.0 88 L433.0 434" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(433.0 77) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="400" text-anchor="middle">0.4</text>
+<path d="M510.0 88 L510.0 434" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(510.0 77) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M587.0 88 L587.0 434" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(587.0 77) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="400" text-anchor="middle">0.6</text>
+<path d="M664.0 88 L664.0 434" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(664.0 77) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="400" text-anchor="middle">0.7</text>
+<path d="M741.0 88 L741.0 434" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(741.0 77) rotate(0)" fill="#495a70" font-family="Liberation Mono,monospace" font-size="17" font-weight="400" text-anchor="middle">0.8</text>
+<text transform="translate(7 77) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">Cosine to gravitation</text>
+<text transform="translate(985 77) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="end">Difference</text>
+<text transform="translate(7 115) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">Orbital mechanics</text>
+<path d="M532.2412505022189 108 L570.8164706380268 108" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="564.8164706380268" y="102" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="532.2412505022189" cy="108" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 108 L838.0493973631839 108" stroke="#5145ab" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 114) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">−0.050</text>
+<path d="M7 130 L991 130" stroke="#eaeef1" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(7 158) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">Universal gravitation</text>
+<path d="M576.7866835269037 151 L575.1658245002155 151" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="569.1658245002155" y="145" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="576.7866835269037" cy="151" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 151 L865.0903960724994 151" stroke="#007364" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 157) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">+0.002</text>
+<path d="M7 173 L991 173" stroke="#eaeef1" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(7 201) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">Gravity pulls things down</text>
+<path d="M416.7448287923474 194 L361.2858899372683 194" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="355.2858899372683" y="188" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="416.7448287923474" cy="194" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 194 L901.3087406843259 194" stroke="#007364" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 200) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">+0.072</text>
+<path d="M7 216 L991 216" stroke="#eaeef1" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(7 244) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">General relativity</text>
+<path d="M713.7576281743941 237 L723.5837971978832 237" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="717.5837971978832" y="231" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="713.7576281743941" cy="237" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 237 L857.389668111471 237" stroke="#5145ab" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 243) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">−0.013</text>
+<path d="M7 259 L991 259" stroke="#eaeef1" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(7 287) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">First and second laws</text>
+<path d="M622.1697576638252 280 L613.3316190783293 280" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="607.3316190783293" y="274" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="622.1697576638252" cy="280" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 280 L869.9456568666063 280" stroke="#007364" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 286) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">+0.011</text>
+<path d="M7 302 L991 302" stroke="#eaeef1" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(7 330) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">Orbital vocabulary</text>
+<path d="M294.7552014501985 323 L351.8339220201588 323" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="345.8339220201588" y="317" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="294.7552014501985" cy="323" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 323 L825.6015879802085 323" stroke="#5145ab" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 329) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">−0.074</text>
+<path d="M7 345 L991 345" stroke="#eaeef1" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(7 373) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">Finding exoplanets</text>
+<path d="M373.7821005172402 366 L410.5455275736369 366" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="404.5455275736369" y="360" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="373.7821005172402" cy="366" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 366 L839.2682399802422 366" stroke="#5145ab" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 372) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">−0.048</text>
+<path d="M7 388 L991 388" stroke="#eaeef1" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(7 416) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">Magnetism</text>
+<path d="M671.9719285130977 409 L739.0964485865657 409" stroke="#738199" stroke-width="3" stroke-dasharray="none"/>
+<rect x="733.0964485865657" y="403" width="12" height="12" rx="0" fill="#007364" stroke="#ffffff" stroke-width="1"/>
+<circle cx="671.9719285130977" cy="409" r="6.5" stroke="#ffffff" stroke-width="1.5" fill="#5145ab"/>
+<path d="M864 409 L818.8435046778488 409" stroke="#5145ab" stroke-width="7" stroke-dasharray="none"/>
+<text transform="translate(988 415) rotate(0)" fill="#182139" font-family="Liberation Mono,monospace" font-size="19" font-weight="500" text-anchor="end">−0.087</text>
+<path d="M864 88 L864 434" stroke="#495a70" stroke-width="1" stroke-dasharray="none"/>
+</svg>

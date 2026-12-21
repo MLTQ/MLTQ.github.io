@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 359" width="1000" height="359" fill="none" stroke-linejoin="round"><title>Agreement across pooling modes</title><desc>Each row summarizes all 142 display positions in six recorded prompts. The left bars count exact top-title matches. The right bars show the mean number of shared titles in two lists of ten.</desc>
+<rect x="8" y="8" width="23" height="10" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<text transform="translate(41 20) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="600" text-anchor="start">No smoothing</text>
+<rect x="220" y="8" width="23" height="10" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(254 20) rotate(0)" fill="#5145ab" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="600" text-anchor="start">Smoothing 0.45</text>
+<text transform="translate(985 20) rotate(0)" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="end">142 positions per block</text>
+<path d="M8 37 L992 37" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(98 69) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start">Same first choice  /  0–50%</text>
+<text transform="translate(564 69) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start">Shared top-ten entries  /  0–5</text>
+<path d="M98.0 85 L98.0 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M163.4 85 L163.4 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M228.8 85 L228.8 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M294.2 85 L294.2 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M359.6 85 L359.6 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M425.0 85 L425.0 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M564.0 85 L564.0 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M631.4 85 L631.4 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M698.8 85 L698.8 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M766.2 85 L766.2 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M833.6 85 L833.6 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M901.0 85 L901.0 340" stroke="#d5dce4" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(7 109) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">B8</text>
+<rect x="98" y="95" width="82.90140845070424" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="98" y="106" width="115.14084507042253" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(503 110) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">17.6%</text>
+<rect x="564" y="95" width="141.91971830985915" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="564" y="106" width="220.7112676056338" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(985 110) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">3.27</text>
+<text transform="translate(7 152) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">B14</text>
+<rect x="98" y="138" width="105.92957746478872" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="98" y="149" width="165.80281690140848" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(503 153) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">25.4%</text>
+<rect x="564" y="138" width="197.45352112676056" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="564" y="149" width="262.9549295774648" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(985 153) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">3.90</text>
+<text transform="translate(7 195) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">B20</text>
+<rect x="98" y="181" width="101.32394366197184" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="98" y="192" width="151.98591549295773" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(503 196) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">23.2%</text>
+<rect x="564" y="181" width="192.23239436619718" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="564" y="192" width="244.44366197183098" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(985 196) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">3.63</text>
+<text transform="translate(7 238) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">B26</text>
+<rect x="98" y="224" width="138.16901408450704" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="98" y="235" width="234.88732394366198" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(503 239) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">35.9%</text>
+<rect x="564" y="224" width="203.1492957746479" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="564" y="235" width="252.03802816901413" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(985 239) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">3.74</text>
+<text transform="translate(7 281) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">B32</text>
+<rect x="98" y="267" width="92.11267605633805" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="98" y="278" width="110.53521126760563" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(503 282) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">16.9%</text>
+<rect x="564" y="267" width="227.356338028169" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="564" y="278" width="242.54507042253522" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(985 282) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">3.60</text>
+<text transform="translate(7 324) rotate(0)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">B39</text>
+<rect x="98" y="310" width="32.239436619718305" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="98" y="321" width="50.66197183098592" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(503 325) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">7.7%</text>
+<rect x="564" y="310" width="86.38591549295775" height="8" rx="0" fill="#9da9bd" stroke="none" stroke-width="1"/>
+<rect x="564" y="321" width="104.89718309859154" height="8" rx="0" fill="#5145ab" stroke="none" stroke-width="1"/>
+<text transform="translate(985 325) rotate(0)" fill="#5145ab" font-family="Liberation Mono,monospace" font-size="18" font-weight="700" text-anchor="end">1.56</text>
+</svg>

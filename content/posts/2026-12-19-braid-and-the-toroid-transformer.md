@@ -141,7 +141,7 @@ In [An fMRI for LLMs](an-fmri-for-llms.html), we archived all 83 checkpoints (`S
 
 - **Coarse outline first, fine detail 53× later:** On 159 held-out concepts, the macro domain silhouette (principal axes `1–4`) reaches 75% lock-in by Step 1,000 — just `1.3%` into training — while fine conceptual distinctions (axes `17–64`) take `53×` longer (Step 53,000).
 - **Zero-confound proof at 31.5M scale:** Across a `6 × 2` matched-marginal ablation matrix (identical per-subject token counts to within `2.6e-5`, same seeds), the ordering was strictly monotonic: **staged curriculum + progressive depth** (`75.28` PPL, `-8.1%` wall-clock time) beat **uniform + progressive depth** (`76.52`), which beat **flat uniform** (`78.50`), which beat **reverse order** (`81.09`, hardest subjects first). Flat and reverse schedules harden early hidden geometry prematurely; starting simple preserves early plasticity until deeper passes open.
-- **Test-time micro-greebling:** Inside one forward pass of the finished model, pass `N = 1` already locks the broad skeleton to `99.99%` of its limit state, while passes `2 -> 6` cut fine-detail residual error by `18×` and drop perplexity across every bucket.
+- **Test-time refinement.** At step 71,000, the fine-detail residual (`1 − CKA`, PC 65–192) relative to the eight-pass run fell by a factor of **179.83** from one to six passes and **10.98** from two to six. Each depth used its own integration schedule. Perplexity fell across all seven subjects from one pass to four.
 - **Closed-loop surgical continuation:** Using the Xenobrane deficit map at Step 80,000 to pick just `+22.9M` unseen natural FineWeb-Edu tokens (`0.44%` of pretraining) from Braid's deepest unfilled valleys (*Earth & Ecology*, *History & Geopolitics*, *Philosophy & Ethics*) cut held-out gap perplexity **`5.0×` faster** than matched uniform data (`6.0×` in Philosophy & Ethics) and improved general validation `1.7×` more, with zero forgetting.
 
 ---
@@ -323,4 +323,4 @@ The work from here splits into five concrete engineering milestones:
 
 ---
 
-Related reading: [An fMRI for LLMs](an-fmri-for-llms.html) covers the Xenobrane diagnostic tool, progressive greebling measurements, and interactive 3D layer-stack viewers; the [Toroid Transformer](../projects/toroid.html) and [Braid](../projects/braid.html) project pages track checkpoints and workbench updates.
+For a guide to the maps, see [Autobranes and Xenobranes](autobranes-and-xenobranes.html). [An fMRI for LLMs](an-fmri-for-llms.html) covers the Xenobrane diagnostic tool, progressive greebling measurements, and interactive 3D layer-stack viewers; the [Toroid Transformer](../projects/toroid.html) and [Braid](../projects/braid.html) project pages track checkpoints and workbench updates.

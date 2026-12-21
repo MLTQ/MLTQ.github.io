@@ -11,6 +11,7 @@ media:
   xenobrane/frontier-7fam.png | 7-family cross-architecture neighbor overlap matrix (33M to 763B) and Braid-520M convergence over 80,000 steps.
   xenobrane/surgical-stage2b.png | Stage-2B 520M closed-loop Xenobrane surgical gap-fill vs matched uniform control.
 links:
+  Autobranes and Xenobranes | ../writing/autobranes-and-xenobranes.html
   An fMRI for LLMs (writeup) | ../writing/an-fmri-for-llms.html
   Preprint PDF | ../xenobrane/toroid-xenobrane-preprint.pdf
   Training Evolution Viewer | ../xenobrane/evolution.html
@@ -39,10 +40,7 @@ Euler-scaled per-channel leaky integration with step size `dt = 1 / (N - 1)`:
 - **Anchored fixed-point dynamics:** Holding `x_0` as a persistent anchor prevents drift across
   passes while letting test-time recurrence scale cleanly from `N = 1` up through `N = 8` on
   the exact same weights.
-- **Test-time micro-greebling:** Inside a single forward pass at Step 71,000, pass `N = 1`
-  already locks the broad conceptual skeleton (`PC 1–4`) to `99.99%` of its limit cycle, while
-  passes `2 -> 6` cut fine-detail residual (`PC 65–192`) by `18×` and reduce perplexity across
-  every subject.
+- **Test-time refinement.** At step 71,000, the fine-detail residual (`1 − CKA`, PC 65–192) relative to the eight-pass run fell by a factor of **179.83** from one to six passes and **10.98** from two to six. Each depth used its own integration schedule. Perplexity fell across all seven subjects from one pass to four.
 - **Native CUDA/C++ trainer and runner:** Trained and served directly in native C++/CUDA
   (`braid`) with BF16 weights, Moonlight Muon (`NS-5`) + AdamW optimization, and live 6-stage
   tap streaming (`PRE·L1`, `CORE·P1..P4`, `CODA·L9`) straight into Braid's 3D stacked Xenobrane
