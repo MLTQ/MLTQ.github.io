@@ -1,7 +1,7 @@
 ---
 title: Autobranes and Xenobranes
 date: 2026-12-21
-summary: What does a peak on a language model’s activation map mean? Follow one concept through six layers, ask the model to name it, and design a replay that tests whether it changes the answer.
+summary: What is a language model “thinking” about that it never says out loud? Follow a concept across layers and use replay to test whether it shaped the answer.
 tags: Mechanistic interpretability, Activations, Inference
 project: braid
 draft: false
@@ -14,7 +14,7 @@ custom_header: true
 <div>
 <div class="xb-kicker">Mechanistic interpretability</div>
 <h1><span class="auto">Autobranes</span> <span class="xeno"><i>and</i> Xenobranes</span></h1>
-<p>At block 32, “event horizon” ranks 169th. At block 39, it ranks first. The model has read exactly the same text. What changed?</p>
+<p>What is a language model “thinking” about that it never says out loud?</p>
 <nav aria-label="Research materials">
 <a class="xb-paper" href="../xenobrane/autobranes-and-xenobranes.pdf">Methods paper <span>PDF</span></a>
 <a href="#profile">Trace a concept <span>↓</span></a>
@@ -23,7 +23,7 @@ custom_header: true
 </div>
 <figure>
 <a href="media/xenobrane/depth.svg"><img src="media/xenobrane/depth.svg" width="900" height="778" alt="Six violet activation surfaces above a green atlas. The same Event horizon direction ranks 47, 45, 22, 180, 169 and 1 in order of increasing depth."></a>
-<figcaption>Fig. 01 · The orange dots mark one atlas entry across six recorded blocks of NemoChonk-95B. Start at B8 and read up. Each surface is scaled separately for display.</figcaption>
+<figcaption>Fig. 01 · Follow the orange dots up through six blocks of NemoChonk-95B. With the text held fixed, “Event horizon” rises from 169th at B32 to first at B39. Each surface is scaled separately.</figcaption>
 </figure>
 </header>
 
@@ -36,11 +36,19 @@ custom_header: true
 <a href="#replay">Replay</a>
 </nav>
 
-I originally built these maps to decide what to feed a language model during training. The question that keeps bringing me back to them now is much smaller. If I pause halfway through one answer, can I find a concept that matters to the next sentence?
+Ask a model for the capital of the state that contains Dallas. It answers with one word, *Austin*.
 
-Take the phrase *near a black hole event horizon*. In the recording above, I can see “Event horizon” move to the top of a list of 10,000 concepts. I can also make it fall to 86th without changing a single model weight or a single word. All I have to do is change how I collect the activations.
+**Where did Texas go?**
 
-That’s why the tool I’m building gives me three different things to do with a peak. I can measure it, ask the model to describe it, and replay the answer after changing the underlying state. Each tells me something different.
+Neither the question nor the answer names the state. Yet in [a circuit-tracing study of Claude 3.5 Haiku](https://transformer-circuits.pub/2025/attribution-graphs/biology.html), researchers found features associated with Texas. When they suppressed those features and activated ones associated with California, the same prompt elicited *Sacramento*. An idea the model never put into words helped shape the answer.
+
+That’s what I want to see when I pause a model mid-sentence. I originally built these maps to choose training data. Now I can hold one token still and look through the layers beneath it. Each layer has its own **Autobrane**. A peak tells me that the model’s state at that depth resembles a concept on a shared map, the **Xenobrane**.
+
+It’s tempting to call the lower layers the model’s “subconscious.” I use that as a metaphor for **pre-verbal processing**. The model can work with an idea before it has settled on a word, and it may never say that word at all. This can happen at any depth, even close to the output.
+
+A peak gives me a candidate for that unspoken step. To find out whether it mattered, I can ask the model to describe the peak with SelfIE, then [replay the same prefix](#replay) with the direction weakened and compare it with an unaltered replay. If weakening that direction changes the answer more consistently than weakening unrelated directions, I have evidence that it mattered.
+
+The opening figure shows why I keep those questions separate. In a recording of *near a black hole event horizon*, “Event horizon” ranks first at the final block. I can make it fall to 86th without changing a word or a model weight. All I have to do is change how I read the activations.
 
 <h2 class="xb-section" id="pair"><span>01</span>What belongs to the model?</h2>
 
