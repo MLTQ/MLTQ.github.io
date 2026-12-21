@@ -84,9 +84,24 @@ The projection is called **Plato’s Key** in the code. Each instrumented layer 
 
 The reference in this view uses six families and includes NemoChonk. It gives us a convenient coordinate system. If I want to measure how well a model agrees with *other* families, I have to leave it out when constructing the reference, as I did with Braid above.
 
+### Where concepts land
+
+Find *Event horizon* at pin 07 on the globe. Now flip to the other hemisphere and look for *Ocean acidification* at pin 13. I can come back to either point at any word in a prompt, at any layer of the model. What changes is the score at that point.
+
+<figure class="ap-plate ap-atlas" id="fig-atlas">
+<div class="xb-heading"><span>Fig. 03 &nbsp; / &nbsp; The Xenobrane</span><a href="../xenobrane/concept-atlas.pdf">All plates · PDF ↗</a></div>
+<fieldset class="ap-globe" aria-label="Visible hemisphere">
+<input type="radio" id="globe-a" name="hemisphere" aria-controls="map-a" checked><label for="globe-a">Hemisphere A <span>01–12</span></label>
+<input type="radio" id="globe-b" name="hemisphere" aria-controls="map-b"><label for="globe-b">Hemisphere B <span>13–24</span></label>
+<a id="map-a" class="xb-image" href="media/xenobrane/atlas-01a-xenobrane.webp"><img src="media/xenobrane/atlas-01a-xenobrane.webp" width="2400" height="1260" loading="lazy" alt="Hemisphere A shows 5,506 concepts. Fossil fuel is pin 02 on the upper left and Event horizon is pin 07 on the upper right. Open full size."></a>
+<a id="map-b" class="xb-image" href="media/xenobrane/atlas-01b-xenobrane.webp"><img src="media/xenobrane/atlas-01b-xenobrane.webp" width="2400" height="1260" loading="lazy" alt="Hemisphere B shows the remaining 4,494 concepts. Ocean acidification sits in a dense band on the upper left. The Starry Night lies near the center. Open full size."></a>
+</fieldset>
+<figcaption>Each dot marks one of 10,000 concepts. Darker green means more dots per unit area on the sphere. The globe uses just three atlas coordinates, so two dots can look close even when their directions differ in the full space. Select a map to enlarge it.</figcaption>
+</figure>
+
 ### Where the surface comes from
 
-The map uses three atlas coordinates to place each concept. A point’s score uses all 64. The renderer smooths nearby points and rescales each mesh so its relief is visible. The green reference surface shows how tightly each concept clusters with its 25 nearest neighbors. The vertical distance between the colored layers is just spacing for the eye. To compare activations, read the scores.
+To draw an Autobrane over this globe, I score each point using all 64 coordinates. The viewer smooths nearby scores into a surface and rescales each mesh so I can see its relief. In the opening figure, the green mesh at the bottom shows how similar each concept is to its 25 nearest neighbors. The vertical gaps between layers are just spacing for the eye.
 
 <h2 class="xb-section" id="profile"><span>03</span>Follow one concept through the stack</h2>
 
@@ -121,14 +136,38 @@ At position 14, look across the last block, B39. With **Cumulative**, I average 
 There are two useful cautions here. The recording has 33 model positions and 24 displayed words. The exporter spaces the word markers along the trajectory, so “horizon” is a navigation label. And both columns use the viewer’s default smoothing of 0.45. Even the single-position readout retains a contribution from the preceding display step.
 
 <figure class="ap-plate" id="fig-trace">
-<div class="xb-heading"><span>Fig. 03 &nbsp; / &nbsp; Event horizon over time</span><a href="media/xenobrane/trace.svg">Full size ↗</a></div>
+<div class="xb-heading"><span>Fig. 04 &nbsp; / &nbsp; Event horizon over time</span><a href="media/xenobrane/trace.svg">Full size ↗</a></div>
 <a class="xb-image" href="media/xenobrane/trace.svg"><img src="media/xenobrane/trace.svg" alt="Two six-by-24 grids compare the Event horizon score across the Hawking radiation prompt. At position 14 the final block scores 0.669 with prefix averaging and 0.455 in single-position mode." width="1000" height="613" loading="lazy"></a>
 <figcaption>Read a row to follow one layer across the prompt. Read the orange column to compare all six blocks at one position. Both grids use the same color scale.</figcaption>
+</figure>
+
+### Why the highest peak can fool you
+
+Where would you put the pin for *Event horizon*? Take the cumulative readout at B39 and zoom in. The highest-scoring concept lands halfway down a slope.
+
+<figure class="ap-plate ap-atlas" id="fig-horizon">
+<div class="xb-heading"><span>Fig. 05 &nbsp; / &nbsp; At the event horizon</span><a href="media/xenobrane/atlas-02-autobrane.webp">Full size ↗</a></div>
+<a class="xb-image" href="media/xenobrane/atlas-02-autobrane.webp"><img src="media/xenobrane/atlas-02-autobrane.webp" width="2400" height="1260" loading="lazy" alt="Pin 02 marks Event horizon on a slope, with a score of 0.669. Degenerate matter scores 0.650 on the taller ridge to its right."></a>
+<figcaption>The foot of each pin marks a concept. The gold ridge picks up contributions from several neighbors. <i>Event horizon</i> has the highest individual score, even though its pin lands on a violet slope.</figcaption>
 </figure>
 
 To try this in the [3D layer viewer](../xenobrane/index.html), choose NemoChonk-95B and Hawking Radiation. Select *horizon* in the word strip, move the layer slider, then switch the pooling mode. **Full stack** shows all the recorded surfaces together. The slider interpolates between samples.
 
 The live runner can record all 40 blocks. This browser recording contains six. When I checked the original projection files, I found that four of those blocks borrow the nearest available calibration. For example, B32 uses a key fitted at B29. That makes the display useful for exploration, but I’d fit each block directly before attributing a difference to that layer alone.
+
+### Two concepts the prompt never names
+
+Pause the photosynthesis recording at *climate* in “forest ecosystems, and global climate feedback cycles.” Now follow two points from the [globe](#fig-atlas), pin 02 on hemisphere A and pin 13 on hemisphere B. Read from the bottom layer up.
+
+<figure class="ap-plate ap-atlas" id="fig-climate">
+<div class="xb-heading"><span>Fig. 06 &nbsp; / &nbsp; One word, three depths</span><a href="media/xenobrane/atlas-03-depth.webp">Full size ↗</a></div>
+<a class="xb-image" href="media/xenobrane/atlas-03-depth.webp"><img src="media/xenobrane/atlas-03-depth.webp" width="2400" height="1260" loading="lazy" alt="At blocks 8, 26 and 39, Fossil fuel ranks 221st, 118th and third. Ocean acidification ranks first, 11th and 170th. The two dashed lines track fixed concept locations."></a>
+<figcaption>At display position 20, the three surfaces share one height scale. The pins follow <i>Fossil fuel</i> and <i>Ocean Acidification &amp; Marine Carbonate Chemistry</i>. Figures 05 and 06 use cumulative pooling with smoothing set to 0.45.</figcaption>
+</figure>
+
+From B8 to B26, *Fossil fuel* climbs from 221st to 118th even as its score falls from 0.454 to 0.347. By B39 it ranks third. Over the same three blocks, *Ocean acidification* goes from first to 170th.
+
+Neither phrase occurs anywhere in the prompt. This is the kind of unspoken association I wanted to be able to see. To find out whether it shaped the next word, I’d [replay the prefix with an intervention](#replay).
 
 <h2 class="xb-section" id="stability"><span>04</span>How often does the title change?</h2>
 
@@ -137,7 +176,7 @@ I ran the same comparison over every saved NemoChonk prompt, including passages 
 They agreed **180 times out of 852**, or **21.1%**. The two top-ten lists shared 3.28 entries on average. Turning off temporal smoothing dropped first-place agreement to 14.1%.
 
 <figure class="ap-plate" id="fig-agreement">
-<div class="xb-heading"><span>Fig. 04 &nbsp; / &nbsp; Sensitivity to pooling</span><a href="media/xenobrane/agreement.svg">Full size ↗</a></div>
+<div class="xb-heading"><span>Fig. 07 &nbsp; / &nbsp; Sensitivity to pooling</span><a href="media/xenobrane/agreement.svg">Full size ↗</a></div>
 <a class="xb-image" href="media/xenobrane/agreement.svg"><img src="media/xenobrane/agreement.svg" alt="At smoothing 0.45 the modes agree most at B26, with 51 matches in 142 positions. They agree least at B39, with 11 matches." width="1000" height="359" loading="lazy"></a>
 <figcaption>Gray bars show the unsmoothed replay. Violet bars use the default setting. The number beside each pair is the value for the violet bar. Each block contributes 142 comparisons.</figcaption>
 </figure>
@@ -165,7 +204,7 @@ Suppose I’m reading an explanation of the English Civil War. I stop at the fir
 I can select an atlas entry or extract a direction from a phrase. Dragging a handle previews a change to the surface. A replay is the step that actually changes the computation. The server keeps the text through the selected token, recomputes that token with the intervention, and generates a new continuation. The original path stays on screen.
 
 <figure class="ap-plate" id="fig-fork">
-<div class="xb-heading"><span>Fig. 05 &nbsp; / &nbsp; Branching from a shared prefix</span><a href="media/xenobrane/fork.svg">Full size ↗</a></div>
+<div class="xb-heading"><span>Fig. 08 &nbsp; / &nbsp; Branching from a shared prefix</span><a href="media/xenobrane/fork.svg">Full size ↗</a></div>
 <a class="xb-image" href="media/xenobrane/fork.svg"><img src="media/xenobrane/fork.svg" alt="Three branches resample without a pin, apply one impulse at the fork, or sustain the direction at each step." width="1000" height="336" loading="lazy"></a>
 <figcaption>A filled circle marks a direct intervention. An impulse lasts one step, but later tokens can still change because they depend on everything that came before.</figcaption>
 </figure>
@@ -178,4 +217,4 @@ That’s the question I want this tool to help me ask. When I can see a concept,
 
 ### Paper, data and tools
 
-The [six-page methods paper](../xenobrane/autobranes-and-xenobranes.pdf) gives the definitions, measured examples and replay protocol. The [recorded measurements](../xenobrane/replay.json) and [Python analysis](../xenobrane/measure.py) reproduce the comparison from the [browser viewer](../xenobrane/index.html). For live labeling and steering, see the [LeChatonFat implementation](https://github.com/MLTQ/LeChatonFat). The browser demo replays saved states and never sends a prompt to a model.
+The [methods paper](../xenobrane/autobranes-and-xenobranes.pdf) gives the definitions, measured examples and replay protocol. The [four concept plates](../xenobrane/concept-atlas.pdf) are also available as a standalone PDF. The [recorded measurements](../xenobrane/replay.json) and [Python analysis](../xenobrane/measure.py) reproduce the comparison from the [browser viewer](../xenobrane/index.html). For live labeling and steering, see the [LeChatonFat implementation](https://github.com/MLTQ/LeChatonFat). The browser demo replays saved states and never sends a prompt to a model.

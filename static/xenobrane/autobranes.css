@@ -36,3 +36,28 @@
  .ap-profile tr>:first-child{width:16%}
 }
 @media print{.ap-profile .ap-scrub button,.ap-profile .ap-scrub input{display:none}.ap-top h1{font-size:32pt}.ap-profile td i{print-color-adjust:exact}}
+
+/* The paired atlas keeps one orientation in view and prints both. */
+.prose .ap-atlas .xb-image{padding:clamp(3px,1vw,13px)}
+.ap-globe{position:relative;display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:0;padding:0;border:0}
+.ap-globe input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.ap-globe label{display:flex;justify-content:center;align-items:center;gap:12px;cursor:pointer;min-height:46px;color:var(--mut);background:#eeefed;font:600 15px var(--sans)}
+.ap-globe label span{font:13px var(--mono)}
+.ap-globe input:checked+label{color:white;background:var(--xeno)}
+.ap-globe input:focus-visible+label{outline:3px solid var(--peri-dk);outline-offset:3px;z-index:1}
+.ap-globe .xb-image{grid-column:1/-1}
+@media screen{
+ #globe-a:checked~#map-b,#globe-b:checked~#map-a{display:none}
+}
+@media(max-width:680px){
+ .ap-globe label{flex-direction:column;gap:3px;padding:7px 0;font-size:14px}
+ .ap-globe label span{font-size:12px}
+ .prose .ap-atlas .xb-image{padding:0}
+ .prose .ap-atlas .xb-heading{gap:8px;letter-spacing:0}
+}
+@media print{
+ .ap-globe label,.ap-globe input,.ap-atlas .xb-heading a{display:none}
+ .ap-globe{display:block}
+ .prose .ap-atlas img{min-width:0}
+ .prose .ap-atlas .xb-image{overflow:visible;break-inside:avoid}
+}
