@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490" role="img" aria-label="Braid-520M Nine-Muse learned directed coupling and recurrence scaling">
+  <defs>
+    <style>
+      .bg { fill: #f5f5f3; }
+      .panel { fill: #ecedec; stroke: #c7c9c9; stroke-width: 1.2; }
+      .title { font-family: "Michroma", "Space Mono", monospace; font-size: 13px; fill: #141414; letter-spacing: 1.6px; }
+      .sub { font-family: "Space Mono", monospace; font-size: 10.5px; fill: #555555; }
+      .lbl { font-family: "Michroma", "Space Mono", monospace; font-size: 10px; fill: #141414; letter-spacing: 1px; }
+      .sm { font-family: "Space Mono", monospace; font-size: 10px; fill: #2b2b2b; }
+      .mut { font-family: "Space Mono", monospace; font-size: 9.2px; fill: #5c5c5c; }
+      .num { font-family: "Space Mono", monospace; font-size: 9.5px; fill: #141414; font-weight: 700; }
+    </style>
+    <marker id="ma0" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#1f6f8b"/></marker>
+    <marker id="ma1" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#9c3d54"/></marker>
+    <marker id="ma2" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#8a6508"/></marker>
+    <marker id="ma3" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#2c7a51"/></marker>
+    <marker id="ma4" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#6b4c9a"/></marker>
+    <marker id="ma5" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#b5541a"/></marker>
+    <marker id="ma6" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#2e6b6b"/></marker>
+    <marker id="ma7" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#a83279"/></marker>
+    <marker id="ma8" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M 0 1.2 L 8.8 5 L 0 8.8 z" fill="#4c5ca8"/></marker>
+  </defs>
+  <rect width="1120" height="490" class="bg"/>
+  <rect x="14" y="14" width="1092" height="462" fill="none" stroke="#d4d5d4" stroke-width="1"/>
+  <text x="34" y="44" class="title">BRAID-520M NINE-MUSE CHOIR — DIRECTED COUPLING &amp; RECURRENCE LIFT</text>
+  <text x="34" y="63" class="sub">19.77M BF16 overlay (38 MB) atop frozen braid-520m-chat · ||J_sym|| = 0.3942, ||J_asym|| = 0.3935 (ratio 0.998) · Mean Val PPL 42.45 → 31.59 (N=1→4)</text>
+  <rect x="34" y="82" width="468" height="374" class="panel"/>
+  <text x="52" y="106" class="lbl">A. TOP LEARNED DIRECTED FLOWS (J_asym)</text>
+  <circle cx="258.0" cy="272.0" r="136.0" fill="none" stroke="#c7c9c9" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <path d="M 147.2 327.9 Q 215.1 248.5 249.5 150.7" fill="none" stroke="#2e6b6b" stroke-width="4.00" opacity="0.95" marker-end="url(#ma6)"/>
+  <path d="M 150.9 349.0 Q 198.0 341.8 198.5 388.9" fill="none" stroke="#2e6b6b" stroke-width="3.83" opacity="0.92" marker-end="url(#ma6)"/>
+  <path d="M 331.4 167.8 Q 259.1 197.0 187.6 167.8" fill="none" stroke="#9c3d54" stroke-width="3.08" opacity="0.80" marker-end="url(#ma1)"/>
+  <path d="M 137.8 326.2 Q 167.6 289.0 127.0 265.1" fill="none" stroke="#2e6b6b" stroke-width="2.70" opacity="0.73" marker-end="url(#ma6)"/>
+  <path d="M 213.9 386.0 Q 241.1 270.1 255.0 152.7" fill="none" stroke="#b5541a" stroke-width="2.65" opacity="0.73" marker-end="url(#ma5)"/>
+  <path d="M 290.5 399.8 Q 259.1 364.0 228.5 399.8" fill="none" stroke="#6b4c9a" stroke-width="2.51" opacity="0.70" marker-end="url(#ma4)"/>
+  <path d="M 134.8 239.4 Q 209.0 215.2 245.0 146.9" fill="none" stroke="#a83279" stroke-width="2.48" opacity="0.70" marker-end="url(#ma7)"/>
+  <path d="M 332.3 163.0 Q 290.5 185.9 274.0 141.8" fill="none" stroke="#9c3d54" stroke-width="2.48" opacity="0.70" marker-end="url(#ma1)"/>
+  <path d="M 168.1 181.6 Q 184.3 257.9 143.2 323.3" fill="none" stroke="#4c5ca8" stroke-width="2.35" opacity="0.68" marker-end="url(#ma8)"/>
+  <rect x="190.0" y="250.0" width="136" height="44" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+  <text x="258.0" y="268.0" text-anchor="middle" class="num">||J_asym|| / ||J_sym||</text>
+  <text x="258.0" y="285.0" text-anchor="middle" class="lbl" fill="#575cae">= 0.998</text>
+  <circle cx="258.0" cy="136.0" r="10.5" fill="#1f6f8b" stroke="#ffffff" stroke-width="2"/>
+  <text x="258.0" y="139.5" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">0</text>
+  <text x="258.0" y="120.0" text-anchor="middle" class="num" fill="#1f6f8b">Calliope</text>
+  <circle cx="345.4" cy="167.8" r="10.5" fill="#9c3d54" stroke="#ffffff" stroke-width="2"/>
+  <text x="345.4" y="171.3" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+  <text x="361.4" y="146.4" text-anchor="start" class="num" fill="#9c3d54">Clio</text>
+  <circle cx="391.9" cy="248.4" r="10.5" fill="#8a6508" stroke="#ffffff" stroke-width="2"/>
+  <text x="391.9" y="251.9" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">2</text>
+  <text x="407.9" y="243.5" text-anchor="start" class="num" fill="#8a6508">Urania</text>
+  <circle cx="375.8" cy="340.0" r="10.5" fill="#2c7a51" stroke="#ffffff" stroke-width="2"/>
+  <text x="375.8" y="343.5" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">3</text>
+  <text x="391.8" y="354.0" text-anchor="start" class="num" fill="#2c7a51">Polyhymnia</text>
+  <circle cx="304.5" cy="399.8" r="10.5" fill="#6b4c9a" stroke="#ffffff" stroke-width="2"/>
+  <text x="304.5" y="403.3" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">4</text>
+  <text x="320.5" y="426.1" text-anchor="start" class="num" fill="#6b4c9a">Erato</text>
+  <circle cx="211.5" cy="399.8" r="10.5" fill="#b5541a" stroke="#ffffff" stroke-width="2"/>
+  <text x="211.5" y="403.3" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">5</text>
+  <text x="195.5" y="426.1" text-anchor="end" class="num" fill="#b5541a">Thalia</text>
+  <circle cx="140.2" cy="340.0" r="10.5" fill="#2e6b6b" stroke="#ffffff" stroke-width="2"/>
+  <text x="140.2" y="343.5" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">6</text>
+  <text x="124.2" y="354.0" text-anchor="end" class="num" fill="#2e6b6b">Melpomene</text>
+  <circle cx="124.1" cy="248.4" r="10.5" fill="#a83279" stroke="#ffffff" stroke-width="2"/>
+  <text x="124.1" y="251.9" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">7</text>
+  <text x="108.1" y="243.5" text-anchor="end" class="num" fill="#a83279">Euterpe</text>
+  <circle cx="170.6" cy="167.8" r="10.5" fill="#4c5ca8" stroke="#ffffff" stroke-width="2"/>
+  <text x="170.6" y="171.3" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">8</text>
+  <text x="154.6" y="146.4" text-anchor="end" class="num" fill="#4c5ca8">Terpsichore</text>
+  <text x="50" y="446" font-family="Space Mono, monospace" font-size="8.4" fill="#5c5c5c">Top: Melpomene→Calliope (+0.13), Melpomene→Thalia (+0.12), Clio→Terpsichore (+0.08)</text>
+  <rect x="520" y="82" width="566" height="374" class="panel"/>
+  <text x="538" y="106" class="lbl">B. PER-MUSE RECURRENCE SCALING (VAL PPL, N=1 vs N=4)</text>
+  <rect x="538" y="116" width="12" height="8" fill="#b4b6be"/>
+  <text x="556" y="124" class="mut">N = 1 single pass (mean 42.45 PPL)</text>
+  <rect x="772" y="116" width="12" height="8" fill="#575cae"/>
+  <text x="790" y="124" class="mut">N = 4 coupled Choir (mean 31.59 PPL, −10.86)</text>
+  <line x1="646.0" y1="138.0" x2="646.0" y2="399.0" stroke="#d4d5d4" stroke-width="1"/>
+  <text x="646.0" y="412.0" text-anchor="middle" class="mut">0</text>
+  <line x1="728.7" y1="138.0" x2="728.7" y2="399.0" stroke="#d4d5d4" stroke-width="1"/>
+  <text x="728.7" y="412.0" text-anchor="middle" class="mut">20</text>
+  <line x1="811.3" y1="138.0" x2="811.3" y2="399.0" stroke="#d4d5d4" stroke-width="1"/>
+  <text x="811.3" y="412.0" text-anchor="middle" class="mut">40</text>
+  <line x1="894.0" y1="138.0" x2="894.0" y2="399.0" stroke="#d4d5d4" stroke-width="1"/>
+  <text x="894.0" y="412.0" text-anchor="middle" class="mut">60</text>
+  <text x="636.0" y="156.0" text-anchor="end" class="num" fill="#a83279">Euterpe</text>
+  <rect x="646.0" y="144.0" width="292.8" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="153.5" width="94.9" height="9" fill="#a83279"/>
+  <text x="966.0" y="156.5" class="sm">70.8→23.0 (<tspan fill="#1f5436" font-weight="700">-68%</tspan>)</text>
+  <text x="636.0" y="185.0" text-anchor="end" class="num" fill="#1f6f8b">Calliope</text>
+  <rect x="646.0" y="173.0" width="90.2" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="182.5" width="56.5" height="9" fill="#1f6f8b"/>
+  <text x="966.0" y="185.5" class="sm">21.8→13.7 (<tspan fill="#1f5436" font-weight="700">-37%</tspan>)</text>
+  <text x="636.0" y="214.0" text-anchor="end" class="num" fill="#2c7a51">Polyhymnia</text>
+  <rect x="646.0" y="202.0" width="98.8" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="211.5" width="71.7" height="9" fill="#2c7a51"/>
+  <text x="966.0" y="214.5" class="sm">23.9→17.4 (<tspan fill="#1f5436" font-weight="700">-27%</tspan>)</text>
+  <text x="636.0" y="243.0" text-anchor="end" class="num" fill="#6b4c9a">Erato</text>
+  <rect x="646.0" y="231.0" width="85.6" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="240.5" width="65.1" height="9" fill="#6b4c9a"/>
+  <text x="966.0" y="243.5" class="sm">20.7→15.8 (<tspan fill="#1f5436" font-weight="700">-24%</tspan>)</text>
+  <text x="636.0" y="272.0" text-anchor="end" class="num" fill="#4c5ca8">Terpsichore</text>
+  <rect x="646.0" y="260.0" width="257.8" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="269.5" width="204.1" height="9" fill="#4c5ca8"/>
+  <text x="966.0" y="272.5" class="sm">62.4→49.4 (<tspan fill="#1f5436" font-weight="700">-21%</tspan>)</text>
+  <text x="636.0" y="301.0" text-anchor="end" class="num" fill="#b5541a">Thalia</text>
+  <rect x="646.0" y="289.0" width="257.1" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="298.5" width="212.3" height="9" fill="#b5541a"/>
+  <text x="966.0" y="301.5" class="sm">62.2→51.4 (<tspan fill="#1f5436" font-weight="700">-17%</tspan>)</text>
+  <text x="636.0" y="330.0" text-anchor="end" class="num" fill="#9c3d54">Clio</text>
+  <rect x="646.0" y="318.0" width="247.7" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="327.5" width="230.1" height="9" fill="#9c3d54"/>
+  <text x="966.0" y="330.5" class="sm">59.9→55.7 (<tspan fill="#1f5436" font-weight="700">-7%</tspan>)</text>
+  <text x="636.0" y="359.0" text-anchor="end" class="num" fill="#8a6508">Urania</text>
+  <rect x="646.0" y="347.0" width="236.1" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="356.5" width="224.6" height="9" fill="#8a6508"/>
+  <text x="966.0" y="359.5" class="sm">57.1→54.3 (<tspan fill="#1f5436" font-weight="700">-5%</tspan>)</text>
+  <text x="636.0" y="388.0" text-anchor="end" class="num" fill="#2e6b6b">Melpomene</text>
+  <rect x="646.0" y="376.0" width="13.0" height="8" fill="#b4b6be"/>
+  <rect x="646.0" y="385.5" width="15.7" height="9" fill="#2e6b6b"/>
+  <text x="966.0" y="388.5" class="sm">3.1→3.8 (<tspan fill="#9c3d54" font-weight="700">+21%</tspan>)</text>
+  <text x="538" y="446" font-family="Space Mono, monospace" font-size="8.8" fill="#5c5c5c">Lower PPL is better · N=8 holds at 32.05 mean PPL (zero drift at 52 effective layers).</text>
+</svg>

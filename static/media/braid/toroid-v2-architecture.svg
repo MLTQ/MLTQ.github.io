@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 510" width="1120" height="510" role="img" aria-label="Braid Toroid v2 and Nine-Muse Choir architecture diagram">
+  <defs>
+    <style>
+      .bg { fill: #f5f5f3; }
+      .panel { fill: #ecedec; stroke: #c7c9c9; stroke-width: 1.2; }
+      .box { fill: #ffffff; stroke: #141414; stroke-width: 1.3; }
+      .box-peri { fill: #e4e5f4; stroke: #575cae; stroke-width: 1.5; }
+      .box-green { fill: #dff0de; stroke: #2c6e49; stroke-width: 1.5; }
+      .box-dash { fill: #f9f9f8; stroke: #575cae; stroke-width: 1.3; stroke-dasharray: 5 4; }
+      .title { font-family: 'Michroma', 'Space Mono', monospace; font-size: 13px; fill: #141414; letter-spacing: 1.8px; }
+      .sub { font-family: 'Space Mono', monospace; font-size: 10.5px; fill: #555555; }
+      .lbl { font-family: 'Michroma', 'Space Mono', monospace; font-size: 10px; fill: #141414; letter-spacing: 1px; }
+      .lbl-sm { font-family: 'Space Mono', monospace; font-size: 10px; fill: #2e2e2e; }
+      .lbl-mut { font-family: 'Space Mono', monospace; font-size: 9.5px; fill: #5c5c5c; }
+      .lbl-peri { font-family: 'Space Mono', monospace; font-size: 10px; fill: #3f438c; font-weight: 700; }
+      .lbl-grn { font-family: 'Space Mono', monospace; font-size: 10px; fill: #1f5436; font-weight: 700; }
+      .wire { fill: none; stroke: #141414; stroke-width: 1.6; }
+      .wire-peri { fill: none; stroke: #575cae; stroke-width: 1.9; }
+      .wire-grn { fill: none; stroke: #2c7a51; stroke-width: 1.7; }
+      .wire-mut { fill: none; stroke: #767890; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#141414"/>
+    </marker>
+    <marker id="arr-peri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#575cae"/>
+    </marker>
+    <marker id="arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2c7a51"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="510" class="bg"/>
+  <rect x="14" y="14" width="1092" height="482" fill="none" stroke="#d4d5d4" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="34" y="44" class="title">BRAID TOROID v2 — TWO CIRCULAR COORDINATES ON ONE MANIFOLD</text>
+  <text x="34" y="63" class="sub">520.2M unique trunk params (2 + 6×N + 2, D=2048, GQA 16/4, QK-Norm) + 19.77M (38 MB) Nine-Muse overlay</text>
+
+  <!-- Left Panel: Forward Pipeline & Minor Circle (Vertical Depth Recurrence) -->
+  <rect x="34" y="82" width="690" height="392" class="panel"/>
+  <text x="52" y="106" class="lbl">A. MINOR CIRCLE — PHASE-CONDITIONED EULER RECURRENCE (2 + 6×N + 2)</text>
+
+  <!-- Input tokens -->
+  <rect x="52" y="132" width="116" height="56" class="box"/>
+  <text x="110" y="155" text-anchor="middle" class="lbl">TOKENS</text>
+  <text x="110" y="172" text-anchor="middle" class="lbl-mut">SmolLM2 BPE</text>
+  <text x="110" y="183" text-anchor="middle" class="lbl-mut">V = 49,152</text>
+
+  <line x1="168" y1="160" x2="196" y2="160" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Prelude -->
+  <rect x="198" y="124" width="128" height="72" class="box"/>
+  <text x="262" y="146" text-anchor="middle" class="lbl">PRELUDE</text>
+  <text x="262" y="162" text-anchor="middle" class="lbl-sm">Layers L0..L1</text>
+  <text x="262" y="177" text-anchor="middle" class="lbl-mut">Shared bottom</text>
+  <text x="262" y="189" text-anchor="middle" class="lbl-peri">+ Muse embed e_k</text>
+
+  <!-- Immutable x0 anchor branch -> enters Anchored Bridge -->
+  <line x1="326" y1="154" x2="378" y2="154" class="wire" marker-end="url(#arr)"/>
+  <path d="M 344 154 L 344 184 L 378 184" class="wire-mut" marker-end="url(#arr-peri)"/>
+  <text x="344" y="145" text-anchor="middle" class="lbl-peri">x_0</text>
+  <text x="344" y="135" text-anchor="middle" class="lbl-mut">anchor</text>
+
+  <!-- Recurrent Toroid Box -->
+  <rect x="366" y="118" width="212" height="236" class="box-dash"/>
+  <text x="472" y="136" text-anchor="middle" class="lbl-peri">TOROID CORE · N PASSES</text>
+
+  <!-- Anchored Bridge + Phase -->
+  <rect x="380" y="146" width="184" height="52" class="box-peri"/>
+  <text x="472" y="164" text-anchor="middle" class="lbl">ANCHORED BRIDGE</text>
+  <text x="472" y="179" text-anchor="middle" class="lbl-sm">rms(β_h·h + β_x·x_0) + φ(t)</text>
+  <text x="472" y="192" text-anchor="middle" class="lbl-mut">t = p/(N-1), 16-D sin/cos phase</text>
+
+  <line x1="472" y1="198" x2="472" y2="213" class="wire-peri" marker-end="url(#arr-peri)"/>
+
+  <!-- 6-layer shared core + MuseDelta -->
+  <rect x="380" y="215" width="184" height="64" class="box"/>
+  <text x="472" y="234" text-anchor="middle" class="lbl">SHARED 6L CORE</text>
+  <text x="472" y="249" text-anchor="middle" class="lbl-sm">Layers L2..L7 (frozen base)</text>
+  <text x="472" y="264" text-anchor="middle" class="lbl-peri">+ MuseDelta (K=9, r=32)</text>
+  <text x="472" y="274" text-anchor="middle" class="lbl-mut">on o_proj &amp; down_proj</text>
+
+  <line x1="472" y1="279" x2="472" y2="294" class="wire-grn" marker-end="url(#arr-grn)"/>
+
+  <!-- Directed MuseLink -->
+  <rect x="380" y="296" width="184" height="48" class="box-green"/>
+  <text x="472" y="314" text-anchor="middle" class="lbl">MUSELINK (r=64)</text>
+  <text x="472" y="329" text-anchor="middle" class="lbl-grn">J = J_sym + J_asym (K×K)</text>
+  <text x="472" y="340" text-anchor="middle" class="lbl-mut">directed non-reciprocal flux</text>
+
+  <!-- Euler Leaky Loop-back arrow -> re-enters Anchored Bridge -->
+  <path d="M 472 344 L 472 384 L 298 384 L 298 228 L 360 228 L 360 169 L 378 169" class="wire-peri" marker-end="url(#arr-peri)"/>
+  <rect x="196" y="366" width="248" height="44" class="box-peri"/>
+  <text x="320" y="384" text-anchor="middle" class="lbl">EULER LEAKY INTEGRATOR</text>
+  <text x="320" y="400" text-anchor="middle" class="lbl-sm">h ← (1 − α)h + α·F(h),  α = Δt·σ(g(t))</text>
+
+  <!-- Effective depth legend box -->
+  <rect x="52" y="256" width="212" height="88" class="box"/>
+  <text x="64" y="275" class="lbl">TEST-TIME DEPTH</text>
+  <text x="64" y="292" class="lbl-sm">N = 1  →  10 layers (draft)</text>
+  <text x="64" y="307" class="lbl-sm">N = 4  →  28 layers (default)</text>
+  <text x="64" y="322" class="lbl-sm">N = 6  →  40 layers (train max)</text>
+  <text x="64" y="337" class="lbl-peri">N = 8  →  52 layers (zero drift)</text>
+
+  <!-- Merge + Coda -->
+  <path d="M 564 320 L 598 320 L 598 214" class="wire" marker-end="url(#arr)"/>
+  <rect x="594" y="132" width="114" height="80" class="box-green"/>
+  <text x="651" y="153" text-anchor="middle" class="lbl">MUSEMERGE</text>
+  <text x="651" y="169" text-anchor="middle" class="lbl-grn">Gauge-anchored</text>
+  <text x="651" y="183" text-anchor="middle" class="lbl-mut">rms(h_k) · g_k</text>
+  <text x="651" y="196" text-anchor="middle" class="lbl-mut">9 streams → 1</text>
+
+  <line x1="651" y1="212" x2="651" y2="246" class="wire" marker-end="url(#arr)"/>
+  <rect x="594" y="248" width="114" height="66" class="box"/>
+  <text x="651" y="269" text-anchor="middle" class="lbl">CODA</text>
+  <text x="651" y="285" text-anchor="middle" class="lbl-sm">Layers L8..L9</text>
+  <text x="651" y="300" text-anchor="middle" class="lbl-mut">Tied LM head</text>
+
+  <!-- Footer callout inside panel A -->
+  <text x="52" y="454" class="lbl-mut">Step Δt = 1/(N−1); holding x_0 fixed prevents representation collapse across arbitrary N.</text>
+
+  <!-- Right Panel: Major Circle (3D Torus Schematic with Braided Filaments) -->
+  <rect x="742" y="82" width="344" height="392" class="panel"/>
+  <text x="760" y="106" class="lbl">B. MAJOR CIRCLE — BRAIDED TORUS</text>
+  <text x="760" y="124" class="lbl-mut">Two coupled angles: depth θ (pass) × voice ψ (Muse)</text>
+
+  <!-- Stylized torus schematic -->
+  <g transform="translate(914, 246)">
+    <!-- Outer torus rim -->
+    <ellipse cx="0" cy="0" rx="130" ry="80" fill="#ffffff" stroke="#141414" stroke-width="1.6"/>
+    <!-- Subtle inner shading ring -->
+    <ellipse cx="0" cy="0" rx="98" ry="58" fill="none" stroke="#d4d5d4" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Torus hole -->
+    <ellipse cx="0" cy="4" rx="48" ry="24" fill="#ecedec" stroke="#141414" stroke-width="1.5"/>
+    <path d="M -54 -2 Q 0 -28 54 -2" fill="none" stroke="#141414" stroke-width="1.2" opacity="0.5"/>
+
+    <!-- Helical braided filaments winding around the torus tube -->
+    <path d="M -122 -12 C -102 -64, -38 -78, 16 -70 C 66 -60, 114 -34, 124 8 C 130 40, 86 72, 22 76 C -46 80, -112 52, -122 -12" fill="none" stroke="#1f6f8b" stroke-width="2.1" opacity="0.88"/>
+    <path d="M -108 -36 C -70 -76, 10 -82, 66 -58 C 114 -36, 130 12, 94 48 C 52 84, -36 80, -92 44 C -126 20, -130 -14, -108 -36" fill="none" stroke="#9c3d54" stroke-width="2.0" opacity="0.82"/>
+    <path d="M -84 -56 C -24 -84, 60 -74, 106 -30 C 136 0, 118 48, 60 68 C -8 88, -92 64, -120 18 C -132 -6, -116 -42, -84 -56" fill="none" stroke="#2c7a51" stroke-width="2.0" opacity="0.82"/>
+    <path d="M -44 -70 C 24 -84, 94 -58, 122 -10 C 136 22, 92 64, 26 78 C -46 86, -118 46, -124 -2 C -128 -30, -88 -62, -44 -70" fill="none" stroke="#6b4c9a" stroke-width="1.9" opacity="0.8"/>
+
+    <!-- Minor circle cross-section ring (vertical recurrence loop) -->
+    <ellipse cx="90" cy="0" rx="20" ry="34" fill="none" stroke="#575cae" stroke-width="2.3" stroke-dasharray="4 3"/>
+    <path d="M 108 -10 L 110 0 L 101 -4" fill="none" stroke="#575cae" stroke-width="2"/>
+
+    <!-- Major circle lateral arrow -->
+    <path d="M -54 -88 A 142 88 0 0 1 54 -88" fill="none" stroke="#141414" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="0" y="-98" text-anchor="middle" class="lbl-sm">ψ: K=9 lateral Muse coupling (J_sym + J_asym)</text>
+
+    <!-- Minor circle callout cleanly below torus -->
+    <line x1="90" y1="36" x2="90" y2="95" class="wire-mut"/>
+    <text x="0" y="109" text-anchor="middle" class="lbl-peri">θ: N depth laps around shared 6L core (Δt = 1/(N−1))</text>
+
+    <!-- 9 Muse beads placed around the ring -->
+    <circle cx="0" cy="-70" r="5.2" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="74" cy="-50" r="5.2" fill="#9c3d54" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="118" cy="-10" r="5.2" fill="#8a6508" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="102" cy="40" r="5.2" fill="#2c7a51" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="40" cy="70" r="5.2" fill="#6b4c9a" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="-40" cy="70" r="5.2" fill="#b5541a" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="-102" cy="40" r="5.2" fill="#2e6b6b" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="-118" cy="-10" r="5.2" fill="#a83279" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="-74" cy="-50" r="5.2" fill="#4c5ca8" stroke="#ffffff" stroke-width="1.3"/>
+  </g>
+
+  <!-- Legend below torus -->
+  <rect x="760" y="382" width="308" height="76" class="box"/>
+  <text x="772" y="401" class="lbl">WHY A TORUS (S¹ × S¹)</text>
+  <text x="772" y="418" class="lbl-sm">1. Depth wraps back onto itself (S¹_θ)</text>
+  <text x="772" y="433" class="lbl-sm">2. Strands couple in a closed ring (S¹_ψ)</text>
+  <text x="772" y="448" class="lbl-mut">Product of two circles = a torus.</text>
+</svg>
