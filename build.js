@@ -558,6 +558,7 @@ function loadPosts() {
       title: data.title,
       date: data.date,
       draft: data.draft === true,
+      customHeader: data.custom_header === true,
       summary: data.summary || '',
       tags: (data.tags || '').split(',').map(t => t.trim()).filter(Boolean),
       project: data.project || null,
@@ -799,12 +800,12 @@ ${footerBands(0)}`,
       title: p.title, description: p.summary, depth: 1,
       canonical: `writing/${p.slug}.html`,
       body: `<div class="crumb"><a href="${u(1, 'writing.html')}">← ${esc(site.name)} / SCRIPTA</a><span>${esc(dotted(p.date))}</span></div>
-<header class="phdr">
+${p.customHeader ? '' : `<header class="phdr">
 <div>
 <h1 class="mh">${esc(p.title)}</h1>
 ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ''}
 </div>
-</header>
+</header>`}
 <main id="main">
 <article class="prose">${p.html}</article>
 <nav class="pnav" aria-label="Other writing">

@@ -28,8 +28,17 @@ draft: false
 .xeno-tbl td .dim{display:block;font-size:10px;color:#555;font-weight:400}
 .tbl-note{font-size:10.5px;color:var(--mut);margin:9px 0 18px;line-height:1.6}
 .diag-fig{margin:24px 0 6px;border:1px solid var(--hair);background:#f5f5f3}
-.diag-fig img{margin:0;width:100%;display:block;background:#f5f5f3}
-.diag-fig figcaption{padding:10px 14px;margin:0;background:var(--bg);border-top:1px solid var(--hair);font-size:10px;letter-spacing:.08em;color:var(--faint);line-height:1.6}
+.diag-fig .plate{display:block;overflow:auto;background:#fff;cursor:zoom-in}
+.diag-fig .plate img{margin:0;width:100%;display:block;background:#fff}
+.diag-fig .plate:focus-visible{outline-offset:-3px}
+@media(max-width:900px){
+ .diag-fig .plate::after{content:"Open full-size diagram ↗";display:block;padding:10px 14px;text-align:right;font:600 13px Arial,sans-serif;color:#4b409f}
+ .prose,.phdr,.pnav{overflow-wrap:anywhere}
+ .tbl-wrap .xeno-tbl:not(.wide){min-width:660px}
+ .tbl-wrap{overflow-wrap:normal}
+ .phdr>div,.muse-card,.choir-card{min-width:0}
+}
+.diag-fig figcaption{padding:10px 14px;margin:0;background:var(--bg);border-top:1px solid var(--hair);font:14px/1.55 Arial,sans-serif;letter-spacing:0;color:#485064}
 /* 3x3 Scrollable Nine-Muse Solo Grid */
 .muse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 8px}
 .muse-card{border:1px solid var(--hair);border-top:3px solid var(--mc);background:#f7f7f6;display:flex;flex-direction:column;min-width:0}
@@ -114,7 +123,7 @@ Braid has **two coupled circular coordinates**, and topologically the product of
 - **The major circle (`ψ`, lateral strand ring):** When the Nine-Muse overlay is active, `K = 9` separate hidden streams run around the torus in parallel like braided filaments around a cable. Each strand carries its own private low-rank perturbation (`MuseDelta`, rank `32` on `o_proj` and `down_proj` across the 6 shared core layers). At the end of every toroidal lap, all nine strands exchange low-rank messages laterally through a closed `K × K` coupling ring (`MuseLink`, rank `64`) before stepping to the next lap.
 
 <figure class="diag-fig">
-<img src="media/braid/toroid-v2-architecture.svg" alt="Braid Toroid v2 and Nine-Muse Choir architecture showing the minor depth circle and major strand ring">
+<a class="plate" href="media/braid/toroid-v2-architecture.svg"><img src="media/braid/toroid-v2-architecture.svg" alt="Braid Toroid v2 and Nine-Muse Choir architecture showing the minor depth circle and major strand ring"></a>
 <figcaption>Braid Toroid v2 dataflow (left) and S¹ × S¹ toroidal topology (right). Ten unique transformer layers execute 10 to 52 effective layers at test time, while nine braided strands communicate laterally on every lap before collapsing at the gauge-anchored MuseMerge.</figcaption>
 </figure>
 
@@ -154,7 +163,7 @@ Compared to system prompting or swapping separate LoRA adapters, architectural s
 
 Porting Kotodama's Strands architecture onto consumer GPUs (`RTX 4090` / `RTX 2070 SUPER`) and fusing it with Toroid v2 exposed several engineering bottlenecks and mathematical failure modes in the original implementation. Here is every concrete change Braid made and why each was necessary:
 
-<table class="xeno-tbl">
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Kotodama and Braid component comparison"><table class="xeno-tbl">
 <thead><tr><th>Component</th><th>Original Kotodama Strands</th><th>Braid Toroid v2 + Muses Fix</th><th>Why it mattered</th></tr></thead>
 <tbody>
 <tr><td><b>Looped depth</b></td><td>Fixed <code>loop_times</code> unroll with separate per-position pre-norms and AttnRes routing tables.</td><td>Continuous sinusoidal phase <code>φ(t)</code>, immutable <code>x_0</code> anchor, and Euler leaky step <code>Δt = 1/(N−1)</code>.</td><td>Unrolled loops drift when pushed past trained depth. Euler scaling eliminates deep-loop drift through <code>N = 8..12</code> (<code>52+</code> effective layers) on identical weights.</td></tr>
@@ -164,11 +173,11 @@ Porting Kotodama's Strands architecture onto consumer GPUs (`RTX 4090` / `RTX 20
 <tr><td><b>Training &amp; runtime</b></td><td>Python + PyTorch + Triton + Flash-Attn (~15 min build); strands training loop and data builders omitted from upstream repo.</td><td>Single ~1.7 MB native C++/CUDA + Qt6 binary with full Stage A (Solo) + Stage B (Choir) BPTT trainer and finite-difference gradient checker (<code>--verify-muse-grads</code>).</td><td>Zero Python overhead, ~65 tok/s live decode on an RTX 2070 SUPER, exact verified gradients, and reproducible single-GPU training from scratch.</td></tr>
 <tr><td><b>Chat delimiters</b></td><td>String-concatenated ChatML prompts risked BPE-splitting <code>&lt;|im_start|&gt;</code> / <code>&lt;|im_end|&gt;</code> into raw ASCII pieces.</td><td>Native SmolLM2 special-token scanner mapping <code>&lt;|endoftext|&gt;</code> (0), <code>&lt;|im_start|&gt;</code> (1), and <code>&lt;|im_end|&gt;</code> (2) directly before BPE.</td><td>Stopped role boundary leakage (such as models echoing raw <code>&lt;|im_end|&gt;</code> strings) and raised solo &amp; choir coherence cleanly to <code>0/15</code> slop hits.</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <figure class="diag-fig">
-<img src="media/braid/muse-coupling-ring.svg" alt="Braid-520M Nine-Muse learned directed coupling ring and per-Muse N=1 to N=4 perplexity scaling">
-<figcaption>Real measurements from the trained braid-520m-muses overlay. Left: top learned directed antisymmetric flows (Melpomene feeding Calliope and Thalia; Clio feeding Terpsichore). Right: held-out Muse validation perplexity drops from 42.45 at N=1 to 31.59 at N=4 (−10.86 PPL), holding steady at 32.05 at N=8.</figcaption>
+<a class="plate" href="media/braid/muse-coupling-ring.svg"><img src="media/braid/muse-coupling-ring.svg" alt="Braid-520M Nine-Muse learned directed coupling ring and per-Muse N=1 to N=4 perplexity scaling"></a>
+<figcaption>In the trained braid-520m-muses overlay, the strongest directed links run from Melpomene to Calliope and Thalia, and from Clio to Terpsichore. Held-out Muse validation perplexity drops from 42.45 at N=1 to 31.59 at N=4 (−10.86 PPL), holding steady at 32.05 at N=8.</figcaption>
 </figure>
 
 **One honest limitation to note right away:** during Stage B we run a synthetic 32-pair *Rung-2 causal transplant* check (injecting one donor Muse's hidden broadcast message into a recipient episode to test whether another Muse synthesizes a hybrid answer). In this 1,800-step Stage B pass, solo specialization, multi-pass recurrence lift (`42.45 -> 31.59` PPL), directed `J_asym` flux (`0.998` ratio), and dynamic multi-Muse token routing all converged strongly, but synthetic donor-recipient recombination scored `0/32` (`Ignore 32/32`). Closing that gap is item #1 on the roadmap below.
@@ -246,7 +255,7 @@ One goal of this project was seeing how far a clean architecture, a native CUDA 
 
 ### Total training ledger
 
-<table class="xeno-tbl">
+<div class="tbl-wrap" tabindex="0" role="region" aria-label="Braid training stages and hardware"><table class="xeno-tbl">
 <thead><tr><th>Stage</th><th>Artifact</th><th>Hardware</th><th class="num">Steps</th><th class="num">Tokens</th><th class="num">Wall Time</th></tr></thead>
 <tbody>
 <tr><td>Base Pretraining (Spiral 7-Art + DepthCurr)</td><td><code>toroid-500m-spiral</code></td><td>1× Colab A100-80GB</td><td class="num">80,000</td><td class="num">5.243B</td><td class="num">~54 hrs</td></tr>
@@ -255,7 +264,7 @@ One goal of this project was seeing how far a clean architecture, a native CUDA 
 <tr><td>Stage-2 Nine-Muse Choir (Solo + Coupled)</td><td><code>braid-520m-muses</code></td><td>1× RTX 4090 (local)</td><td class="num">2,700 + 1,800</td><td class="num">~26M eff.</td><td class="num">27.0 min</td></tr>
 <tr class="hi"><td><b>Total post-pretraining</b></td><td><b>Surgical + Chat + 9 Muses</b></td><td><b>1× RTX 4090 (local)</b></td><td class="num"><b>5,300</b></td><td class="num"><b>~64M</b></td><td class="num"><b>~81 min</b></td></tr>
 </tbody>
-</table>
+</table></div>
 
 ### Head-to-head against Kotodama and `LiquidAI/LFM3-1.7B`
 
