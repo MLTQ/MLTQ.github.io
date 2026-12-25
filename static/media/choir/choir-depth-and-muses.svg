@@ -1,160 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
-<title id="title">Choir-1.15B Test-Time Depth Scaling and Nine-Muse Specialization</title>
-<desc id="desc">Left: looping the exact same 6 core layers from N=1 to N=6 monotonically improves SciQ, LAMBADA, and WikiText-103 BPB with zero weight changes. Right: turning on the nine coupled Muses yields positive uplift over the frozen trunk across nearly every benchmark, while Solo Urania leads SciQ at 57.0%.</desc>
-<defs>
-<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#171e34"/></marker>
-<marker id="arr-ind" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#5044aa"/></marker>
-<marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#006f60"/></marker>
-<marker id="arr-ochre" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#9a6b00"/></marker>
-</defs>
-<rect x="0" y="0" width="1400" height="740" fill="#ffffff"/>
-<text x="44" y="40" font-family="monospace" font-size="14" fill="#5044aa" font-weight="700" letter-spacing="1.5">CHOIR-1.15B   /   TOROIDAL DEPTH &amp; NINE-MUSE UPLIFT</text>
-<text x="42" y="84" font-family="Arial,Helvetica,sans-serif" font-size="35" fill="#171e34" font-weight="600">Recurrent depth pays off at inference — and the Choir beats its own trunk</text>
-<text x="44" y="114" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#505d71">Zero-shot test-time compute curve on identical weights (left) and Coupled Choir vs. frozen Trunk + Solo Muse breakdown (right)</text>
-<line x1="44" y1="136" x2="1356" y2="136" stroke="#ccd3dd" stroke-width="1.5"/>
-<text x="44" y="174" font-family="monospace" font-size="14" fill="#5044aa" font-weight="700" letter-spacing="1.4">A   /   TEST-TIME COMPUTE SCALING (IDENTICAL WEIGHTS)</text>
-<text x="738" y="174" font-family="monospace" font-size="14" fill="#006f60" font-weight="700" letter-spacing="1.4">B   /   NEGATIVE FRONTING TAX &amp; SOLO-MUSE SPECIALIZATION</text>
-<line x1="704" y1="158" x2="704" y2="695" stroke="#ccd3dd" stroke-width="1.3"/>
-<line x1="112" y1="400.0" x2="668" y2="400.0" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="404.0" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">30%</text>
-<line x1="112" y1="365.0" x2="668" y2="365.0" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="369.0" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">35%</text>
-<line x1="112" y1="330.0" x2="668" y2="330.0" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="334.0" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">40%</text>
-<line x1="112" y1="295.0" x2="668" y2="295.0" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="299.0" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">45%</text>
-<line x1="112" y1="260.0" x2="668" y2="260.0" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="264.0" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">50%</text>
-<line x1="112" y1="225.0" x2="668" y2="225.0" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="229.0" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">55%</text>
-<line x1="154.0" y1="204" x2="154.0" y2="414" stroke="#e8edf3" stroke-width="1"/>
-<line x1="311.3" y1="204" x2="311.3" y2="414" stroke="#e8edf3" stroke-width="1"/>
-<line x1="468.7" y1="204" x2="468.7" y2="414" stroke="#e8edf3" stroke-width="1"/>
-<line x1="626.0" y1="204" x2="626.0" y2="414" stroke="#e8edf3" stroke-width="1"/>
-<path d="M 154.0 260.0 L 311.3 243.2 L 468.7 230.6 L 626.0 229.2" fill="none" stroke="#5044aa" stroke-width="3"/>
-<circle cx="154.0" cy="260.0" r="5.5" fill="#5044aa" stroke="#fff" stroke-width="2"/>
-<text x="154.0" y="249.0" font-family="monospace" font-size="12" fill="#5044aa" font-weight="700" text-anchor="middle">50.0%</text>
-<circle cx="311.3" cy="243.2" r="5.5" fill="#5044aa" stroke="#fff" stroke-width="2"/>
-<text x="311.3" y="232.2" font-family="monospace" font-size="12" fill="#5044aa" font-weight="700" text-anchor="middle">52.4%</text>
-<circle cx="468.7" cy="230.6" r="5.5" fill="#5044aa" stroke="#fff" stroke-width="2"/>
-<text x="468.7" y="219.6" font-family="monospace" font-size="12" fill="#5044aa" font-weight="700" text-anchor="middle">54.2%</text>
-<circle cx="626.0" cy="229.2" r="5.5" fill="#5044aa" stroke="#fff" stroke-width="2"/>
-<text x="626.0" y="218.2" font-family="monospace" font-size="12" fill="#5044aa" font-weight="700" text-anchor="middle">54.4%</text>
-<path d="M 154.0 388.8 L 311.3 353.8 L 468.7 351.0 L 626.0 342.6" fill="none" stroke="#006f60" stroke-width="3"/>
-<circle cx="154.0" cy="388.8" r="5.5" fill="#006f60" stroke="#fff" stroke-width="2"/>
-<text x="154.0" y="408.8" font-family="monospace" font-size="12" fill="#006f60" font-weight="700" text-anchor="middle">31.6%</text>
-<circle cx="311.3" cy="353.8" r="5.5" fill="#006f60" stroke="#fff" stroke-width="2"/>
-<text x="311.3" y="373.8" font-family="monospace" font-size="12" fill="#006f60" font-weight="700" text-anchor="middle">36.6%</text>
-<circle cx="468.7" cy="351.0" r="5.5" fill="#006f60" stroke="#fff" stroke-width="2"/>
-<text x="468.7" y="371.0" font-family="monospace" font-size="12" fill="#006f60" font-weight="700" text-anchor="middle">37.0%</text>
-<circle cx="626.0" cy="342.6" r="5.5" fill="#006f60" stroke="#fff" stroke-width="2"/>
-<text x="626.0" y="362.6" font-family="monospace" font-size="12" fill="#006f60" font-weight="700" text-anchor="middle">38.2%</text>
-<line x1="112" y1="204" x2="112" y2="414" stroke="#171e34" stroke-width="1.5"/>
-<line x1="112" y1="414" x2="668" y2="414" stroke="#171e34" stroke-width="1.5"/>
-<text x="128" y="286.6" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#5044aa" font-weight="700">SciQ (+4.4 pp)</text>
-<text x="128" y="321.6" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#006f60" font-weight="700">LAMBADA (+6.6 pp)</text>
-<line x1="112" y1="614.8" x2="668" y2="614.8" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="618.8" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">1.09</text>
-<line x1="112" y1="572.5" x2="668" y2="572.5" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="576.5" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">1.11</text>
-<line x1="112" y1="530.1" x2="668" y2="530.1" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="534.1" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">1.13</text>
-<line x1="112" y1="487.8" x2="668" y2="487.8" stroke="#e8edf3" stroke-width="1"/>
-<text x="102" y="491.8" font-family="monospace" font-size="12" fill="#505d71" text-anchor="end">1.15</text>
-<line x1="154.0" y1="456" x2="154.0" y2="636" stroke="#e8edf3" stroke-width="1"/>
-<text x="154.0" y="658" font-family="monospace" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="middle">N=1 (10L)</text>
-<line x1="311.3" y1="456" x2="311.3" y2="636" stroke="#e8edf3" stroke-width="1"/>
-<text x="311.3" y="658" font-family="monospace" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="middle">N=2 (16L)</text>
-<line x1="468.7" y1="456" x2="468.7" y2="636" stroke="#e8edf3" stroke-width="1"/>
-<text x="468.7" y="658" font-family="monospace" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="middle">N=4 (28L)</text>
-<line x1="626.0" y1="456" x2="626.0" y2="636" stroke="#e8edf3" stroke-width="1"/>
-<text x="626.0" y="658" font-family="monospace" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="middle">N=6 (40L)</text>
-<path d="M 154.0 482.0 L 311.3 583.3 L 468.7 604.2 L 626.0 605.1" fill="none" stroke="#a63552" stroke-width="3"/>
-<circle cx="154.0" cy="482.0" r="5.5" fill="#a63552" stroke="#fff" stroke-width="2"/>
-<text x="154.0" y="471.0" font-family="monospace" font-size="12" fill="#a63552" font-weight="700" text-anchor="middle">1.1527</text>
-<circle cx="311.3" cy="583.3" r="5.5" fill="#a63552" stroke="#fff" stroke-width="2"/>
-<text x="329.3" y="572.3" font-family="monospace" font-size="12" fill="#a63552" font-weight="700" text-anchor="middle">1.1049</text>
-<circle cx="468.7" cy="604.2" r="5.5" fill="#a63552" stroke="#fff" stroke-width="2"/>
-<text x="468.7" y="593.2" font-family="monospace" font-size="12" fill="#a63552" font-weight="700" text-anchor="middle">1.0950</text>
-<circle cx="626.0" cy="605.1" r="5.5" fill="#a63552" stroke="#fff" stroke-width="2"/>
-<text x="626.0" y="594.1" font-family="monospace" font-size="12" fill="#a63552" font-weight="700" text-anchor="middle">1.0946</text>
-<line x1="112" y1="456" x2="112" y2="636" stroke="#171e34" stroke-width="1.5"/>
-<line x1="112" y1="636" x2="668" y2="636" stroke="#171e34" stroke-width="1.5"/>
-<text x="658" y="476" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#a63552" font-weight="700" text-anchor="end">WikiText-103 Test BPB ↓ (−0.0581)</text>
-<text x="390.0" y="684" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#505d71" text-anchor="middle">Toroidal passes N (Choir-1.15B-Chat Trunk · same 520M weights)</text>
-<text x="738" y="206" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#171e34" font-weight="700">Coupled 9-Muse Choir vs. Frozen Trunk (Choir-1.15B-Base)</text>
-<text x="738" y="226" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71">Positive uplift on 8 of 9 held-out tasks — reversing Kotodama&apos;s fronting penalty</text>
-<line x1="928.0" y1="240" x2="928.0" y2="451" stroke="#171e34" stroke-width="1.4"/>
-<text x="854.0" y="257" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">SciQ</text>
-<rect x="928.0" y="246" width="246.4" height="14" rx="2" fill="#006f60"/>
-<text x="1182.4" y="257" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+2.8 pp</text>
-<text x="1246.4" y="257" font-family="monospace" font-size="11" fill="#505d71">(54.0 → 56.8%)</text>
-<text x="854.0" y="280" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">LAMBADA</text>
-<rect x="928.0" y="269" width="211.2" height="14" rx="2" fill="#006f60"/>
-<text x="1147.2" y="280" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+2.4 pp</text>
-<text x="1211.2" y="280" font-family="monospace" font-size="11" fill="#505d71">(38.4 → 40.8%)</text>
-<text x="854.0" y="303" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">ARC-Easy</text>
-<rect x="928.0" y="292" width="123.2" height="14" rx="2" fill="#006f60"/>
-<text x="1059.2" y="303" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+1.4 pp</text>
-<text x="1123.2" y="303" font-family="monospace" font-size="11" fill="#505d71">(56.0 → 57.4%)</text>
-<text x="854.0" y="326" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">BoolQ</text>
-<rect x="928.0" y="315" width="123.2" height="14" rx="2" fill="#006f60"/>
-<text x="1059.2" y="326" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+1.4 pp</text>
-<text x="1123.2" y="326" font-family="monospace" font-size="11" fill="#505d71">(52.8 → 54.2%)</text>
-<text x="854.0" y="349" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">WinoGrande</text>
-<rect x="928.0" y="338" width="105.6" height="14" rx="2" fill="#006f60"/>
-<text x="1041.6" y="349" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+1.2 pp</text>
-<text x="1105.6" y="349" font-family="monospace" font-size="11" fill="#505d71">(54.4 → 55.6%)</text>
-<text x="854.0" y="372" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">ARC-Challenge</text>
-<rect x="928.0" y="361" width="70.4" height="14" rx="2" fill="#006f60"/>
-<text x="1006.4" y="372" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+0.8 pp</text>
-<text x="1070.4" y="372" font-family="monospace" font-size="11" fill="#505d71">(29.8 → 30.6%)</text>
-<text x="854.0" y="395" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">OpenBookQA</text>
-<rect x="928.0" y="384" width="52.8" height="14" rx="2" fill="#006f60"/>
-<text x="988.8" y="395" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+0.6 pp</text>
-<text x="1052.8" y="395" font-family="monospace" font-size="11" fill="#505d71">(34.8 → 35.4%)</text>
-<text x="854.0" y="418" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">PIQA</text>
-<rect x="928.0" y="407" width="17.6" height="14" rx="2" fill="#006f60"/>
-<text x="953.6" y="418" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700">+0.2 pp</text>
-<text x="1017.6" y="418" font-family="monospace" font-size="11" fill="#505d71">(69.4 → 69.6%)</text>
-<text x="854.0" y="441" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#171e34" font-weight="600" text-anchor="end">HellaSwag</text>
-<rect x="875.2" y="430" width="52.8" height="14" rx="2" fill="#a63552"/>
-<text x="936.0" y="441" font-family="monospace" font-size="11.5" fill="#a63552" font-weight="700">-0.6 pp</text>
-<text x="1000.0" y="441" font-family="monospace" font-size="11" fill="#505d71">(43.2 → 42.6%)</text>
-<line x1="738" y1="474" x2="1356" y2="474" stroke="#ccd3dd" stroke-width="1.2"/>
-<text x="738" y="496" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#171e34" font-weight="700">Zero-Supervision Solo-Muse Specialization on SciQ</text>
-<text x="738" y="515" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71">Solo Urania (Physics/Science, 589M active) leads all 9 Muses and ties Pythia-1.4B @ 300B</text>
-<line x1="748" y1="598.7" x2="1344" y2="598.7" stroke="#505d71" stroke-width="1.3" stroke-dasharray="4,4"/>
-<text x="1344" y="593.7" font-family="monospace" font-size="11" fill="#505d71" text-anchor="end">Chat Trunk 54.2%</text>
-<line x1="748" y1="560.5" x2="1344" y2="560.5" stroke="#9a6b00" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.8"/>
-<text x="1344" y="555.5" font-family="monospace" font-size="11" fill="#9a6b00" font-weight="700" text-anchor="end">Pythia-1.4B @ 300B (57.0%)</text>
-<rect x="760.6" y="560.5" width="41.1" height="95.5" rx="3" fill="#9a6b00" opacity="1.0"/>
-<text x="781.1" y="555.5" font-family="monospace" font-size="11.5" fill="#9a6b00" font-weight="700" text-anchor="middle">57.0</text>
-<text x="781.1" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#171e34" font-weight="700" text-anchor="middle">Urania</text>
-<rect x="826.8" y="582.3" width="41.1" height="73.7" rx="3" fill="#1f6f8b" opacity="0.78"/>
-<text x="847.3" y="577.3" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">55.4</text>
-<text x="847.3" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Calliope</text>
-<rect x="893.0" y="590.5" width="41.1" height="65.5" rx="3" fill="#006f60" opacity="0.78"/>
-<text x="913.6" y="585.5" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">54.8</text>
-<text x="913.6" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Polyhymnia</text>
-<rect x="959.2" y="596.0" width="41.1" height="60.0" rx="3" fill="#b5541a" opacity="0.78"/>
-<text x="979.8" y="591.0" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">54.4</text>
-<text x="979.8" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Thalia</text>
-<rect x="1025.5" y="598.7" width="41.1" height="57.3" rx="3" fill="#5044aa" opacity="0.78"/>
-<text x="1046.0" y="593.7" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">54.2</text>
-<text x="1046.0" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Erato</text>
-<rect x="1091.7" y="601.4" width="41.1" height="54.6" rx="3" fill="#a83279" opacity="0.78"/>
-<text x="1112.2" y="596.4" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">54.0</text>
-<text x="1112.2" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Euterpe</text>
-<rect x="1157.9" y="604.1" width="41.1" height="51.9" rx="3" fill="#4c5ca8" opacity="0.78"/>
-<text x="1178.4" y="599.1" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">53.8</text>
-<text x="1178.4" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Terpsichore</text>
-<rect x="1224.1" y="617.8" width="41.1" height="38.2" rx="3" fill="#2e6b6b" opacity="0.78"/>
-<text x="1244.7" y="612.8" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">52.8</text>
-<text x="1244.7" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Melpomene</text>
-<rect x="1290.4" y="620.5" width="41.1" height="35.5" rx="3" fill="#a63552" opacity="0.78"/>
-<text x="1310.9" y="615.5" font-family="monospace" font-size="11.5" fill="#171e34" font-weight="600" text-anchor="middle">52.6</text>
-<text x="1310.9" y="672" font-family="Arial,Helvetica,sans-serif" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">Clio</text>
-<line x1="748" y1="656" x2="1344" y2="656" stroke="#171e34" stroke-width="1.4"/>
-<text x="44" y="720" font-family="monospace" font-size="11.5" fill="#505d71">All numbers zero-shot on identical cached splits: SciQ n=500, OBQA n=500, LAMBADA n=500, WikiText-103 120 KB raw test split.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="280" viewBox="0 0 660 280" role="img" aria-labelledby="title desc">
+<title id="title">Nine paths through the same six layers</title>
+<desc id="desc">Two prelude layers feed nine streams. All use the same six core layers, exchange messages at the end of every pass and merge once before the two-layer coda.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<path d="M14 142H86 M520 142H638" fill="none" stroke="#22273a" stroke-width="3"/>
+<rect x="42" y="116" width="9" height="52" rx="2" fill="#22273a"/>
+<rect x="57" y="116" width="9" height="52" rx="2" fill="#22273a"/>
+<rect x="584" y="116" width="9" height="52" rx="2" fill="#22273a"/>
+<rect x="599" y="116" width="9" height="52" rx="2" fill="#22273a"/>
+<path fill="#22273a" d="M10 0 -9 -8 -6 0 -9 8Z" transform="translate(635.0 142.0) rotate(0.0)"/><rect x="177" y="70" width="24" height="144" rx="3" fill="#e7e5f7" stroke="#b8b1e0"/>
+<rect x="217" y="70" width="24" height="144" rx="3" fill="#e7e5f7" stroke="#b8b1e0"/>
+<rect x="257" y="70" width="24" height="144" rx="3" fill="#e7e5f7" stroke="#b8b1e0"/>
+<rect x="297" y="70" width="24" height="144" rx="3" fill="#e7e5f7" stroke="#b8b1e0"/>
+<rect x="337" y="70" width="24" height="144" rx="3" fill="#e7e5f7" stroke="#b8b1e0"/>
+<rect x="377" y="70" width="24" height="144" rx="3" fill="#e7e5f7" stroke="#b8b1e0"/>
+<rect x="435" y="70" width="42" height="144" rx="5" fill="#d5efe7"/>
+<path d="M85 142 C122 142 112 86 160 86 H485 C522 86 516 142 546 142" stroke="#1f6f8b" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 100 160 100 H485 C522 100 516 142 546 142" stroke="#9c3d54" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 114 160 114 H485 C522 114 516 142 546 142" stroke="#8a6508" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 128 160 128 H485 C522 128 516 142 546 142" stroke="#2c7a51" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 142 160 142 H485 C522 142 516 142 546 142" stroke="#6b4c9a" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 156 160 156 H485 C522 156 516 142 546 142" stroke="#b5541a" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 170 160 170 H485 C522 170 516 142 546 142" stroke="#2e6b6b" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 184 160 184 H485 C522 184 516 142 546 142" stroke="#a83279" stroke-width="2.55" fill="none"/>
+<path d="M85 142 C122 142 112 198 160 198 H485 C522 198 516 142 546 142" stroke="#4c5ca8" stroke-width="2.55" fill="none"/>
+<path d="M443 86L469 100 M443 100L469 86" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<path d="M443 100L469 114 M443 114L469 100" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<path d="M443 114L469 128 M443 128L469 114" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<path d="M443 128L469 142 M443 142L469 128" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<path d="M443 142L469 156 M443 156L469 142" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<path d="M443 156L469 170 M443 170L469 156" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<path d="M443 170L469 184 M443 184L469 170" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<path d="M443 184L469 198 M443 198L469 184" stroke="#006c5d" stroke-width="1.6" fill="none"/>
+<circle cx="546" cy="142" r="7" fill="white" stroke="#006c5d" stroke-width="4"/>
+<path d="M456 70V55 Q456 36 437 36 H180 Q160 36 160 55 V67" fill="none" stroke="#4b409f" stroke-width="2.5"/><path fill="#4b409f" d="M10 0 -9 -8 -6 0 -9 8Z" transform="translate(160.0 68.0) rotate(90.0)"/><text x="306" y="24" font-size="17" font-weight="600" fill="#4b409f" text-anchor="middle">Repeat for another pass</text>
+<text x="54" y="241" font-size="19" font-weight="700" fill="#22273a" text-anchor="middle">Prelude</text>
+<text x="54" y="263" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">2 layers</text>
+<text x="289" y="241" font-size="19" font-weight="700" fill="#4b409f" text-anchor="middle">Shared core</text>
+<text x="289" y="263" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">6 layers</text>
+<text x="456" y="241" font-size="19" font-weight="700" fill="#006c5d" text-anchor="middle">Link</text>
+<text x="456" y="263" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">Each pass</text>
+<text x="596" y="241" font-size="19" font-weight="700" fill="#22273a" text-anchor="middle">Coda</text>
+<text x="596" y="263" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">2 layers</text>
+<text x="89" y="71" font-size="16" font-weight="600" fill="#22273a" text-anchor="middle">9 Muses</text>
+<text x="89" y="91" font-size="15" font-weight="400" fill="#535b69" text-anchor="middle">in parallel</text>
+<text x="557" y="71" font-size="17" font-weight="600" fill="#006c5d" text-anchor="middle">Merge</text>
+<text x="557" y="91" font-size="15" font-weight="400" fill="#535b69" text-anchor="middle">Last pass</text>
+<path d="M546 100V131" stroke="#006c5d" stroke-dasharray="3 3" stroke-width="1.6"/></g>
 </svg>

@@ -1,165 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="770" viewBox="0 0 1400 770" role="img" aria-labelledby="title desc">
-<title id="title">Choir-1.15B Science &amp; Reasoning Pareto Frontier</title>
-<desc id="desc">Choir-520M and Choir-1.15B sit on the strict data-efficiency Pareto frontier for 6-task Science and Reasoning accuracy versus training tokens, dominating OLMo-2-1B at 21B tokens, kotodama-strands at 25B tokens, Pythia-1.4B at 25B tokens, and Pythia-1.4B at 300B tokens.</desc>
-<defs>
-<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#171e34"/></marker>
-<marker id="arr-ind" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#5044aa"/></marker>
-<marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#006f60"/></marker>
-<marker id="arr-ochre" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#9a6b00"/></marker>
-</defs>
-<rect x="0" y="0" width="1400" height="770" fill="#ffffff"/>
-<text x="44" y="40" font-family="monospace" font-size="14" fill="#5044aa" font-weight="700" letter-spacing="1.5">CHOIR-1.15B   /   DATA &amp; COMPUTE PARETO FRONTIER</text>
-<text x="42" y="84" font-family="Arial,Helvetica,sans-serif" font-size="35" fill="#171e34" font-weight="600">Science &amp; reasoning accuracy per training token (5B to 4T)</text>
-<text x="44" y="114" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#505d71">Byte-identical zero-shot scoring across 6 reasoning benchmarks (ARC-E, ARC-C, PIQA, WinoGrande, SciQ, OpenBookQA)</text>
-<line x1="44" y1="136" x2="1356" y2="136" stroke="#ccd3dd" stroke-width="1.5"/>
-<text x="44" y="174" font-family="monospace" font-size="14" fill="#006f60" font-weight="700" letter-spacing="1.4">A   /   SR-6 COMPOSITE VS. TRAINING TOKENS (LOG SCALE)</text>
-<text x="838" y="174" font-family="monospace" font-size="14" fill="#5044aa" font-weight="700" letter-spacing="1.4">B   /   MATCHED-BUDGET &amp; 300B BREAKDOWN</text>
-<line x1="808" y1="158" x2="808" y2="715" stroke="#ccd3dd" stroke-width="1.3"/>
-<line x1="104" y1="603.2" x2="774" y2="603.2" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="608.2" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">44%</text>
-<line x1="104" y1="556.3" x2="774" y2="556.3" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="561.3" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">46%</text>
-<line x1="104" y1="509.5" x2="774" y2="509.5" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="514.5" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">48%</text>
-<line x1="104" y1="462.6" x2="774" y2="462.6" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="467.6" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">50%</text>
-<line x1="104" y1="415.8" x2="774" y2="415.8" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="420.8" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">52%</text>
-<line x1="104" y1="368.9" x2="774" y2="368.9" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="373.9" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">54%</text>
-<line x1="104" y1="322.1" x2="774" y2="322.1" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="327.1" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">56%</text>
-<line x1="104" y1="275.3" x2="774" y2="275.3" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="280.3" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">58%</text>
-<line x1="104" y1="228.4" x2="774" y2="228.4" stroke="#e8edf3" stroke-width="1"/>
-<text x="92" y="233.4" font-family="monospace" font-size="13" fill="#505d71" text-anchor="end">60%</text>
-<line x1="135.7" y1="205" x2="135.7" y2="650" stroke="#e8edf3" stroke-width="1"/>
-<text x="135.7" y="672" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">5B</text>
-<line x1="197.5" y1="205" x2="197.5" y2="650" stroke="#e8edf3" stroke-width="1"/>
-<text x="197.5" y="672" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">10B</text>
-<line x1="279.0" y1="205" x2="279.0" y2="650" stroke="#e8edf3" stroke-width="1"/>
-<text x="279.0" y="672" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">25B</text>
-<line x1="402.4" y1="205" x2="402.4" y2="650" stroke="#e8edf3" stroke-width="1"/>
-<text x="402.4" y="672" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">100B</text>
-<line x1="500.2" y1="205" x2="500.2" y2="650" stroke="#e8edf3" stroke-width="1"/>
-<text x="500.2" y="672" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">300B</text>
-<line x1="607.4" y1="205" x2="607.4" y2="650" stroke="#e8edf3" stroke-width="1"/>
-<text x="607.4" y="672" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">1T</text>
-<line x1="730.8" y1="205" x2="730.8" y2="650" stroke="#e8edf3" stroke-width="1"/>
-<text x="730.8" y="672" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">4T</text>
-<path d="M 139.9 650 L 139.9 522.8 L 273.1 441.6 L 730.8 266.6 L 730.8 650 Z" fill="#e4f5ee" opacity="0.55"/>
-<line x1="273.1" y1="441.6" x2="555.8" y2="441.6" stroke="#006f60" stroke-width="1.5" stroke-dasharray="6,5" opacity="0.80"/>
-<text x="511.4" y="433.6" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#006f60" font-weight="700" text-anchor="middle">Beats 300B-tok Pythia-1.4B (+1.0 pp on 13× less data)</text>
-<path d="M 139.9 522.8 L 273.1 441.6 L 730.8 266.6" fill="none" stroke="#006f60" stroke-width="3.2" stroke-linejoin="round"/>
-<line x1="104" y1="205" x2="104" y2="650" stroke="#171e34" stroke-width="1.6"/>
-<line x1="104" y1="650" x2="774" y2="650" stroke="#171e34" stroke-width="1.6"/>
-<text x="439.0" y="698" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#171e34" font-weight="600" text-anchor="middle">Cumulative pretraining tokens (log scale)</text>
-<text x="34" y="427.5" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#171e34" font-weight="600" text-anchor="middle" transform="rotate(-90 34 427.5)">Science &amp; Reasoning Avg (SR-6, %)</text>
-<circle cx="139.9" cy="522.8" r="11" fill="#5044aa" opacity="0.16"/>
-<circle cx="139.9" cy="522.8" r="6.2" fill="#5044aa" stroke="#ffffff" stroke-width="2"/>
-<text x="139.9" y="548.8" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#5044aa" font-weight="700" text-anchor="start">Choir-520M</text>
-<text x="139.9" y="564.8" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="start">5.2B · 47.4%</text>
-<circle cx="273.1" cy="469.0" r="5.2" fill="#ffffff" stroke="#5044aa" stroke-width="2.4"/>
-<text x="289.1" y="473.0" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#5044aa" font-weight="700" text-anchor="start">Choir-1.15B Trunk</text>
-<text x="289.1" y="489.0" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="start">520M active · 49.7%</text>
-<circle cx="273.1" cy="441.6" r="11" fill="#006f60" opacity="0.16"/>
-<circle cx="273.1" cy="441.6" r="6.2" fill="#006f60" stroke="#ffffff" stroke-width="2"/>
-<line x1="273.1" y1="434.6" x2="277.1" y2="405.6" stroke="#006f60" stroke-width="1" opacity="0.55"/>
-<text x="277.1" y="387.6" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#006f60" font-weight="700" text-anchor="middle">Choir-1.15B Choir</text>
-<text x="277.1" y="403.6" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="middle">23.4B · 1.0e20 F · 50.9%</text>
-<circle cx="263.5" cy="536.9" r="5.2" fill="#ffffff" stroke="#a63552" stroke-width="2.4"/>
-<text x="279.5" y="540.9" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#a63552" font-weight="700" text-anchor="start">OLMo-2-1B @ 21B</text>
-<text x="279.5" y="556.9" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="start">1.48B · 1.9e20 F · 46.8%</text>
-<circle cx="279.0" cy="589.8" r="5.2" fill="#ffffff" stroke="#505d71" stroke-width="2.4"/>
-<text x="295.0" y="583.8" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#505d71" font-weight="700" text-anchor="start">kotodama-strands</text>
-<text x="295.0" y="599.8" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="start">679M · 25B · 44.6%</text>
-<circle cx="279.4" cy="593.1" r="5.2" fill="#ffffff" stroke="#a63552" stroke-width="2.4"/>
-<line x1="279.4" y1="599.1" x2="301.4" y2="605.1" stroke="#a63552" stroke-width="1" opacity="0.55"/>
-<text x="295.4" y="617.1" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#a63552" font-weight="700" text-anchor="start">Pythia-1.4B @ 25B</text>
-<text x="295.4" y="633.1" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="start">1.41B · 2.1e20 F · 44.4%</text>
-<circle cx="500.2" cy="465.0" r="5.2" fill="#ffffff" stroke="#a63552" stroke-width="2.4"/>
-<line x1="500.2" y1="471.0" x2="500.2" y2="489.0" stroke="#a63552" stroke-width="1" opacity="0.55"/>
-<text x="500.2" y="501.0" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#a63552" font-weight="700" text-anchor="middle">Pythia-1.4B @ 300B</text>
-<text x="500.2" y="517.0" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="middle">1.41B · 25.5e20 F · 49.9%</text>
-<circle cx="730.8" cy="266.6" r="11" fill="#171e34" opacity="0.16"/>
-<circle cx="730.8" cy="266.6" r="6.2" fill="#171e34" stroke="#ffffff" stroke-width="2"/>
-<text x="714.8" y="254.6" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#171e34" font-weight="700" text-anchor="end">SmolLM2-360M @ 4T</text>
-<text x="714.8" y="270.6" font-family="monospace" font-size="11.5" fill="#505d71" text-anchor="end">362M · 86.9e20 F · 58.4%</text>
-<rect x="118" y="215" width="268" height="58" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.2"/>
-<circle cx="136" cy="234" r="5.5" fill="#006f60"/>
-<text x="150" y="239" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="600">Strict Pareto frontier (non-dominated)</text>
-<circle cx="136" cy="257" r="4.8" fill="#ffffff" stroke="#a63552" stroke-width="2.2"/>
-<text x="150" y="262" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71">Dominated at matched or higher tokens</text>
-<rect x="838" y="192" width="12" height="12" rx="2" fill="#006f60"/>
-<text x="856" y="202" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="600">Choir-1.15B (23.5B)</text>
-<rect x="1093" y="192" width="12" height="12" rx="2" fill="#5044aa"/>
-<text x="1111" y="202" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="600">OLMo-2-1B (21B)</text>
-<rect x="838" y="214" width="12" height="12" rx="2" fill="#9aa5b4"/>
-<text x="856" y="224" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="600">kotodama-500m (25B)</text>
-<rect x="1093" y="214" width="12" height="12" rx="2" fill="#a63552"/>
-<text x="1111" y="224" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="600">Pythia-1.4B (300B)</text>
-<line x1="932.0" y1="248" x2="932.0" y2="692" stroke="#e8edf3" stroke-width="1"/>
-<text x="932.0" y="712" font-family="monospace" font-size="12" fill="#505d71" text-anchor="middle">0%</text>
-<line x1="1040.4" y1="248" x2="1040.4" y2="692" stroke="#e8edf3" stroke-width="1"/>
-<text x="1040.4" y="712" font-family="monospace" font-size="12" fill="#505d71" text-anchor="middle">20%</text>
-<line x1="1148.8" y1="248" x2="1148.8" y2="692" stroke="#e8edf3" stroke-width="1"/>
-<text x="1148.8" y="712" font-family="monospace" font-size="12" fill="#505d71" text-anchor="middle">40%</text>
-<line x1="1257.3" y1="248" x2="1257.3" y2="692" stroke="#e8edf3" stroke-width="1"/>
-<text x="1257.3" y="712" font-family="monospace" font-size="12" fill="#505d71" text-anchor="middle">60%</text>
-<text x="922" y="287" font-family="Arial,Helvetica,sans-serif" font-size="13.5" fill="#171e34" font-weight="700" text-anchor="end">ARC-Easy</text>
-<rect x="932" y="256" width="315.5" height="10" rx="2" fill="#006f60" opacity="1.0"/>
-<text x="1252.5" y="265" font-family="monospace" font-size="11" fill="#006f60" font-weight="700">58.2%</text>
-<rect x="932" y="269" width="280.8" height="10" rx="2" fill="#5044aa" opacity="0.78"/>
-<text x="1217.8" y="278" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">51.8%</text>
-<rect x="932" y="282" width="248.3" height="10" rx="2" fill="#9aa5b4" opacity="0.78"/>
-<text x="1185.3" y="291" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">45.8%</text>
-<rect x="932" y="295" width="300.3" height="10" rx="2" fill="#a63552" opacity="0.78"/>
-<text x="1237.3" y="304" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">55.4%</text>
-<text x="922" y="360" font-family="Arial,Helvetica,sans-serif" font-size="13.5" fill="#171e34" font-weight="700" text-anchor="end">ARC-Challenge</text>
-<rect x="932" y="329" width="167.0" height="10" rx="2" fill="#006f60" opacity="1.0"/>
-<text x="1104.0" y="338" font-family="monospace" font-size="11" fill="#006f60" font-weight="700">30.8%</text>
-<rect x="932" y="342" width="136.6" height="10" rx="2" fill="#5044aa" opacity="0.78"/>
-<text x="1073.6" y="351" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">25.2%</text>
-<rect x="932" y="355" width="138.8" height="10" rx="2" fill="#9aa5b4" opacity="0.78"/>
-<text x="1075.8" y="364" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">25.6%</text>
-<rect x="932" y="368" width="149.6" height="10" rx="2" fill="#a63552" opacity="0.78"/>
-<text x="1086.6" y="377" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">27.6%</text>
-<text x="922" y="433" font-family="Arial,Helvetica,sans-serif" font-size="13.5" fill="#171e34" font-weight="700" text-anchor="end">SciQ</text>
-<rect x="932" y="402" width="309.0" height="10" rx="2" fill="#006f60" opacity="1.0"/>
-<text x="1246.0" y="411" font-family="monospace" font-size="11" fill="#006f60" font-weight="700">57.0%</text>
-<rect x="932" y="415" width="278.6" height="10" rx="2" fill="#5044aa" opacity="0.78"/>
-<text x="1215.6" y="424" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">51.4%</text>
-<rect x="932" y="428" width="263.5" height="10" rx="2" fill="#9aa5b4" opacity="0.78"/>
-<text x="1200.5" y="437" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">48.6%</text>
-<rect x="932" y="441" width="309.0" height="10" rx="2" fill="#a63552" opacity="0.78"/>
-<text x="1246.0" y="450" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">57.0%</text>
-<text x="922" y="506" font-family="Arial,Helvetica,sans-serif" font-size="13.5" fill="#171e34" font-weight="700" text-anchor="end">OpenBookQA</text>
-<rect x="932" y="475" width="193.0" height="10" rx="2" fill="#006f60" opacity="1.0"/>
-<text x="1130.0" y="484" font-family="monospace" font-size="11" fill="#006f60" font-weight="700">35.6%</text>
-<rect x="932" y="488" width="178.9" height="10" rx="2" fill="#5044aa" opacity="0.78"/>
-<text x="1115.9" y="497" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">33.0%</text>
-<rect x="932" y="501" width="152.9" height="10" rx="2" fill="#9aa5b4" opacity="0.78"/>
-<text x="1089.9" y="510" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">28.2%</text>
-<rect x="932" y="514" width="180.0" height="10" rx="2" fill="#a63552" opacity="0.78"/>
-<text x="1117.0" y="523" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">33.2%</text>
-<text x="922" y="579" font-family="Arial,Helvetica,sans-serif" font-size="13.5" fill="#171e34" font-weight="700" text-anchor="end">PIQA</text>
-<rect x="932" y="548" width="377.3" height="10" rx="2" fill="#006f60" opacity="1.0"/>
-<text x="1314.3" y="557" font-family="monospace" font-size="11" fill="#006f60" font-weight="700">69.6%</text>
-<rect x="932" y="561" width="368.6" height="10" rx="2" fill="#5044aa" opacity="0.78"/>
-<text x="1305.6" y="570" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">68.0%</text>
-<rect x="932" y="574" width="344.8" height="10" rx="2" fill="#9aa5b4" opacity="0.78"/>
-<text x="1281.8" y="583" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">63.6%</text>
-<rect x="932" y="587" width="368.6" height="10" rx="2" fill="#a63552" opacity="0.78"/>
-<text x="1305.6" y="596" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">68.0%</text>
-<text x="922" y="652" font-family="Arial,Helvetica,sans-serif" font-size="13.5" fill="#171e34" font-weight="700" text-anchor="end">WinoGrande</text>
-<rect x="932" y="621" width="310.1" height="10" rx="2" fill="#006f60" opacity="1.0"/>
-<text x="1247.1" y="630" font-family="monospace" font-size="11" fill="#006f60" font-weight="700">57.2%</text>
-<rect x="932" y="634" width="279.7" height="10" rx="2" fill="#5044aa" opacity="0.78"/>
-<text x="1216.7" y="643" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">51.6%</text>
-<rect x="932" y="647" width="301.4" height="10" rx="2" fill="#9aa5b4" opacity="0.78"/>
-<text x="1238.4" y="656" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">55.6%</text>
-<rect x="932" y="660" width="315.5" height="10" rx="2" fill="#a63552" opacity="0.78"/>
-<text x="1252.5" y="669" font-family="monospace" font-size="11" fill="#505d71" font-weight="400">58.2%</text>
-<line x1="932" y1="248" x2="932" y2="692" stroke="#171e34" stroke-width="1.4"/>
-<text x="44" y="750" font-family="monospace" font-size="11.5" fill="#505d71">Note: Choir SciQ uses best single-model score (57.0% Solo Urania / 56.8% Base Choir); ARC-C/Wino use Chat Trunk (30.8% / 57.2%); ARC-E/OBQA use Chat Choir (58.2% / 35.6%).</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="423" viewBox="0 0 840 423" role="img" aria-labelledby="title desc">
+<title id="title">Science and reasoning accuracy by training budget</title>
+<desc id="desc">Choir-520M scored 47.43% at 5.2 billion tokens and Choir Base scored 50.90% at roughly 24 billion. Pythia-1.4B scored 49.90% at 300 billion. SmolLM2-360M reached 58.37% at four trillion.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="0" y="18" font-size="17" font-weight="600" fill="#535b69" text-anchor="start">SR-6 accuracy  ↑</text>
+<path d="M59 315.4H830" stroke="#d8dbe4" stroke-dasharray="4 4"/><text x="52" y="319.4" font-size="16" font-weight="400" fill="#535b69" text-anchor="end">45%</text>
+<path d="M59 226.2H830" stroke="#d8dbe4" stroke-dasharray="4 4"/><text x="52" y="230.2" font-size="16" font-weight="400" fill="#535b69" text-anchor="end">50%</text>
+<path d="M59 137.1H830" stroke="#d8dbe4" stroke-dasharray="4 4"/><text x="52" y="141.1" font-size="16" font-weight="400" fill="#535b69" text-anchor="end">55%</text>
+<path d="M59 48.0H830" stroke="#d8dbe4" stroke-dasharray="4 4"/><text x="52" y="52.0" font-size="16" font-weight="400" fill="#535b69" text-anchor="end">60%</text>
+<path d="M82.6 351v6" stroke="#535b69"/><text x="82.6" y="374" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">5B</text>
+<path d="M253.0 351v6" stroke="#535b69"/><text x="253.0" y="374" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">25B</text>
+<path d="M399.8 351v6" stroke="#535b69"/><text x="399.8" y="374" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">100B</text>
+<path d="M570.2 351v6" stroke="#535b69"/><text x="570.2" y="374" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">500B</text>
+<path d="M790.4 351v6" stroke="#535b69"/><text x="790.4" y="374" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">4T</text>
+<path d="M59 351H830" stroke="#535b69" stroke-width="1.2"/><text x="420.0" y="413" font-size="17" font-weight="600" fill="#535b69" text-anchor="middle">Training tokens  ·  logarithmic scale</text>
+<path d="M86.8 272.0H250.5V210.2" stroke="#007766" stroke-width="2.1" stroke-dasharray="6 4" fill="none"/><path d="M250.5 210.2H790.4V77.1" stroke="#007766" stroke-width="2.1" stroke-dasharray="6 4" fill="none"/><circle cx="790.4" cy="77.1" r="5.5" stroke="#fafaf7" stroke-width="2" fill="#006c5d"/><text x="777.4" y="72.1" font-size="17" font-weight="700" fill="#006c5d" text-anchor="end">SmolLM2-360M</text>
+<text x="777.4" y="92.1" font-size="16" font-weight="400" fill="#006c5d" text-anchor="end">4T · 58.37%</text>
+<circle cx="516.1" cy="228.0" r="5.5" stroke="#fafaf7" stroke-width="2" fill="#535b69"/><text x="516.1" y="255.0" font-size="17" font-weight="700" fill="#535b69" text-anchor="middle">Pythia-1.4B</text>
+<text x="516.1" y="275.0" font-size="16" font-weight="400" fill="#535b69" text-anchor="middle">300B · 49.90%</text>
+<circle cx="86.8" cy="272.0" r="6.5" stroke="#fafaf7" stroke-width="2" fill="#4b409f"/><text x="86.8" y="233.0" font-size="17" font-weight="700" fill="#4b409f" text-anchor="start">Choir-520M</text>
+<text x="86.8" y="253.0" font-size="16" font-weight="400" fill="#4b409f" text-anchor="start">5.2B · 47.43%</text>
+<circle cx="250.5" cy="210.2" r="6.5" stroke="#fafaf7" stroke-width="2" fill="#4b409f"/><text x="262.5" y="172.2" font-size="17" font-weight="700" fill="#4b409f" text-anchor="start">Choir Base</text>
+<text x="262.5" y="192.2" font-size="16" font-weight="400" fill="#4b409f" text-anchor="start">24.4B · 50.90%</text>
+<circle cx="234.6" cy="282.7" r="5.5" stroke="#fafaf7" stroke-width="2" fill="#535b69"/><text x="220.6" y="294.7" font-size="17" font-weight="700" fill="#535b69" text-anchor="end">OLMo-2-1B</text>
+<text x="220.6" y="314.7" font-size="16" font-weight="400" fill="#535b69" text-anchor="end">21B · 46.83%</text>
+<path d="M253.0 323.0L275.0 318.0 H372.0" stroke="#535b69" fill="none"/><circle cx="253.0" cy="323.0" r="3.1" fill="#535b69" stroke="white" stroke-width="0.9"/><text x="378.0" y="322.0" font-size="16" font-weight="400" fill="#535b69" text-anchor="start">Strands 44.57%</text>
+<path d="M253.5 325.5L275.5 335.5 H372.5" stroke="#535b69" fill="none"/><circle cx="253.5" cy="325.5" r="3.1" fill="#535b69" stroke="white" stroke-width="0.9"/><text x="378.5" y="339.5" font-size="16" font-weight="400" fill="#535b69" text-anchor="start">Pythia 44.43%</text>
+</g>
 </svg>
