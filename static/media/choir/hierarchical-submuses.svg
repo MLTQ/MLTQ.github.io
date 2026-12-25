@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="770" viewBox="0 0 1400 770" role="img" aria-labelledby="title desc">
+<title id="title">Future Architecture: Recursive Hierarchical Sub-Muses</title>
+<desc id="desc">Schematic of recursive strand branching: the shared Toroid trunk splits into nine top-level Muses, and each active Muse branches into sparse domain-specific sub-Muses (e.g. Urania into Plasma Physics, Condensed Matter, and Formal Algebra) before two-stage gauge-anchored merging.</desc>
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#171e34"/></marker>
+<marker id="arr-ind" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#5044aa"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#006f60"/></marker>
+<marker id="arr-ochre" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.5" markerHeight="5.5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#9a6b00"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="770" fill="#ffffff"/>
+<text x="44" y="40" font-family="monospace" font-size="14" fill="#5044aa" font-weight="700" letter-spacing="1.5">CHOIR ROADMAP   /   RECURSIVE HIERARCHICAL SUB-MUSES</text>
+<text x="42" y="84" font-family="Arial,Helvetica,sans-serif" font-size="35" fill="#171e34" font-weight="600">Treating each Muse as its own mini-trunk for sparse sub-domain routing</text>
+<text x="44" y="114" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#505d71">Tier 0 (shared Toroid core) → Tier 1 (9 coupled Muses) → Tier 2 (top-k sparse sub-Muses per active Muse) → two-stage MuseMerge</text>
+<line x1="44" y1="136" x2="1356" y2="136" stroke="#ccd3dd" stroke-width="1.5"/>
+<text x="44" y="170" font-family="monospace" font-size="13" fill="#5044aa" font-weight="700" letter-spacing="1.2">TIER 0</text>
+<text x="44" y="188" font-family="monospace" font-size="11.5" fill="#505d71">SHARED TRUNK</text>
+<text x="44" y="296" font-family="monospace" font-size="13" fill="#006f60" font-weight="700" letter-spacing="1.2">TIER 1</text>
+<text x="44" y="314" font-family="monospace" font-size="11.5" fill="#505d71">9 MUSES (RING)</text>
+<text x="44" y="468" font-family="monospace" font-size="13" fill="#9a6b00" font-weight="700" letter-spacing="1.2">TIER 2</text>
+<text x="44" y="486" font-family="monospace" font-size="11.5" fill="#505d71">SUB-STRANDS</text>
+<text x="44" y="648" font-family="monospace" font-size="13" fill="#171e34" font-weight="700" letter-spacing="1.2">READOUT</text>
+<text x="44" y="666" font-family="monospace" font-size="11.5" fill="#505d71">2-STAGE MERGE</text>
+<rect x="200" y="152" width="1156" height="68" rx="8" fill="#f0eefc" stroke="#5044aa" stroke-width="1.8"/>
+<text x="778" y="182" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#5044aa" font-weight="700" text-anchor="middle">Shared Toroid Trunk · L0–L1 Prelude + Recurrent 6-Layer Core (520M base)</text>
+<text x="778" y="206" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#505d71" text-anchor="middle">Example prompt: &quot;Derive the Alfvén wave dispersion relation in a magnetized plasma and write a fused CUDA kernel for it.&quot;</text>
+<line x1="220" y1="304.0" x2="1336.0" y2="304.0" stroke="#006f60" stroke-width="3" stroke-dasharray="5,4" opacity="0.45"/>
+<line x1="259.0" y1="220" x2="259.0" y2="268" stroke="#ccd3dd" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+<rect x="200.0" y="272" width="118" height="64" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.3"/>
+<text x="259.0" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#171e34" font-weight="600" text-anchor="middle">Calliope</text>
+<text x="259.0" y="320" font-family="monospace" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">dormant / low</text>
+<line x1="388.8" y1="220" x2="388.8" y2="268" stroke="#ccd3dd" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+<rect x="329.8" y="272" width="118" height="64" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.3"/>
+<text x="388.8" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#171e34" font-weight="600" text-anchor="middle">Clio</text>
+<text x="388.8" y="320" font-family="monospace" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">dormant / low</text>
+<line x1="518.5" y1="220" x2="518.5" y2="268" stroke="#006f60" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+<rect x="459.5" y="272" width="118" height="64" rx="6" fill="#e4f5ee" stroke="#006f60" stroke-width="2.4"/>
+<text x="518.5" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#006f60" font-weight="700" text-anchor="middle">Urania</text>
+<text x="518.5" y="320" font-family="monospace" font-size="10.5" fill="#006f60" font-weight="700" text-anchor="middle">ACTIVE · 58%</text>
+<line x1="648.2" y1="220" x2="648.2" y2="268" stroke="#ccd3dd" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+<rect x="589.2" y="272" width="118" height="64" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.3"/>
+<text x="648.2" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#171e34" font-weight="600" text-anchor="middle">Polyhymnia</text>
+<text x="648.2" y="320" font-family="monospace" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">dormant / low</text>
+<line x1="778.0" y1="220" x2="778.0" y2="268" stroke="#ccd3dd" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+<rect x="719.0" y="272" width="118" height="64" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.3"/>
+<text x="778.0" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#171e34" font-weight="600" text-anchor="middle">Erato</text>
+<text x="778.0" y="320" font-family="monospace" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">dormant / low</text>
+<line x1="907.8" y1="220" x2="907.8" y2="268" stroke="#ccd3dd" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+<rect x="848.8" y="272" width="118" height="64" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.3"/>
+<text x="907.8" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#171e34" font-weight="600" text-anchor="middle">Thalia</text>
+<text x="907.8" y="320" font-family="monospace" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">dormant / low</text>
+<line x1="1037.5" y1="220" x2="1037.5" y2="268" stroke="#ccd3dd" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+<rect x="978.5" y="272" width="118" height="64" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.3"/>
+<text x="1037.5" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#171e34" font-weight="600" text-anchor="middle">Melpomene</text>
+<text x="1037.5" y="320" font-family="monospace" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">dormant / low</text>
+<line x1="1167.2" y1="220" x2="1167.2" y2="268" stroke="#ccd3dd" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+<rect x="1108.2" y="272" width="118" height="64" rx="6" fill="#ffffff" stroke="#ccd3dd" stroke-width="1.3"/>
+<text x="1167.2" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#171e34" font-weight="600" text-anchor="middle">Euterpe</text>
+<text x="1167.2" y="320" font-family="monospace" font-size="10.5" fill="#505d71" font-weight="400" text-anchor="middle">dormant / low</text>
+<line x1="1297.0" y1="220" x2="1297.0" y2="268" stroke="#006f60" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+<rect x="1238.0" y="272" width="118" height="64" rx="6" fill="#e4f5ee" stroke="#006f60" stroke-width="2.4"/>
+<text x="1297.0" y="300" font-family="Arial,Helvetica,sans-serif" font-size="14.5" fill="#006f60" font-weight="700" text-anchor="middle">Terpsichore</text>
+<text x="1297.0" y="320" font-family="monospace" font-size="10.5" fill="#006f60" font-weight="700" text-anchor="middle">ACTIVE · 34%</text>
+<rect x="556" y="343" width="576" height="20" rx="4" fill="#ffffff"/>
+<text x="844" y="357" font-family="monospace" font-size="11.5" fill="#006f60" font-weight="700" text-anchor="middle">MuseLink v2 coupling ring (9 × 9 J_sym + J_asym) · Top-2 Muses spawn Tier-2 sub-strands</text>
+<rect x="200" y="396" width="510" height="178" rx="8" fill="#fdf6e3" stroke="#9a6b00" stroke-width="2"/>
+<text x="216" y="422" font-family="monospace" font-size="13" fill="#9a6b00" font-weight="700">URANIA SUB-MUSES (5 BRANCHES · TOP-2 ACTIVE)</text>
+<path d="M 518.5 336 V 392" fill="none" stroke="#9a6b00" stroke-width="2.6" marker-end="url(#arr-ochre)"/>
+<rect x="216" y="438" width="152" height="52" rx="5" fill="#ffffff" stroke="#9a6b00" stroke-width="2.2"/>
+<text x="292.0" y="461" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="700" text-anchor="middle">Plasma Physics</text>
+<text x="292.0" y="479" font-family="monospace" font-size="11" fill="#9a6b00" font-weight="700" text-anchor="middle">ACTIVE · 68%</text>
+<rect x="378" y="438" width="152" height="52" rx="5" fill="#ffffff" stroke="#9a6b00" stroke-width="2.2"/>
+<text x="454.0" y="461" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="700" text-anchor="middle">Formal Algebra</text>
+<text x="454.0" y="479" font-family="monospace" font-size="11" fill="#9a6b00" font-weight="700" text-anchor="middle">ACTIVE · 24%</text>
+<rect x="540" y="438" width="152" height="52" rx="5" fill="#f8f7f2" stroke="#ccd3dd" stroke-width="1.2"/>
+<text x="616.0" y="461" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" font-weight="500" text-anchor="middle">Condensed Matter</text>
+<text x="616.0" y="479" font-family="monospace" font-size="11" fill="#505d71" font-weight="400" text-anchor="middle">sparse · 4%</text>
+<rect x="216" y="502" width="152" height="52" rx="5" fill="#f8f7f2" stroke="#ccd3dd" stroke-width="1.2"/>
+<text x="292.0" y="525" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" font-weight="500" text-anchor="middle">Quantum Optics</text>
+<text x="292.0" y="543" font-family="monospace" font-size="11" fill="#505d71" font-weight="400" text-anchor="middle">sparse · 2%</text>
+<rect x="378" y="502" width="152" height="52" rx="5" fill="#f8f7f2" stroke="#ccd3dd" stroke-width="1.2"/>
+<text x="454.0" y="525" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" font-weight="500" text-anchor="middle">Astrophysics</text>
+<text x="454.0" y="543" font-family="monospace" font-size="11" fill="#505d71" font-weight="400" text-anchor="middle">sparse · 2%</text>
+<rect x="740" y="396" width="404" height="178" rx="8" fill="#e8f3f7" stroke="#1f6f8b" stroke-width="2"/>
+<text x="756" y="422" font-family="monospace" font-size="13" fill="#1f6f8b" font-weight="700">TERPSICHORE SUB-MUSES (4 · TOP-1 ACTIVE)</text>
+<path d="M 1297.0 336 V 370 H 1094 V 392" fill="none" stroke="#1f6f8b" stroke-width="2.6" marker-end="url(#arr-ink)"/>
+<rect x="756" y="438" width="180" height="52" rx="5" fill="#ffffff" stroke="#1f6f8b" stroke-width="2.2"/>
+<text x="846.0" y="461" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#171e34" font-weight="700" text-anchor="middle">CUDA Kernels</text>
+<text x="846.0" y="479" font-family="monospace" font-size="11" fill="#1f6f8b" font-weight="700" text-anchor="middle">ACTIVE · 79%</text>
+<rect x="946" y="438" width="180" height="52" rx="5" fill="#f3f7f9" stroke="#ccd3dd" stroke-width="1.2"/>
+<text x="1036.0" y="461" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" font-weight="500" text-anchor="middle">Compilers &amp; IR</text>
+<text x="1036.0" y="479" font-family="monospace" font-size="11" fill="#505d71" font-weight="400" text-anchor="middle">sparse · 11%</text>
+<rect x="756" y="502" width="180" height="52" rx="5" fill="#f3f7f9" stroke="#ccd3dd" stroke-width="1.2"/>
+<text x="846.0" y="525" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" font-weight="500" text-anchor="middle">Distributed Sys</text>
+<text x="846.0" y="543" font-family="monospace" font-size="11" fill="#505d71" font-weight="400" text-anchor="middle">sparse · 6%</text>
+<rect x="946" y="502" width="180" height="52" rx="5" fill="#f3f7f9" stroke="#ccd3dd" stroke-width="1.2"/>
+<text x="1036.0" y="525" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" font-weight="500" text-anchor="middle">Formal Verification</text>
+<text x="1036.0" y="543" font-family="monospace" font-size="11" fill="#505d71" font-weight="400" text-anchor="middle">sparse · 4%</text>
+<rect x="1170" y="396" width="186" height="178" rx="8" fill="#f7f8fa" stroke="#ccd3dd" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="1263.0" y="448" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#505d71" font-weight="700" text-anchor="middle">Other 7 Muses</text>
+<text x="1263.0" y="474" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" text-anchor="middle">35+ sub-strands</text>
+<text x="1263.0" y="496" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" text-anchor="middle">stay zero-FLOP</text>
+<text x="1263.0" y="518" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#505d71" text-anchor="middle">until routed</text>
+<text x="1263.0" y="550" font-family="monospace" font-size="11" fill="#5044aa" text-anchor="middle">MoE capacity, tree UI</text>
+<path d="M 455.0 574 V 618" fill="none" stroke="#9a6b00" stroke-width="2.6" marker-end="url(#arr-ochre)"/>
+<path d="M 942.0 574 V 618" fill="none" stroke="#1f6f8b" stroke-width="2.6" marker-end="url(#arr-ink)"/>
+<rect x="200" y="622" width="1156" height="82" rx="8" fill="#f7f8fa" stroke="#171e34" stroke-width="1.8"/>
+<text x="778" y="654" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#171e34" font-weight="700" text-anchor="middle">Two-Stage Gauge-Anchored Merge  →  Shared Coda (L8–L9)  →  Next Token</text>
+<text x="778" y="681" font-family="monospace" font-size="13" fill="#505d71" text-anchor="middle">Active compute = Trunk (520M) + 2 Muses + 3 Sub-Muses (~0.85B active out of 3B–5B total) · Inspectable 3×N tree in Autobrane</text>
+<text x="44" y="746" font-family="monospace" font-size="11.5" fill="#505d71">Every sub-Muse attaches as a zero-initialized SwiGLU overlay onto its parent Muse, preserving the trunk and sibling voices with zero forgetting.</text>
+</svg>
