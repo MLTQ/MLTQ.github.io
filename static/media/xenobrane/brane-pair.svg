@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="690" height="500" viewBox="0 0 690 500" fill="none" stroke-linejoin="round">
 <title>Two maps centered on Newtonian gravitation</title>
-<desc>Exploded view of the seven-model reference above Braid-520M at step 80,000. Both use the training viewer's default smoothing. The vertical offset separates the surfaces for illustration.</desc>
+<desc>Exploded view of the seven-model reference above Choir-520M at step 80,000. Both use the training viewer's default smoothing. The vertical offset separates the surfaces for illustration.</desc>
 <defs>
  <linearGradient id="ink" x2="0.4" y2="1"><stop stop-color="#eeeafe"/><stop offset=".58" stop-color="#b8b3ed"/><stop offset="1" stop-color="#7b77cd"/></linearGradient>
  <linearGradient id="jade" x2="0.4" y2="1"><stop stop-color="#effaf2"/><stop offset=".7" stop-color="#cceddb"/><stop offset="1" stop-color="#96d7be"/></linearGradient>

@@ -518,8 +518,8 @@ export default [
   // Long-form page content, stats and links: content/projects/squidling.md
 },
 {
-  slug: 'braid', name: 'BRAID', genus: 'strata', status: 'ACTIVE', featured: true,
-  repo: 'MLTQ/braid',
+  slug: 'choir', name: 'CHOIR', genus: 'strata', status: 'ACTIVE', featured: true,
+  repo: 'MLTQ/choir',
   summary: 'Native Qt6 runner, mechanistic interpretability workbench, and two-stage strand trainer for Kotodama Strands — plural language models whose middle layers split into multiple selves connected by cross-self attention links and a per-token merge choke point.',
   log: [
     { text: 'per-token StrandMerge attribution, 6-layer Link Attention Mass heatmap, and 1-click 4-way causal lesions' },
@@ -528,7 +528,7 @@ export default [
   ],
   tags: ['Interpretability', 'Plural models', 'Qt6', 'Steering', 'Training'],
 
-  // Long-form page content, stats and links: content/projects/braid.md
+  // Long-form page content, stats and links: content/projects/choir.md
 },
 
 ]

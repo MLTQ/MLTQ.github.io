@@ -3,7 +3,7 @@ title: An fMRI for LLMs
 date: 2026-12-18
 summary: Mapping concepts at every layer of a language model, naming peaks with SelfIE, replaying an answer with a concept activated, and using gaps in the map to select training data.
 tags: Interpretability, Pretraining, Representations
-project: braid
+project: choir
 draft: false
 custom_header: true
 ---
@@ -21,8 +21,8 @@ custom_header: true
 </nav>
 </div>
 <figure>
-<img src="media/xenobrane/brane-pair.svg" width="690" height="500" alt="Exploded view of the green seven-model Xenobrane above the violet Braid Autobrane, both centered on Newtonian gravitation. The offset separates the two surfaces for display.">
-<figcaption>Braid-520M · Step 80,000 · Newtonian gravitation</figcaption>
+<img src="media/xenobrane/brane-pair.svg" width="690" height="500" alt="Exploded view of the green seven-model Xenobrane above the violet Choir Autobrane, both centered on Newtonian gravitation. The offset separates the two surfaces for display.">
+<figcaption>Choir-520M · Step 80,000 · Newtonian gravitation</figcaption>
 </figure>
 </header>
 
@@ -40,9 +40,9 @@ custom_header: true
 <div class="xb-abstract">
 <h2>Abstract</h2>
 <div>
-<p>I built two maps to study how a language model organizes concepts. The <strong class="auto">Autobrane</strong> represents the model’s own geometry. The <strong class="xeno">Xenobrane</strong> is a frozen reference built by aligning other models on the same set of concepts. Braid, the model I’m studying, contributes nothing to that reference.</p>
+<p>I built two maps to study how a language model organizes concepts. The <strong class="auto">Autobrane</strong> represents the model’s own geometry. The <strong class="xeno">Xenobrane</strong> is a frozen reference built by aligning other models on the same set of concepts. Choir, the model I’m studying, contributes nothing to that reference.</p>
 <p>I can also build an Autobrane at every layer as the model writes. I can stop on a token, ask the model to name a peak with SelfIE, and replay the rest of the answer with a concept strengthened or suppressed. An unsteered replay helps separate the effect of that change from the variation I’d get by sampling again.</p>
-<p>Comparing the maps suggests where to look for gaps in training. I tested that idea by continuing Braid’s training on documents selected from those regions. On held-out passages about the target concepts, perplexity fell from 15.89 to 15.64, compared with 15.84 for a matched uniform sample.</p>
+<p>Comparing the maps suggests where to look for gaps in training. I tested that idea by continuing Choir’s training on documents selected from those regions. On held-out passages about the target concepts, perplexity fell from 15.89 to 15.64, compared with 15.84 for a matched uniform sample.</p>
 </div>
 </div>
 
@@ -59,7 +59,7 @@ Instead of asking how surprised a model is by words, you can ask how it organize
 
 Put those together and you get a direct diagnostic instrument. Take several independent model families, extract how each arranges a fixed bank of concepts in its middle layers, and average their aligned geometries into a single frozen reference surface. We call that external consensus surface a **Xenobrane** (*xeno-* because the model being evaluated is excluded from building it, it is an alien brane).
 
-The model’s own map, its **Autobrane**, can be measured at any layer. For the training study I use the state just before Braid’s coda. To read the map, choose a focal concept such as Newtonian gravitation. For each other concept, compare its cosine similarity to the focal concept in Braid with the corresponding similarity in the reference. A negative difference means the pair is less closely related in Braid. Whether that difference identifies useful training data is an experimental question.
+The model’s own map, its **Autobrane**, can be measured at any layer. For the training study I use the state just before Choir’s coda. To read the map, choose a focal concept such as Newtonian gravitation. For each other concept, compare its cosine similarity to the focal concept in Choir with the corresponding similarity in the reference. A negative difference means the pair is less closely related in Choir. Whether that difference identifies useful training data is an experimental question.
 
 <div class="xb-formula" role="math" aria-label="Residual equals the similarity of the pair in the Autobrane minus its similarity in the Xenobrane">
 <span>Δ<sub>ij</sub></span> = <span class="auto">cos<sub>Autobrane</sub>(i, j)</span> − <span class="xeno">cos<sub>Xenobrane</sub>(i, j)</span>
@@ -67,17 +67,17 @@ The model’s own map, its **Autobrane**, can be measured at any layer. For the 
 
 <h2 class="xb-section" id="training"><span>02</span>Watching a model take shape</h2>
 
-To watch a conceptual space form from scratch, we built **Braid-520M**, a 520M-parameter recurrent transformer (`Toroid Transformer v2`). The initial impetus for training Braid was to test the hypothesis that the relative semantic complexity of topics should be ordered such that the easier topics come first, and then the more complex topics based on the intuition "when sculpting, you first make coarse cuts then fine". This is the origin of the concept of "Progressive Greebling", which is the idea that during training, the representation of a concept should first start out as a coarse shape and become progressively more detailed. Regarding the model itself, instead of stacking dozens of separate blocks, Braid runs a 2-layer prelude, iterates a single weight-shared 6-layer core for `N` passes conditioned on a continuous phase signal, and finishes with a 2-layer coda. At `N = 4` passes it runs 28 effective layers; at `N = 6` passes, 40 layers.
+To watch a conceptual space form from scratch, we built **Choir-520M**, a 520M-parameter recurrent transformer (`Toroid Transformer v2`). The initial impetus for training Choir was to test the hypothesis that the relative semantic complexity of topics should be ordered such that the easier topics come first, and then the more complex topics based on the intuition "when sculpting, you first make coarse cuts then fine". This is the origin of the concept of "Progressive Greebling", which is the idea that during training, the representation of a concept should first start out as a coarse shape and become progressively more detailed. Regarding the model itself, instead of stacking dozens of separate blocks, Choir runs a 2-layer prelude, iterates a single weight-shared 6-layer core for `N` passes conditioned on a continuous phase signal, and finishes with a 2-layer coda. At `N = 4` passes it runs 28 effective layers; at `N = 6` passes, 40 layers.
 
-I trained Braid-520M for 80,000 steps (5.24B tokens) on a staged curriculum moving from elementary language and logic into university mathematics and physics while progressively unlocking deeper recurrence (`N = 2 -> 3 -> 4 -> 6`), archiving every 1,000-step checkpoint along the way. The curriculum follows the classical progression from the Trivium (grammar, logic, rhetoric) into the Quadrivium (arithmetic, geometry, harmonics, cosmology), layering complex STEM material as "greebles" on top of well-formed initial structures.
+I trained Choir-520M for 80,000 steps (5.24B tokens) on a staged curriculum moving from elementary language and logic into university mathematics and physics while progressively unlocking deeper recurrence (`N = 2 -> 3 -> 4 -> 6`), archiving every 1,000-step checkpoint along the way. The curriculum follows the classical progression from the Trivium (grammar, logic, rhetoric) into the Quadrivium (arithmetic, geometry, harmonics, cosmology), layering complex STEM material as "greebles" on top of well-formed initial structures.
 
 <figure class="xb-viewer" id="evolution">
 <div class="xb-heading"><span>Interactive &nbsp; / &nbsp; Training evolution</span><a href="../xenobrane/evolution.html">Open viewer ↗</a></div>
-<iframe src="../xenobrane/evolution.html" loading="lazy" title="Training view comparing Braid at 35 checkpoints with the seven-model Xenobrane"></iframe>
-<figcaption>Braid-520M at 35 sampled checkpoints from step 0 to 80,000. Drag to orbit, select a concept to pin it, or press Play to follow training. The wireframe is the seven-model reference.</figcaption>
+<iframe src="../xenobrane/evolution.html" loading="lazy" title="Training view comparing Choir at 35 checkpoints with the seven-model Xenobrane"></iframe>
+<figcaption>Choir-520M at 35 sampled checkpoints from step 0 to 80,000. Drag to orbit, select a concept to pin it, or press Play to follow training. The wireframe is the seven-model reference.</figcaption>
 </figure>
 
-The colored surface is Braid’s Autobrane. Imagine embedding a few thousand concepts onto a unit hypersphere around a focal topic: every other concept sits along some direction on that sphere, and we push the shell outward for closely related concepts and pull it inward for distant ones, deforming the sphere into a jagged polyhedron. If you then unwrap that deformed shell like a globe unwraps to a flat map, you have the general intuition for a brane representation. Watching the surface move across 83 archived checkpoints (including two branch forks at Steps 26k and 50k that measure run-to-run SGD noise) turned up three patterns and one failed hypothesis included to correct intuitions:
+The colored surface is Choir’s Autobrane. Imagine embedding a few thousand concepts onto a unit hypersphere around a focal topic: every other concept sits along some direction on that sphere, and we push the shell outward for closely related concepts and pull it inward for distant ones, deforming the sphere into a jagged polyhedron. If you then unwrap that deformed shell like a globe unwraps to a flat map, you have the general intuition for a brane representation. Watching the surface move across 83 archived checkpoints (including two branch forks at Steps 26k and 50k that measure run-to-run SGD noise) turned up three patterns and one failed hypothesis included to correct intuitions:
 
 - **Coarse outline first, fine detail 53× later ("progressive greebling").** Measuring out-of-sample alignment on 159 held-out concepts, the broad macro silhouette (principal axes 1–4) reaches 75% lock-in by Step 1,000, just 1.3% into training, and stays steady for the next 79,000 steps. Fine conceptual distinctions (axes 17–64) take 53 times longer (Step 53,000), sitting far below the run-to-run SGD ceiling at intermediate steps and confirming the late climb is real geometric carving rather than stochastic drift.
 - **Compress, then carve.** During early training (2–3 recurrence passes), concepts pull together and effective dimensionality drops from 285 to 172. When deeper recurrence unlocks (`N = 4` and `N = 6`), effective dimensionality rebounds while unrelated concepts push apart and direct prerequisite links stay glued together, doubling their separation margin.
@@ -88,7 +88,7 @@ To test whether the staged curriculum mattered, and whether any ordering produce
 
 <figure class="xb-plot">
 <div class="xb-heading"><span>Fig. 01 &nbsp; / &nbsp; How concept geometry takes shape</span><a href="media/xenobrane/progressive-greebling.png">Full size ↗</a></div>
-<a class="xb-image" href="media/xenobrane/progressive-greebling.png" aria-label="View figure 01 at full resolution"><img src="media/xenobrane/progressive-greebling.png" loading="lazy" width="3098" height="1878" alt="Progressive greebling, effective rank carving, and test-time recurrence refinement across Braid-520M checkpoints"></a>
+<a class="xb-image" href="media/xenobrane/progressive-greebling.png" aria-label="View figure 01 at full resolution"><img src="media/xenobrane/progressive-greebling.png" loading="lazy" width="3098" height="1878" alt="Progressive greebling, effective rank carving, and test-time recurrence refinement across Choir-520M checkpoints"></a>
 <figcaption>On 159 held-out concepts, the coarse axes reach 75% alignment at step 1,000. The fine axes reach the same threshold at step 53,000. Panel F holds the checkpoint fixed at step 71,000 and varies the number of recurrent passes. The eight-pass run is the reference.</figcaption>
 </figure>
 
@@ -98,8 +98,8 @@ To check whether these maps hold across architectures and scales, we extracted r
 
 <figure class="xb-plot">
 <div class="xb-heading"><span>Fig. 02 &nbsp; / &nbsp; Agreement across model families</span><a href="media/xenobrane/frontier-7fam.png">Full size ↗</a></div>
-<a class="xb-image" href="media/xenobrane/frontier-7fam.png" aria-label="View figure 02 at full resolution"><img src="media/xenobrane/frontier-7fam.png" loading="lazy" width="3061" height="2081" alt="Grand 8x8 cross-family neighbor overlap matrix, layer depth sweeps, and Braid-520M convergence across 80,000 steps"></a>
-<figcaption>The matrix compares each pair of models. The curves below track Braid against individual models and the consensus across 81 main-run checkpoints. Braid is excluded from the reference.</figcaption>
+<a class="xb-image" href="media/xenobrane/frontier-7fam.png" aria-label="View figure 02 at full resolution"><img src="media/xenobrane/frontier-7fam.png" loading="lazy" width="3061" height="2081" alt="Grand 8x8 cross-family neighbor overlap matrix, layer depth sweeps, and Choir-520M convergence across 80,000 steps"></a>
+<figcaption>The matrix compares each pair of models. The curves below track Choir against individual models and the consensus across 81 main-run checkpoints. Choir is excluded from the reference.</figcaption>
 </figure>
 
 <div class="xb-table" tabindex="0" role="region" aria-label="Neighbor overlap on the 1,000-concept bank">
@@ -108,7 +108,7 @@ To check whether these maps hold across architectures and scales, we extracted r
 <tbody>
 <tr><th scope="row">NemoChonk-95B</th><td>95B Mamba-2 / Delta Hybrid MoE</td><td>B14 / 40 (35%)</td><td class="num">78.1%</td><td class="num">80.9%</td></tr>
 <tr><th scope="row">Qwen4-35B-A3B</th><td>35B Gated DeltaNet MoE</td><td>L16 / 40 (40%)</td><td class="num">70.6%</td><td class="num">74.1%</td></tr>
-<tr class="hi"><th scope="row">Braid-520M (excluded)</th><td>520M Weight-Shared Toroid (5.2B tok)</td><td>Pre-Coda Core</td><td class="num">69.5%</td><td class="num">69.5%</td></tr>
+<tr class="hi"><th scope="row">Choir-520M (excluded)</th><td>520M Weight-Shared Toroid (5.2B tok)</td><td>Pre-Coda Core</td><td class="num">69.5%</td><td class="num">69.5%</td></tr>
 <tr><th scope="row">Inkling-2-Mini</th><td>Looped x3 Transformer MoE</td><td>Visit 5 (Prelude)</td><td class="num">69.0%</td><td class="num">72.6%</td></tr>
 <tr><th scope="row">DeepSeek-V4.1</th><td>763B Sparse MoE + Hyper-Conn.</td><td>L12 / 40 (30%)</td><td class="num">65.6%</td><td class="num">69.5%</td></tr>
 <tr><th scope="row">LFM3-1.7B</th><td>1.7B Conv + Attention Hybrid</td><td>L13 / 24 (54%)</td><td class="num">60.1%</td><td class="num">64.8%</td></tr>
@@ -122,7 +122,7 @@ Three patterns stand out in these measurements.
 
 - **A 30%–40% peak in three model families.** Whether the backbone is dense/MoE attention (`DeepSeek-V4.1` at L12/40), hybrid Mamba-2/Delta MoE (`NemoChonk-95B` at B14/40), or Gated DeltaNet (`Qwen4-35B` at L16/40), conceptual agreement peaks roughly a third of the way through the stack. Single-token probes miss this on models like NemoChonk because the final token gets compressed for next-token readout; averaging across all tokens lifted it by 26.7 percentage points to the top consensus hub in the ensemble.
 - **Looped transformers breathe across passes.** Probing `Inkling-2-Mini` across all eight visits of its 3-pass loop produced a three-cycle sawtooth: on every pass, activations pull into shared conceptual agreement mid-loop (layer 11), step out into internal loop-feedback coordinates at the loop boundary (layer 17), and pull back into consensus at final readout.
-- **Weight sharing concentrates conceptual geometry.** Despite being 100x to 1,400x smaller than the frontier models — and excluded from the consensus — `Braid-520M` climbs from 15.0% at initialization to 69.5% neighbor overlap (`CKA = 0.915`), exceeding 763B `DeepSeek-V4.1`. Forcing a shared 6-layer core to act as an iterative fixed point concentrates semantic structure in one place rather than spreading it across dozens of distinct unshared blocks.
+- **Weight sharing concentrates conceptual geometry.** Despite being 100x to 1,400x smaller than the frontier models — and excluded from the consensus — `Choir-520M` climbs from 15.0% at initialization to 69.5% neighbor overlap (`CKA = 0.915`), exceeding 763B `DeepSeek-V4.1`. Forcing a shared 6-layer core to act as an iterative fixed point concentrates semantic structure in one place rather than spreading it across dozens of distinct unshared blocks.
 
 <h2 class="xb-section" id="inference"><span>04</span>An Autobrane at every layer</h2>
 
@@ -180,7 +180,7 @@ Running this map live inside a local inference engine exposed a flaw in the orig
 We rebuilt the reference map across **20 evenly balanced domains of human knowledge** — from mathematics, physics, and computing to world history, law, medicine, philosophy, literature, and music — scaling first to 1,000 curated topics and then to **10,000 concepts** (1,000 curated anchors and 9,000 Wikipedia Vital Articles, with 500 concepts per domain). With 10,000 entries, two random lists of 25 neighbors overlap by just 0.25% on average.
 
 - **NemoChonk-95B** leads the 10,000-concept 6-model consensus at **62.9% leave-one-out overlap** (67.2% vs consensus, `CKA = 0.960`, 251x above chance).
-- **Excluded Braid-520M ranks #2 out of all 7 models at 59.7%** (`CKA = 0.899`, 239x above chance), ahead of `Inkling-2-Mini` (59.2%), `RoBERTa-Base` (54.2%), `LFM3-1.7B` (49.8%), and 35B `Qwen4-35B` (49.7%).
+- **Excluded Choir-520M ranks #2 out of all 7 models at 59.7%** (`CKA = 0.899`, 239x above chance), ahead of `Inkling-2-Mini` (59.2%), `RoBERTa-Base` (54.2%), `LFM3-1.7B` (49.8%), and 35B `Qwen4-35B` (49.7%).
 - **Inkling-2-Mini shows the same 3-cycle breathing sawtooth** across all 10,000 topics (`48.8% -> 43.1% -> 41.3% -> 41.6% -> 38.7% -> 41.0% -> 40.3% -> 42.2%`).
 - **Live single-pass recall out of 10,000 topics:** Running `NemoChonk-95B` live through the 6.7 MB 10,000-concept projection pack, prompts about *Quantum Chromodynamics* and *CRISPR gene editing* each land on their corresponding topic #1 out of 10,000 (`cos = 0.837` and `0.825`), while *English Civil War* lands on *Protestant Reformation* and *American, French & Haitian Revolutions* (`cos = 0.797`).
 
@@ -246,15 +246,15 @@ I would start by clearing the locks and resampling the same prefix with no pins.
 
 The [calibration script](https://github.com/MLTQ/LeChatonFat/blob/main/tools/calibrate_sculpt_branch.py) pairs the history prompt with an unrelated question about photosynthesis. That second prompt matters. If the model stops mentioning kings but also struggles to explain a leaf, I’ve damaged more than the behavior I meant to study. A single fork is useful for finding a question. The matched runs are how I’d test it.
 
-The [LeChatonFat desktop viewer](https://github.com/MLTQ/LeChatonFat/blob/main/desktop/src/xenobrane_flight.cpp) and [model runtime](https://github.com/MLTQ/LeChatonFat/blob/main/src/model/runtime.cu) implement this workflow. Related native runners include [Qwunner](https://github.com/MLTQ/Qwunner), [Whalord](https://github.com/MLTQ/Whalord), [Squidling](https://github.com/MLTQ/Squidling), and [Braid](https://github.com/MLTQ/braid).
+The [LeChatonFat desktop viewer](https://github.com/MLTQ/LeChatonFat/blob/main/desktop/src/xenobrane_flight.cpp) and [model runtime](https://github.com/MLTQ/LeChatonFat/blob/main/src/model/runtime.cu) implement this workflow. Related native runners include [Qwunner](https://github.com/MLTQ/Qwunner), [Whalord](https://github.com/MLTQ/Whalord), [Squidling](https://github.com/MLTQ/Squidling), and [Choir](https://github.com/MLTQ/choir).
 
 <h2 class="xb-section" id="selection"><span>07</span>Selecting training data from the map</h2>
 
-A fork changes one continuation while the weights stay fixed. I also wanted to know whether the maps could change what Braid learned next. Where the two surfaces disagree most, does training on documents from that region help more than an equally large uniform sample or a batch chosen by token loss?
+A fork changes one continuation while the weights stay fixed. I also wanted to know whether the maps could change what Choir learned next. Where the two surfaces disagree most, does training on documents from that region help more than an equally large uniform sample or a batch chosen by token loss?
 
 Selecting those documents does not require running a large teacher model over the training corpus, sharing a tokenizer, or generating synthetic data. You fit one small linear rotation matrix on the fixed probe bank (under a tenth of a second), then stream candidate web documents through **the student model alone**. Each document lands at a coordinate on the map; we keep documents that land inside the deepest valleys and away from already-converged peaks. In a way you can imagine the xenobrane as a shared contribution of many teacher models, but at the point of "select what material you need to train on" you need only the student.
 
-We ran two causal tests: a controlled five-arm run at 31.5M parameters, and a continuation run on Braid-520M.
+We ran two causal tests: a controlled five-arm run at 31.5M parameters, and a continuation run on Choir-520M.
 
 ### Five selection strategies at 31.5M parameters
 
@@ -265,11 +265,11 @@ Before training on a mid-training checkpoint, the map's weakest quartile of conc
 - **Map-targeted selection (same domain mix and starting loss as uniform, 4.027 vs 4.032):** 193.1 PPL — beating both uniform and high-perplexity with domain ratios and initial loss held equal.
 - **Map-targeted selection + 30% uniform replay:** **186.85 PPL** (`-19.1` PPL better than uniform, `-9.0` better than high-perplexity) with math validation PPL of 16.19.
 
-### Continuing Braid-520M with 0.44% more tokens
+### Continuing Choir-520M with 0.44% more tokens
 
-We then ran the same loop on **Braid-520M** at Step 80,000. The 7-model consensus map flagged three largest conceptual gaps: *Earth and Ecology* (top single gap: biogeochemical nitrogen fixation), *History and Geopolitics* (Westphalian state sovereignty), and *Philosophy and Ethics*.
+We then ran the same loop on **Choir-520M** at Step 80,000. The 7-model consensus map flagged three largest conceptual gaps: *Earth and Ecology* (top single gap: biogeochemical nitrogen fixation), *History and Geopolitics* (Westphalian state sovereignty), and *Philosophy and Ethics*.
 
-Streaming 250,000 fresh FineWeb-Edu documents through Braid-520M alone, we kept the top 2.5% nearest documents per gap (filtering out any 8-gram overlap with evaluation probes) and split them into training and held-out validation sets. We ran two matched 350-step continuation arms (22.9M tokens each — 0.44% of pretraining) with identical 50% balanced replay and the same Moonlight Muon optimizer: one arm received uniform FineWeb-Edu, the other received the map-targeted documents.
+Streaming 250,000 fresh FineWeb-Edu documents through Choir-520M alone, we kept the top 2.5% nearest documents per gap (filtering out any 8-gram overlap with evaluation probes) and split them into training and held-out validation sets. We ran two matched 350-step continuation arms (22.9M tokens each — 0.44% of pretraining) with identical 50% balanced replay and the same Moonlight Muon optimizer: one arm received uniform FineWeb-Edu, the other received the map-targeted documents.
 
 <figure class="xb-plot">
 <div class="xb-heading"><span>Fig. 03 &nbsp; / &nbsp; Targeted and uniform continuation</span><a href="media/xenobrane/surgical-stage2b.png">Full size ↗</a></div>
@@ -277,8 +277,8 @@ Streaming 250,000 fresh FineWeb-Edu documents through Braid-520M alone, we kept 
 <figcaption>Each arm adds 22.94 million tokens. Panel B tracks perplexity on held-out gap passages. Panels C–E show changes from the starting checkpoint. Purple indicates uniform sampling and green indicates targeted sampling.</figcaption>
 </figure>
 
-<div class="xb-table" tabindex="0" role="region" aria-label="Braid-520M before and after continuation">
-<table><caption>Braid-520M before and after continuation</caption>
+<div class="xb-table" tabindex="0" role="region" aria-label="Choir-520M before and after continuation">
+<table><caption>Choir-520M before and after continuation</caption>
 <thead><tr><th scope="col">Benchmark (N=4 passes)</th><th scope="col" class="num">Step 80k</th><th scope="col" class="num">Uniform Ctrl</th><th scope="col" class="num">Map-Targeted</th><th scope="col">Difference</th></tr></thead>
 <tbody>
 <tr class="hi"><th scope="row">Held-out gap passages PPL (lower is better)</th><td class="num">15.89</td><td class="num">15.84</td><td class="num">15.64</td><td>5.0x larger drop</td></tr>
@@ -315,10 +315,10 @@ I’d test these constraints against ordinary prompting and constant steering in
 
 ### 4. Can specialists share a trunk without getting in each other’s way?
 
-Give each of Braid’s nine Muses five smaller specialists. Urania, for example, could route a physics question to plasma physics or astrophysics. At each token, choose one or two Muses and one or two specialists within each. Compare the hierarchy with a flat router at equal active compute, including the cost of routing. Then swap or prune one specialist and measure what happens to its siblings.
+Give each of Choir’s nine Muses five smaller specialists. Urania, for example, could route a physics question to plasma physics or astrophysics. At each token, choose one or two Muses and one or two specialists within each. Compare the hierarchy with a flat router at equal active compute, including the cost of routing. Then swap or prune one specialist and measure what happens to its siblings.
 
-A frozen reference has a limit of its own. It can only point to structure its members already share. Beyond that, I’d turn to formal verifiers and task-level feedback. I also want to test whether a middle-layer state transferred from Braid into a different frozen model changes factual recall. Similar geometry alone doesn’t answer that question.
+A frozen reference has a limit of its own. It can only point to structure its members already share. Beyond that, I’d turn to formal verifiers and task-level feedback. I also want to test whether a middle-layer state transferred from Choir into a different frozen model changes factual recall. Similar geometry alone doesn’t answer that question.
 
 <h3 id="materials">Paper, demos and checkpoints</h3>
 
-For the definitions and a worked inference example, see [Autobranes and Xenobranes](autobranes-and-xenobranes.html) and the [methods paper](../xenobrane/autobranes-and-xenobranes.pdf). The five Braid studies are in the [preprint PDF](../xenobrane/toroid-xenobrane-preprint.pdf). Both interactive viewers open standalone at [Training Evolution](../xenobrane/evolution.html) and [10,000-Concept Layer Stack](../xenobrane/index.html). Open weights and all 83 training checkpoints are hosted on Hugging Face at [Multiqueue/braid-toroid-520m](https://huggingface.co/Multiqueue/braid-toroid-520m) and [Multiqueue/braid-toroid-520m-surgical](https://huggingface.co/Multiqueue/braid-toroid-520m-surgical).
+For the definitions and a worked inference example, see [Autobranes and Xenobranes](autobranes-and-xenobranes.html) and the [methods paper](../xenobrane/autobranes-and-xenobranes.pdf). The five Choir studies are in the [preprint PDF](../xenobrane/toroid-xenobrane-preprint.pdf). Both interactive viewers open standalone at [Training Evolution](../xenobrane/evolution.html) and [10,000-Concept Layer Stack](../xenobrane/index.html). Open weights and all 83 training checkpoints are hosted on Hugging Face at [Multiqueue/choir-toroid-520m](https://huggingface.co/Multiqueue/choir-toroid-520m) and [Multiqueue/choir-toroid-520m-surgical](https://huggingface.co/Multiqueue/choir-toroid-520m-surgical).

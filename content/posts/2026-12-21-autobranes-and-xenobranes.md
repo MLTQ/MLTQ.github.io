@@ -3,7 +3,7 @@ title: Autobranes and Xenobranes
 date: 2026-12-21
 summary: What is a language model “thinking” about that it never says out loud? Follow a concept across layers and use replay to test whether it shaped the answer.
 tags: Mechanistic interpretability, Activations, Inference
-project: braid
+project: choir
 draft: false
 custom_header: true
 ---
@@ -60,15 +60,15 @@ A **Xenobrane** gives me a reference. I give several model families the same set
 
 ### One pair you can check
 
-In Braid at step 80,000, the cosine between *Newtonian gravitation* and *orbital mechanics* is 0.529. In a reference made from seven other model families, it’s 0.579. Subtract the second from the first and you get **−0.050**. That’s a local difference in how strongly the two concepts are related.
+In Choir at step 80,000, the cosine between *Newtonian gravitation* and *orbital mechanics* is 0.529. In a reference made from seven other model families, it’s 0.579. Subtract the second from the first and you get **−0.050**. That’s a local difference in how strongly the two concepts are related.
 
 <figure class="ap-plate" id="fig-geometry">
 <div class="xb-heading"><span>Fig. 02 &nbsp; / &nbsp; A row of the map</span><a href="media/xenobrane/geometry.svg">Full size ↗</a></div>
-<a class="xb-image" href="media/xenobrane/geometry.svg"><img src="media/xenobrane/geometry.svg" alt="Eight signed differences between Braid and the seven-model reference. Orbital mechanics is 0.050 lower in Braid. Gravity pulls things down is 0.072 higher." width="1000" height="453" loading="lazy"></a>
-<figcaption>Each row pairs a different concept with Newtonian gravitation. Circles show Braid, squares show the reference. All eight examples use the same checkpoint and the same set of 1,000 probes.</figcaption>
+<a class="xb-image" href="media/xenobrane/geometry.svg"><img src="media/xenobrane/geometry.svg" alt="Eight signed differences between Choir and the seven-model reference. Orbital mechanics is 0.050 lower in Choir. Gravity pulls things down is 0.072 higher." width="1000" height="453" loading="lazy"></a>
+<figcaption>Each row pairs a different concept with Newtonian gravitation. Circles show Choir, squares show the reference. All eight examples use the same checkpoint and the same set of 1,000 probes.</figcaption>
 </figure>
 
-The sign matters. *Gravity pulls things down* sits closer to the anchor in Braid than in the reference. If I averaged all the differences first, the two effects could cancel. Looking at the individual relationships gives me a concrete follow-up. Does Braid have more trouble explaining orbits than explaining why a dropped object falls?
+The sign matters. *Gravity pulls things down* sits closer to the anchor in Choir than in the reference. If I averaged all the differences first, the two effects could cancel. Looking at the individual relationships gives me a concrete follow-up. Does Choir have more trouble explaining orbits than explaining why a dropped object falls?
 
 I would test that on new questions. The distance alone can’t tell me whether the model knows the answer. In [An fMRI for LLMs](an-fmri-for-llms.html#selection), I used gaps like these to choose training documents and compared the result with a uniform sample.
 
@@ -82,7 +82,7 @@ For a live answer, I replace the first member of the pair. I take the hidden sta
 
 The projection is called **Plato’s Key** in the code. Each instrumented layer can have its own key. In the live NemoChonk setup, the incoming vector has 3,072 coordinates and the atlas readout has 64. That compression makes it cheap to compare a state with 10,000 directions. It also throws information away.
 
-The reference in this view uses six families and includes NemoChonk. It gives us a convenient coordinate system. If I want to measure how well a model agrees with *other* families, I have to leave it out when constructing the reference, as I did with Braid above.
+The reference in this view uses six families and includes NemoChonk. It gives us a convenient coordinate system. If I want to measure how well a model agrees with *other* families, I have to leave it out when constructing the reference, as I did with Choir above.
 
 ### Where concepts land
 

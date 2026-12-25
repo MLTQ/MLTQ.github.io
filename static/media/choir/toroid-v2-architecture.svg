@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
-<title id="title">Braid-520M · Toroid Transformer v2</title>
+<title id="title">Choir-520M · Toroid Transformer v2</title>
 <desc id="desc">Pass zero uses the prelude anchor directly. Later passes use a phase-conditioned bridge and Euler blend. In choir mode nine streams exchange messages after the core and merge before the coda.</desc>
 <defs>
 <marker id="a171e34" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.2" markerHeight="5.2"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#171e34"/></marker>
@@ -9,7 +9,7 @@
 <marker id="aa63552" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.2" markerHeight="5.2"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#a63552"/></marker>
 </defs>
 <rect x="0" y="0" width="1400" height="820" rx="0" fill="#fff" stroke="none" stroke-width="1.4"/>
-<text x="44" y="41" font-family="monospace" font-size="15" fill="#5044aa" font-weight="700" text-anchor="start" letter-spacing="1.5">BRAID–520M   /   TOROID V2</text>
+<text x="44" y="41" font-family="monospace" font-size="15" fill="#5044aa" font-weight="700" text-anchor="start" letter-spacing="1.5">CHOIR–520M   /   TOROID V2</text>
 <text x="42" y="88" font-family="Arial,Helvetica,sans-serif" font-size="39" fill="#171e34" font-weight="600" text-anchor="start" >One shared core, two directions of recurrence</text>
 <text x="44" y="120" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#505d71" font-weight="400" text-anchor="start" >520.21M trunk parameters    ·    10 unique layers    ·    D = 2,048    ·    16 query / 4 KV heads    ·    Optional 19.77M-parameter choir</text>
 <path d="M44 145H1356" fill="none" stroke="#ccd3dd" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"   />

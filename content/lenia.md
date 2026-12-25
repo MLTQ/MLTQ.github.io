@@ -18,10 +18,10 @@ A 1,000-step 96² FFT convolution check with this repository’s seed/kernel and
 polynomial growth retained mass 146.36 → 146.40 (minimum 135.14), with 1.63%
 final occupancy. Existing project assignments remain unchanged.
 
-Squidling, Braid, and Scuttle were copied intact from the same local catalog and
+Squidling, Choir, and Scuttle were copied intact from the same local catalog and
 checked over 1,000 steps on a 96² periodic grid with this repository’s
 `seedSpecimen` and `specimenKernel`:
 - Squidling uses `1P4cp`, Paracaudopteryx cavus pedes (mass 389.38 → 391.39, minimum 385.69, 7.94% final occupancy).
-- Braid uses `H5s`, Pentahelicium solidus (mass 561.95 → 561.19, minimum 558.88, 9.57% final occupancy).
+- Choir uses `H5s`, Pentahelicium solidus (mass 561.95 → 561.19, minimum 558.88, 9.57% final occupancy).
 - Scuttle uses `S4v`, Tetrascutium valvatus (mass 545.09 → 542.77, minimum 526.64, 9.67% final occupancy).
 - Toroid Transformer (`toroid`) uses `K4t`, Kronium tardus (mass 255.65 → 259.52, minimum 247.35, 3.48% final occupancy), copied intact from the official catalog and checked over 1,000 steps on a 96² periodic grid.

@@ -21,7 +21,7 @@ def focal(cache):
               'Gravity pulls things down', 'General relativity', 'First and second laws',
               'Orbital vocabulary', 'Finding exoplanets', 'Magnetism']
     with np.load(cache / 'xenobrane_7fam_1000_atlas_81.npz') as a:
-        state = a['h_braid_core'][a['steps'].tolist().index(80000)]
+        state = a['h_choir_core'][a['steps'].tolist().index(80000)]
         model = centered(state)[ids]
         ref = centered(a['Z_xenobrane'])[ids]
     return [dict(id=i, name=n, model=float(m), reference=float(r), delta=float(m-r))

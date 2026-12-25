@@ -31,12 +31,12 @@ local simulation fields. The project page has one Lenia specimen and a static
 preview; the scientific GPU viewer starts only when opened. The local research
 repository has no configured remote, so no source link or commit field is invented.
 
-SQUIDLING and BRAID are featured STRATA entries after LENS, mapped to `MLTQ/Squidling`
-and `MLTQ/braid`. SCUTTLE is a featured RETIA entry after STARCHAN, cross-filed into
+SQUIDLING and CHOIR are featured STRATA entries after LENS, mapped to `MLTQ/Squidling`
+and `MLTQ/choir`. SCUTTLE is a featured RETIA entry after STARCHAN, cross-filed into
 STRATA and mapped to `MLTQ/scuttle`, with its four benchmark figures copied verbatim
 into `static/media/scuttle/`.
 
 TOROID TRANSFORMER (`toroid`) is a featured BIOTA entry at the top of BIOTA, cross-filed
 into STRATA (`repo: null`, weights and checkpoints hosted on Hugging Face under
-`Multiqueue/braid-toroid-520m` and `Multiqueue/braid-toroid-520m-surgical`). It shares the
+`Multiqueue/choir-toroid-520m` and `Multiqueue/choir-toroid-520m-surgical`). It shares the
 verified Xenobrane benchmark figures in `static/media/xenobrane/`.

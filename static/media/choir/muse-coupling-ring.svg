@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
-<title id="title">Braid-520M · Nine-Muse coupling</title>
+<title id="title">Choir-520M · Nine-Muse coupling</title>
 <desc id="desc">Nine directed links and held-out perplexity by Muse with one and four passes. The mean falls from 42.45 to 31.59. Melpomene is the only Muse whose perplexity rises.</desc>
 <defs>
 <marker id="a171e34" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.2" markerHeight="5.2"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#171e34"/></marker>
@@ -9,9 +9,9 @@
 <marker id="aa63552" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5.2" markerHeight="5.2"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#a63552"/></marker>
 </defs>
 <rect x="0" y="0" width="1400" height="780" rx="0" fill="#fff" stroke="none" stroke-width="1.4"/>
-<text x="44" y="41" font-family="monospace" font-size="15" fill="#5044aa" font-weight="700" text-anchor="start" letter-spacing="1.5">BRAID–520M   /   NINE-MUSE CHOIR</text>
+<text x="44" y="41" font-family="monospace" font-size="15" fill="#5044aa" font-weight="700" text-anchor="start" letter-spacing="1.5">CHOIR–520M   /   NINE-MUSE CHOIR</text>
 <text x="42" y="88" font-family="Arial,Helvetica,sans-serif" font-size="39" fill="#171e34" font-weight="600" text-anchor="start" >Directed coupling and recurrence</text>
-<text x="44" y="120" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#505d71" font-weight="400" text-anchor="start" >19.77M overlay parameters    ·    38 MB in BF16    ·    Frozen Braid-520M-Chat trunk    ·    Held-out Muse validation</text>
+<text x="44" y="120" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#505d71" font-weight="400" text-anchor="start" >19.77M overlay parameters    ·    38 MB in BF16    ·    Frozen Choir-520M-Chat trunk    ·    Held-out Muse validation</text>
 <path d="M44 145H1356" fill="none" stroke="#ccd3dd" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"   />
 <text x="44" y="187" font-family="monospace" font-size="15" fill="#006f60" font-weight="700" text-anchor="start" letter-spacing="1.5">A   /   STRONGEST DIRECTED LINKS</text>
 <text x="674" y="187" font-family="monospace" font-size="15" fill="#5044aa" font-weight="700" text-anchor="start" letter-spacing="1.5">B   /   PERPLEXITY BY MUSE</text>

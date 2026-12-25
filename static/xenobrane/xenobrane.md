@@ -11,8 +11,8 @@ browser with no model server, no CDN scripts, and no tracking. Each file contain
 - `index.html`: 3D Autobrane layer stack over a fixed Xenobrane across 10,000 balanced concepts (20 domains
   of human knowledge, 500 concepts per domain), with a vertical layer scrubber and
   adjacent sampled surfaces (`L-1`, `L+1`) across NemoChonk-95B, Qwen4-35B,
-  Inkling-2-Mini, Braid-520M, and LFM3-1.7B.
-- `evolution.html`: 35-checkpoint training evolution viewer for Braid-520M
+  Inkling-2-Mini, Choir-520M, and LFM3-1.7B.
+- `evolution.html`: 35-checkpoint training evolution viewer for Choir-520M
   (Step 0 to Step 80,000) projected underneath the frozen 7-model consensus wireframe
   canopy, centered on Newtonian Gravitation by default with switching to the global
   1,000-concept map and five additional focal planes.
