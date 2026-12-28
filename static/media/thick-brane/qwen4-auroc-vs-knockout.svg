@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" fill="none" stroke-linejoin="round">
+<title>Qwen 4 L29 non-verbal atoms: self-describability AUROC versus causal knockout ratio</title>
+<desc>Scatter plot of held-out Decision API self-describability AUROC against log-scale causal knockout KL ratio over matched-norm orthogonal random controls for Qwen 4 L29 Living Library atoms.</desc>
+<rect x="0" y="0" width="1000" height="540" fill="#ffffff"/>
+<text x="20" y="28" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="13" font-weight="700" letter-spacing="1.0">QWEN 4 L29 · SELF-DESCRIBABILITY VS. CAUSAL POWER (ALL ATOMS 89–95% OOB)</text>
+<line x1="20" y1="42" x2="980" y2="42" stroke="#d5dce4" stroke-width="1.3"/>
+<rect x="92" y="74" width="420.4" height="298.8" fill="#edf7df" opacity="0.65"/>
+<rect x="512.4" y="74" width="257.6" height="298.8" fill="#edeaf8" opacity="0.55"/>
+<rect x="512.4" y="372.8" width="257.6" height="83.2" fill="#fde8ee" opacity="0.55"/>
+<rect x="92" y="372.8" width="420.4" height="83.2" fill="#f4f6f9" opacity="0.7"/>
+<line x1="92.0" y1="74" x2="92.0" y2="456" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="92.0" y="478" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" text-anchor="middle">0.00</text>
+<line x1="261.5" y1="74" x2="261.5" y2="456" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="261.5" y="478" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" text-anchor="middle">0.25</text>
+<line x1="431.0" y1="74" x2="431.0" y2="456" stroke="#495a70" stroke-width="1.1" stroke-dasharray="4 4"/>
+<text x="431.0" y="478" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" text-anchor="middle">0.50 (chance)</text>
+<line x1="600.5" y1="74" x2="600.5" y2="456" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="600.5" y="478" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" text-anchor="middle">0.75</text>
+<line x1="770.0" y1="74" x2="770.0" y2="456" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="770.0" y="478" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" text-anchor="middle">1.00</text>
+<line x1="92" y1="444.5" x2="770" y2="444.5" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="82" y="448.5" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="400" text-anchor="end">0.5×</text>
+<line x1="92" y1="408.7" x2="770" y2="408.7" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="82" y="412.7" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="400" text-anchor="end">1×</text>
+<line x1="92" y1="372.8" x2="770" y2="372.8" stroke="#006c5d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="82" y="376.8" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700" text-anchor="end">2×</text>
+<line x1="92" y1="325.5" x2="770" y2="325.5" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="82" y="329.5" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="400" text-anchor="end">5×</text>
+<line x1="92" y1="289.7" x2="770" y2="289.7" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="82" y="293.7" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="400" text-anchor="end">10×</text>
+<line x1="92" y1="206.5" x2="770" y2="206.5" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="82" y="210.5" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="400" text-anchor="end">50×</text>
+<line x1="92" y1="170.7" x2="770" y2="170.7" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="82" y="174.7" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="400" text-anchor="end">100×</text>
+<line x1="92" y1="134.9" x2="770" y2="134.9" stroke="#e5e8ef" stroke-width="1.1" stroke-dasharray="none"/>
+<text x="82" y="138.9" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="400" text-anchor="end">200×</text>
+<line x1="512.4" y1="74" x2="512.4" y2="456" stroke="#4d7c0f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="104" y="96" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700">CAUSAL XENOREPRESENTATIONS (ξ)</text>
+<text x="104" y="112" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="12">Model fails to describe · Knockout breaks output</text>
+<text x="758" y="96" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700" text-anchor="end">VERIFIED NON-VERBAL CONCEPTS</text>
+<text x="758" y="112" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="12" text-anchor="end">Describable in prose · Causally active</text>
+<text x="757" y="384" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700" text-anchor="end">FAILED KNOCKOUT</text>
+<text x="104" y="444" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5">NOISE / SUB-THRESHOLD (&lt; 2×)</text>
+<text x="98" y="365.8" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">Causal threshold (2.0× random orth. control)</text>
+<polygon points="346.2,127.5 356.2,137.5 346.2,147.5 336.2,137.5" fill="#65a30d" stroke="#182139" stroke-width="1.8"/>
+<text x="332.2" y="137.5" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">xi_0014 (190.2×)</text>
+<text x="332.2" y="151.5" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="end">Counterfactual / subjunctive · AUROC 0.38</text>
+<polygon points="453.6,141.4 463.6,151.4 453.6,161.4 443.6,151.4" fill="#65a30d" stroke="#182139" stroke-width="1.8"/>
+<text x="439.6" y="171.4" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">xi_0016 (145.4×)</text>
+<text x="439.6" y="185.4" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="end">Episodic consolidation · AUROC 0.53</text>
+<polygon points="205.0,195.1 215.0,205.1 205.0,215.1 195.0,205.1" fill="#65a30d" stroke="#182139" stroke-width="1.8"/>
+<text x="219.0" y="207.1" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="start">xi_0017 (51.4×)</text>
+<text x="219.0" y="221.1" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="start">Abrupt regulatory shift · AUROC 0.17</text>
+<polygon points="318.0,307.1 328.0,317.1 318.0,327.1 308.0,317.1" fill="#65a30d" stroke="#182139" stroke-width="1.8"/>
+<text x="332.0" y="319.1" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="start">xi_0018 (5.9×)</text>
+<text x="332.0" y="333.1" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="start">Rayleigh infimum phrase · AUROC 0.33</text>
+<circle cx="685.2" cy="160.5" r="8" fill="#4b409f" stroke="#182139" stroke-width="1.8"/>
+<text x="671.2" y="160.5" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">xi_0002 (121.8×)</text>
+<text x="671.2" y="174.5" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="end">Boot → Euro · AUROC 0.88</text>
+<circle cx="770.0" cy="267.4" r="8" fill="#4b409f" stroke="#182139" stroke-width="1.8"/>
+<text x="756.0" y="283.4" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">xi_0003 (15.4×)</text>
+<text x="756.0" y="297.4" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="end">Plural count nouns · AUROC 1.00</text>
+<circle cx="675.8" cy="424.0" r="8" fill="#be123c" stroke="#182139" stroke-width="1.8"/>
+<text x="661.8" y="418.0" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">xi_0004 (0.7×)</text>
+<text x="661.8" y="432.0" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="end">AUROC 0.86</text>
+<circle cx="657.0" cy="216.5" r="8" fill="#4b409f" stroke="#182139" stroke-width="1.8"/>
+<text x="643.0" y="218.5" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">xi_0007 (41.2×)</text>
+<text x="643.0" y="232.5" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="end">Euclid proof formula · AUROC 0.83</text>
+<circle cx="694.7" cy="261.8" r="8" fill="#4b409f" stroke="#182139" stroke-width="1.8"/>
+<text x="680.7" y="255.8" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">xi_0009 (17.2×)</text>
+<text x="680.7" y="269.8" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" text-anchor="end">SQL subwords · AUROC 0.89</text>
+<text x="431.0" y="510" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Qwen 4 self-describability (held-out Decision API AUROC)</text>
+<text transform="translate(26 265.0) rotate(-90)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Causal knockout KL ratio (log scale)</text>
+<rect x="794" y="74" width="186" height="202" rx="4" fill="#e9edf3" stroke="#475569" stroke-width="1.4"/>
+<text x="806" y="96" fill="#475569" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">BELOW-BRANE MACHINERY</text>
+<text x="806" y="120" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="15" font-weight="700">xi_0001</text>
+<text x="806" y="140" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="12">Pre-filtered by firing freq</text>
+<text x="806" y="156" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="12">(no AUROC test needed)</text>
+<line x1="806" y1="170" x2="968" y2="170" stroke="#d5dce4" stroke-width="1"/>
+<text x="806" y="192" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12">Firing freq:  <tspan font-weight="700">97.5%</tspan></text>
+<text x="806" y="212" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12">OOB amp:      <tspan font-weight="700">92.5%</tspan></text>
+<text x="806" y="232" fill="#4338ca" font-family="Liberation Mono,Space Mono,monospace" font-size="12">Causal KL:    <tspan font-weight="700">182.5×</tspan></text>
+<text x="806" y="258" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5">Lives below y=0 crust</text>
+<rect x="794" y="294" width="186" height="162" rx="4" fill="#fafaf7" stroke="#d5dce4" stroke-width="1.2"/>
+<text x="806" y="316" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">MARKER KEY</text>
+<polygon points="814,334 822,342 814,350 806,342" fill="#65a30d" stroke="#182139" stroke-width="1.4"/>
+<text x="832" y="346" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" font-weight="600">Causal Xeno (4)</text>
+<circle cx="814" cy="374" r="6.5" fill="#4b409f" stroke="#182139" stroke-width="1.4"/>
+<text x="832" y="378" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" font-weight="600">Verified Causal (4)</text>
+<circle cx="814" cy="404" r="6.5" fill="#be123c" stroke="#182139" stroke-width="1.4"/>
+<text x="832" y="408" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" font-weight="600">Non-Causal (1)</text>
+<text x="806" y="440" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11">All 9 tested + xi_0001</text>
+</svg>

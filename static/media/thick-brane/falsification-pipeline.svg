@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340" fill="none" stroke-linejoin="round">
+<title>Three-stage xenorepresentation discovery, self-falsification, and causal knockout protocol</title>
+<desc>Flow from uncharted orthogonal residual pool h_perp through Stage 1 self-description, Stage 2 held-out Decision API AUROC vs shuffled control, and Stage 3 causal knockout ablation vs matched-norm orthogonal random controls.</desc>
+<rect x="0" y="0" width="1000" height="340" fill="#ffffff"/>
+<text x="22" y="28" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="13" font-weight="700" letter-spacing="1.0">THREE-STAGE SCIENTIFIC FILTER FOR NON-VERBAL ATOMS</text>
+<line x1="22" y1="40" x2="978" y2="40" stroke="#d5dce4" stroke-width="1.3"/>
+<rect x="22" y="62" width="198" height="178" rx="4" fill="#edeaf8" stroke="#4b409f" stroke-width="1.6"/>
+<text x="34" y="84" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">00 · HARVEST POOL</text>
+<text x="34" y="106" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="16" font-weight="700">Uncharted h⊥</text>
+<line x1="34" y1="116" x2="208" y2="116" stroke="#4b409f" stroke-width="0.9" opacity="0.35"/>
+<text x="34" y="137" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Strip top-k verbal tokens</text>
+<text x="34" y="156" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">&amp; privileged sinks (d_priv)</text>
+<text x="34" y="175" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Cluster residual directions</text>
+<text x="34" y="194" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Flag &gt;15% freq as machinery</text>
+<text x="34" y="228" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">Qwen 4: 20 atoms · 89–95% OOB</text>
+<rect x="254" y="62" width="212" height="178" rx="4" fill="#f3f4f8" stroke="#182139" stroke-width="1.6"/>
+<text x="266" y="84" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">01 · SELF-DESCRIBE</text>
+<text x="266" y="106" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="16" font-weight="700">Model names itself</text>
+<line x1="266" y1="116" x2="454" y2="116" stroke="#182139" stroke-width="0.9" opacity="0.35"/>
+<text x="266" y="137" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Show 10–12 firing excerpts</text>
+<text x="266" y="156" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">with [[marked]] token</text>
+<text x="266" y="175" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Model writes ≤12-word</text>
+<text x="266" y="194" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">hypothesis of shared rule</text>
+<text x="266" y="228" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">Zero-shot, temp = 0.0</text>
+<rect x="500" y="62" width="224" height="178" rx="4" fill="#fef3dc" stroke="#b45309" stroke-width="1.6"/>
+<text x="512" y="84" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">02 · SELF-FALSIFY</text>
+<text x="512" y="106" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="16" font-weight="700">Decision API AUROC</text>
+<line x1="512" y1="116" x2="712" y2="116" stroke="#b45309" stroke-width="0.9" opacity="0.35"/>
+<text x="512" y="137" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Fresh pos + silent neg texts</text>
+<text x="512" y="156" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Score log P(Yes) − log P(No)</text>
+<text x="512" y="175" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Compare vs. shuffled label</text>
+<text x="512" y="194" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">borrowed from another atom</text>
+<text x="512" y="228" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">High → Verified · Low → Xeno</text>
+<rect x="758" y="62" width="220" height="178" rx="4" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.6"/>
+<text x="770" y="84" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">03 · CAUSAL KNOCKOUT</text>
+<text x="770" y="106" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="16" font-weight="700">Ablation vs. Control</text>
+<line x1="770" y1="116" x2="966" y2="116" stroke="#006c5d" stroke-width="0.9" opacity="0.35"/>
+<text x="770" y="137" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Project out unit vector û_ξ</text>
+<text x="770" y="156" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">across peak layer ±2 window</text>
+<text x="770" y="175" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">Measure output KL delta vs.</text>
+<text x="770" y="194" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">matched-norm random orth.</text>
+<text x="770" y="228" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">Verified if KL ratio ≥ 2.0×</text>
+<line x1="220" y1="151" x2="247" y2="151" stroke="#182139" stroke-width="2"/>
+<polygon points="254,151 245,146 245,156" fill="#182139"/>
+<line x1="466" y1="151" x2="493" y2="151" stroke="#182139" stroke-width="2"/>
+<polygon points="500,151 491,146 491,156" fill="#182139"/>
+<line x1="724" y1="151" x2="751" y2="151" stroke="#182139" stroke-width="2"/>
+<polygon points="758,151 749,146 749,156" fill="#182139"/>
+<rect x="22" y="262" width="226" height="58" rx="3" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.2"/>
+<text x="32" y="284" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">CAUSAL XENO (ξ)</text>
+<text x="32" y="305" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="10.8">AUROC ≤ 0.55 · KL ≥ 2× (xi_0014: 190×)</text>
+<rect x="262" y="262" width="232" height="58" rx="3" fill="#edeaf8" stroke="#4b409f" stroke-width="1.2"/>
+<text x="272" y="284" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">VERIFIED NON-VERBAL</text>
+<text x="272" y="305" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="10.8">AUROC ≥ 0.78 · KL ≥ 2× (xi_0007: 41×)</text>
+<rect x="508" y="262" width="226" height="58" rx="3" fill="#fde8ee" stroke="#be123c" stroke-width="1.2"/>
+<text x="518" y="284" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">EPIPHENOMENON</text>
+<text x="518" y="305" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="10.8">High AUROC · KL &lt; 2× (xi_0004: 0.74×)</text>
+<rect x="748" y="262" width="230" height="58" rx="3" fill="#e9edf3" stroke="#475569" stroke-width="1.2"/>
+<text x="758" y="284" fill="#475569" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">MACHINERY SUBSTRATE</text>
+<text x="758" y="305" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="10.8">Freq &gt; 15% · −y keel (xi_0001: 182×)</text>
+</svg>

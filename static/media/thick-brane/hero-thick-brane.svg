@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" width="900" height="720" fill="none" stroke-linejoin="round">
+<title>Thick Brane signed bipolar decomposition on Qwen 4 L29</title>
+<desc>Schematic of how a centered hidden state x in R^2048 splits into Above (+y: Causal Xeno, Operational Lift, Dense Bulk), On-Brane Crust (y=0: 256D W_PK), and Below (-y: Syntax/Damped, Machinery Bus, Privileged Sinks), contrasted on real tokens t52 "ical" and t22 "committee".</desc>
+<defs>
+<linearGradient id="gAbove" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#65a30d" stop-opacity="0.22"/><stop offset="100%" stop-color="#0e7490" stop-opacity="0.06"/></linearGradient>
+<linearGradient id="gCrust" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4b409f" stop-opacity="0.16"/><stop offset="50%" stop-color="#7c3aed" stop-opacity="0.26"/><stop offset="100%" stop-color="#4b409f" stop-opacity="0.16"/></linearGradient>
+<linearGradient id="gBelow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569" stop-opacity="0.08"/><stop offset="100%" stop-color="#4338ca" stop-opacity="0.22"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="900" height="720" fill="#ffffff"/>
+<text x="28" y="34" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="13" font-weight="700" letter-spacing="1.2">SIGNED STATE-SPACE THICKNESS · QWEN 4 L29 (H = 2048)</text>
+<line x1="28" y1="48" x2="872" y2="48" stroke="#d5dce4" stroke-width="1.3"/>
+<line x1="66" y1="92" x2="66" y2="496" stroke="#182139" stroke-width="1.6"/>
+<polygon points="66,82 61,95 71,95" fill="#4d7c0f"/>
+<polygon points="66,506 61,493 71,493" fill="#4338ca"/>
+<text x="66" y="74" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="13" font-weight="700" text-anchor="middle">+y</text>
+<text x="66" y="523" fill="#4338ca" font-family="Liberation Mono,Space Mono,monospace" font-size="13" font-weight="700" text-anchor="middle">−y</text>
+<circle cx="66" cy="316" r="4" fill="#4b409f"/>
+<text x="52" y="321" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700" text-anchor="end">0</text>
+<path d="M98,274 C145,258 180,140 245,132 C310,124 335,205 390,152 C432,112 478,165 524,250 L524,280 L98,280 Z" fill="url(#gAbove)" stroke="#65a30d" stroke-width="1.8"/>
+<line x1="245" y1="158" x2="245" y2="300" stroke="#65a30d" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+<polygon points="245,148 254,158 245,168 236,158" fill="#65a30d" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="256" y="138" width="150" height="36" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#c2db9d" stroke-width="1"/>
+<text x="263" y="153" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">ξ_0016 · xeno</text>
+<text x="263" y="167" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="10.8">145.4× causal · AUROC 0.53</text>
+<line x1="406" y1="196" x2="406" y2="306" stroke="#65a30d" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+<polygon points="406,187 414,196 406,205 398,196" fill="#65a30d" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="418" y="177" width="114" height="36" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#c2db9d" stroke-width="1"/>
+<text x="425" y="192" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">ξ_0014 · xeno</text>
+<text x="425" y="206" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="10.8">190.2× causal</text>
+<line x1="184" y1="208" x2="184" y2="306" stroke="#182139" stroke-width="1.4"/>
+<circle cx="184" cy="208" r="9" fill="#65a30d" stroke="#182139" stroke-width="2"/>
+<rect x="108" y="176" width="132" height="24" rx="3" fill="#ffffff" stroke="#4d7c0f" stroke-width="1.2"/>
+<text x="174" y="192" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700" text-anchor="middle">"ical" (y = +0.37)</text>
+<path d="M98,324 L138,312 L184,284 L232,262 L278,298 L334,272 L386,306 L444,292 L524,324 L524,344 L98,344 Z" fill="url(#gCrust)" stroke="#4b409f" stroke-width="2.1"/>
+<line x1="92" y1="324" x2="530" y2="324" stroke="#4b409f" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.65"/>
+<text x="106" y="339" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">y = 0 · 256D W_PK VERBAL CRUST (120×60 ATLAS)</text>
+<path d="M98,350 L524,350 L524,378 C465,420 405,468 340,462 C272,455 215,432 162,404 C132,388 112,374 98,365 Z" fill="url(#gBelow)" stroke="#475569" stroke-width="1.7"/>
+<line x1="340" y1="344" x2="340" y2="432" stroke="#475569" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle cx="340" cy="432" r="7" fill="#475569" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="352" y="414" width="174" height="36" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#c2cbd8" stroke-width="1"/>
+<text x="360" y="429" fill="#475569" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">ξ_0001 · machinery</text>
+<text x="360" y="443" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="10.8">97.5% freq · 182.5× causal</text>
+<line x1="252" y1="324" x2="252" y2="388" stroke="#182139" stroke-width="1.4"/>
+<circle cx="252" cy="388" r="9" fill="#4338ca" stroke="#182139" stroke-width="2"/>
+<rect x="104" y="410" width="164" height="24" rx="3" fill="#ffffff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="186" y="426" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700" text-anchor="middle">"committee" (y = −0.15)</text>
+<line x1="238" y1="410" x2="248" y2="396" stroke="#4338ca" stroke-width="1.2"/>
+<rect x="562" y="72" width="310" height="122" rx="4" fill="#edf7df" stroke="#c2db9d" stroke-width="1.2"/>
+<text x="576" y="94" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700">ABOVE THE BRANE (+y SIGNAL)</text>
+<circle cx="582" cy="116" r="4.5" fill="#65a30d"/><text x="594" y="120" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13"><tspan font-weight="700">Causal Xeno (ξ):</tspan> falsified atoms</text>
+<circle cx="582" cy="140" r="4.5" fill="#b45309"/><text x="594" y="144" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13"><tspan font-weight="700">Op / Lookahead:</tspan> depth-persistent</text>
+<circle cx="582" cy="164" r="4.5" fill="#0e7490"/><text x="594" y="168" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13"><tspan font-weight="700">Dense Bulk:</tspan> high-rank (eRank⊥ ≈ 40)</text>
+<text x="576" y="186" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5">Active non-verbal computation</text>
+<rect x="562" y="208" width="310" height="76" rx="4" fill="#edeaf8" stroke="#c5bee8" stroke-width="1.2"/>
+<text x="576" y="230" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700">ON-BRANE CRUST (y = 0)</text>
+<text x="576" y="252" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13"><tspan font-weight="700">256D Verbal Atlas:</tspan> ‖x∥‖² / ‖x‖²</text>
+<text x="576" y="272" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5">Human-nameable concept manifold</text>
+<rect x="562" y="298" width="310" height="118" rx="4" fill="#e9edf3" stroke="#c2cbd8" stroke-width="1.2"/>
+<text x="576" y="320" fill="#4338ca" font-family="Liberation Mono,Space Mono,monospace" font-size="12" font-weight="700">BELOW THE BRANE (−y PLUMBING)</text>
+<circle cx="582" cy="342" r="4.5" fill="#2563eb"/><text x="594" y="346" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13"><tspan font-weight="700">Syntax / Damped:</tspan> vetoed residual</text>
+<circle cx="582" cy="366" r="4.5" fill="#475569"/><text x="594" y="370" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13"><tspan font-weight="700">Machinery Bus:</tspan> common-mode carrier</text>
+<circle cx="582" cy="390" r="4.5" fill="#4338ca"/><text x="594" y="394" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13"><tspan font-weight="700">Privileged Sinks:</tspan> outlier coords (d_priv)</text>
+<line x1="28" y1="532" x2="872" y2="532" stroke="#d5dce4" stroke-width="1.3"/>
+<text x="28" y="554" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="700">Same legacy OOB amplitude, opposite sides of the brane (Qwen 4 · L29 · Flight B)</text>
+<text x="28" y="593" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="14" font-weight="700">t52 “ical”</text>
+<text x="28" y="611" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5">OOB 84.6% · y = +0.37</text>
+<rect x="228.0" y="578" width="51.2" height="32" fill="#65a30d" stroke="#ffffff" stroke-width="1.2"/>
+<text x="253.6" y="598" fill="#ffffff" font-family="Liberation Sans,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">8.0%</text>
+<rect x="279.2" y="578" width="10.2" height="32" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="289.4" y="578" width="289.3" height="32" fill="#0e7490" stroke="#ffffff" stroke-width="1.2"/>
+<text x="434.1" y="598" fill="#ffffff" font-family="Liberation Sans,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Dense 45.2%</text>
+<rect x="578.7" y="578" width="182.4" height="32" fill="#4b409f" stroke="#ffffff" stroke-width="1.2"/>
+<text x="669.9" y="598" fill="#ffffff" font-family="Liberation Sans,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Crust 28.5%</text>
+<rect x="761.1" y="578" width="106.9" height="32" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<text x="814.6" y="598" fill="#ffffff" font-family="Liberation Sans,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Machinery 16.7%</text>
+<text x="28" y="655" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="14" font-weight="700">t22 “committee”</text>
+<text x="28" y="673" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5">OOB 86.5% · y = −0.15</text>
+<rect x="228.0" y="640" width="6.4" height="32" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="234.4" y="640" width="222.7" height="32" fill="#0e7490" stroke="#ffffff" stroke-width="1.2"/>
+<text x="345.8" y="660" fill="#ffffff" font-family="Liberation Sans,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Dense 34.8%</text>
+<rect x="457.1" y="640" width="161.3" height="32" fill="#4b409f" stroke="#ffffff" stroke-width="1.2"/>
+<text x="537.8" y="660" fill="#ffffff" font-family="Liberation Sans,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Crust 25.2%</text>
+<rect x="618.4" y="640" width="249.6" height="32" fill="#4338ca" stroke="#ffffff" stroke-width="1.2"/>
+<text x="743.2" y="660" fill="#ffffff" font-family="Liberation Sans,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Machinery 39.0%</text>
+</svg>
