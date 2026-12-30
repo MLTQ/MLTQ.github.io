@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 506" width="1000" height="506" fill="none" stroke-linejoin="round">
+<title>Inkling-2-Mini accuracy versus latency Pareto frontier shift under Macro-Breath looping</title>
+<desc>Two-panel Pareto frontier plot on clean base Inkling-2-Mini showing 6x Macro-Breath jumping +5.94 percentage points on zero-CoT MMLU-Hard at 75.8 tok/s, and 12x beating or tying base across all five Part 2 generative and long-context benchmarks while shortening CoT.</desc>
+<rect x="0" y="0" width="1000" height="506" fill="#ffffff"/>
+<text x="22" y="28" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" letter-spacing="1.0">INKLING-2-MINI PARETO FRONTIER SHIFT · CLEAN BASE (LORA = 0.0, RTX 4090)</text>
+<line x1="22" y1="40" x2="978" y2="40" stroke="#d5dce4" stroke-width="1.3"/>
+<text x="64" y="66" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="16" font-weight="700">A. Zero-CoT reasoning frontier (MMLU-Hard-320)</text>
+<line x1="68.0" y1="381.9" x2="514.0" y2="381.9" stroke="#e5e8ef" stroke-width="1.1"/>
+<text x="60.0" y="385.9" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="end">45%</text>
+<line x1="68.0" y1="311.2" x2="514.0" y2="311.2" stroke="#e5e8ef" stroke-width="1.1"/>
+<text x="60.0" y="315.2" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="end">50%</text>
+<line x1="68.0" y1="240.5" x2="514.0" y2="240.5" stroke="#e5e8ef" stroke-width="1.1"/>
+<text x="60.0" y="244.5" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="end">55%</text>
+<line x1="68.0" y1="169.8" x2="514.0" y2="169.8" stroke="#e5e8ef" stroke-width="1.1"/>
+<text x="60.0" y="173.8" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="end">60%</text>
+<line x1="68.0" y1="99.1" x2="514.0" y2="99.1" stroke="#e5e8ef" stroke-width="1.1"/>
+<text x="60.0" y="103.1" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="end">65%</text>
+<line x1="114.9" y1="92.0" x2="114.9" y2="396.0" stroke="#e5e8ef" stroke-width="1.0"/>
+<text x="114.9" y="415.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="middle">8 ms</text>
+<line x1="177.5" y1="92.0" x2="177.5" y2="396.0" stroke="#e5e8ef" stroke-width="1.0"/>
+<text x="177.5" y="415.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="middle">12 ms</text>
+<line x1="240.1" y1="92.0" x2="240.1" y2="396.0" stroke="#e5e8ef" stroke-width="1.0"/>
+<text x="240.1" y="415.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="middle">16 ms</text>
+<line x1="302.7" y1="92.0" x2="302.7" y2="396.0" stroke="#e5e8ef" stroke-width="1.0"/>
+<text x="302.7" y="415.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="middle">20 ms</text>
+<line x1="365.3" y1="92.0" x2="365.3" y2="396.0" stroke="#e5e8ef" stroke-width="1.0"/>
+<text x="365.3" y="415.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="middle">24 ms</text>
+<line x1="427.9" y1="92.0" x2="427.9" y2="396.0" stroke="#e5e8ef" stroke-width="1.0"/>
+<text x="427.9" y="415.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="middle">28 ms</text>
+<line x1="490.5" y1="92.0" x2="490.5" y2="396.0" stroke="#e5e8ef" stroke-width="1.0"/>
+<text x="490.5" y="415.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="11" text-anchor="middle">32 ms</text>
+<polygon points="108.3,253.8 196.1,169.8 279.6,196.2 364.9,218.4 451.1,227.2 451.1,253.8" fill="#e2f3ee" opacity="0.65"/>
+<line x1="68.0" y1="253.8" x2="514.0" y2="253.8" stroke="#4b409f" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M 108.3,253.8 L 196.1,169.8" stroke="#006c5d" stroke-width="3.2"/>
+<path d="M 196.1,169.8 L 279.6,196.2 L 364.9,218.4 L 451.1,227.2" stroke="#006c5d" stroke-width="2.2" stroke-dasharray="6 3"/>
+<path d="M 108.3,253.8 L 279.6,315.5 L 364.9,359.8" stroke="#be123c" stroke-width="2.0" stroke-dasharray="4 3"/>
+<circle cx="279.6" cy="315.5" r="5.0" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="364.9" cy="359.8" r="5.0" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="269.6" y="330.5" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="end">α=1.0 @ 9× (49.7%)</text>
+<text x="374.9" y="363.8" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="start">α=1.0 @ 12× (46.6%)</text>
+<circle cx="108.3" cy="253.8" r="6.5" fill="#4b409f" stroke="#ffffff" stroke-width="2"/>
+<line x1="108.3" y1="261.8" x2="108.3" y2="280.8" stroke="#4b409f" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="98.3" y="294.8" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.0" font-weight="700">Stock 3×</text>
+<text x="98.3" y="308.8" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0">54.1% · 132 t/s</text>
+<circle cx="196.1" cy="169.8" r="11" fill="#006c5d" opacity="0.18"/>
+<circle cx="196.1" cy="169.8" r="7.2" fill="#006c5d" stroke="#ffffff" stroke-width="2.2"/>
+<rect x="244" y="102" width="268" height="46" rx="4" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.3"/>
+<line x1="204.1" y1="165.8" x2="244" y2="128" stroke="#006c5d" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="254" y="121" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">NEW PARETO KNEE · 6× (2×3)</text>
+<text x="254" y="138" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">60.0% (+5.94 pp, p=0.0013) · 76 t/s</text>
+<circle cx="279.6" cy="196.2" r="5.6" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="364.9" cy="218.4" r="5.6" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="451.1" cy="227.2" r="5.6" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<text x="287.6" y="184.2" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="start">9× · 58.1% (54 t/s)</text>
+<text x="350.9" y="240.4" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="middle">12× · 56.6% (42 t/s)</text>
+<text x="499.1" y="211.2" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="end">15× · 55.9% (34 t/s)</text>
+<line x1="68.0" y1="396.0" x2="514.0" y2="396.0" stroke="#495a70" stroke-width="1.3"/>
+<text x="291.0" y="438" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" text-anchor="middle">Measured decode latency on RTX 4090 (ms / token · lower is faster)</text>
+<text transform="translate(22 244) rotate(-90)" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">MMLU-Hard-320 accuracy (0-CoT)</text>
+<text x="76.0" y="106.0" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700">↖ FASTER &amp; SMARTER</text>
+<text x="546" y="66" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="16" font-weight="700">B. Generative &amp; 32K agentic frontier (Part 2)</text>
+<rect x="546" y="78" width="12" height="10" fill="#4b409f"/><text x="564" y="87" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">Stock 3×</text>
+<rect x="646" y="78" width="12" height="10" fill="#006c5d"/><text x="664" y="87" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">9× (β=0.30)</text>
+<rect x="768" y="78" width="12" height="10" fill="#65a30d"/><text x="786" y="87" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">12× (β=0.30)</text>
+<text x="686.0" y="126" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">GSM8K-30 (exact)</text>
+<rect x="696.0" y="104" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="104" width="216.5" height="10" rx="1.5" fill="#4b409f"/>
+<text x="926.0" y="113" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">96.7%</text>
+<rect x="696.0" y="117" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="117" width="224.0" height="10" rx="1.5" fill="#006c5d"/>
+<text x="926.0" y="126" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<rect x="696.0" y="130" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="130" width="224.0" height="10" rx="1.5" fill="#65a30d"/>
+<text x="926.0" y="139" fill="#65a30d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<text x="686.0" y="180" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">MBPP-30 Direct (0-CoT)</text>
+<rect x="696.0" y="158" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="158" width="149.3" height="10" rx="1.5" fill="#4b409f"/>
+<text x="926.0" y="167" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">66.7%</text>
+<rect x="696.0" y="171" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="171" width="149.3" height="10" rx="1.5" fill="#006c5d"/>
+<text x="926.0" y="180" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">66.7%</text>
+<rect x="696.0" y="184" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="184" width="156.8" height="10" rx="1.5" fill="#65a30d"/>
+<text x="926.0" y="193" fill="#65a30d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">70.0%</text>
+<text x="686.0" y="234" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">MBPP-30 CoT (exec)</text>
+<rect x="696.0" y="212" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="212" width="141.9" height="10" rx="1.5" fill="#4b409f"/>
+<text x="926.0" y="221" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">63.3%</text>
+<rect x="696.0" y="225" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="225" width="134.4" height="10" rx="1.5" fill="#006c5d"/>
+<text x="926.0" y="234" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">60.0%</text>
+<rect x="696.0" y="238" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="238" width="149.3" height="10" rx="1.5" fill="#65a30d"/>
+<text x="926.0" y="247" fill="#65a30d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">66.7%</text>
+<text x="686.0" y="288" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">Needles 4K–32K (9/9)</text>
+<rect x="696.0" y="266" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="266" width="224.0" height="10" rx="1.5" fill="#4b409f"/>
+<text x="926.0" y="275" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<rect x="696.0" y="279" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="279" width="224.0" height="10" rx="1.5" fill="#006c5d"/>
+<text x="926.0" y="288" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<rect x="696.0" y="292" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="292" width="224.0" height="10" rx="1.5" fill="#65a30d"/>
+<text x="926.0" y="301" fill="#65a30d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<text x="686.0" y="342" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">4-Hop JSON 8K–24K</text>
+<rect x="696.0" y="320" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="320" width="224.0" height="10" rx="1.5" fill="#4b409f"/>
+<text x="926.0" y="329" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<rect x="696.0" y="333" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="333" width="224.0" height="10" rx="1.5" fill="#006c5d"/>
+<text x="926.0" y="342" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<rect x="696.0" y="346" width="224.0" height="10" rx="1.5" fill="#f1f3f8"/>
+<rect x="696.0" y="346" width="224.0" height="10" rx="1.5" fill="#65a30d"/>
+<text x="926.0" y="355" fill="#65a30d" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" font-weight="700">100.0%</text>
+<rect x="546" y="388" width="432" height="96" rx="4" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.3"/>
+<text x="560" y="409" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">LATENT DEPTH TRADES FOR SHORTER COT (12× β=0.30)</text>
+<text x="560" y="429" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">• GSM8K-30: <tspan font-weight="700">30/30 (100%)</tspan> in <tspan font-weight="700">387.7 tok</tspan> vs. 420.4 tok base (−33 tok)</text>
+<text x="560" y="448" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5">• MBPP-30 CoT: <tspan font-weight="700">20/30</tspan> in <tspan font-weight="700">619.5 tok</tspan> vs. 643.1 tok base (−24 tok)</text>
+<text x="560" y="467" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6">Cost @ 128K ctx: 6× +0.80 · 9× +1.58 · 12× +2.36 GiB VRAM</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 506" width="1000" height="506" fill="none" stroke-linejoin="round">
+<title>Information flow across prompt anchor, Procrustes bridge, and LoopDelta-TQ KV memory</title>
+<desc>Detailed information flow diagram showing how B1_0, E[p-1], and LoopDelta-TQ KV caches interact inside apply_breath_bridge_f32, contrasting the aligned 256D Procrustes subspace against the blocked 2048D orthogonal complement.</desc>
+<rect x="0" y="0" width="1000" height="506" fill="#ffffff"/>
+<text x="22" y="28" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" letter-spacing="1.0">INFORMATION FLOW AT A BREATH BOUNDARY · THREE INTERACTING REPRESENTATION SPACES</text>
+<line x1="22" y1="40" x2="978" y2="40" stroke="#d5dce4" stroke-width="1.3"/>
+<rect x="22" y="64" width="194" height="108" rx="4" fill="#edeaf8" stroke="#4b409f" stroke-width="1.6"/>
+<text x="34" y="85" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">SPACE 1 · PROMPT ANCHOR</text>
+<text x="34" y="108" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="700">B1₀ ∈ ℝ<tspan font-size="10.5" dy="-5">2304</tspan></text>
+<text x="34" y="128" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">Saved once at L6p0.</text>
+<text x="34" y="145" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">Carries verbatim tokens,</text>
+<text x="34" y="162" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6" font-weight="700">UUIDs, syntax (70% wt)</text>
+<rect x="22" y="208" width="194" height="118" rx="4" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.6"/>
+<text x="34" y="229" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">SPACE 2 · BREATH EXHALE</text>
+<text x="34" y="252" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="700">E[p−1] ∈ ℝ<tspan font-size="10.5" dy="-5">2304</tspan></text>
+<text x="34" y="272" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">Completed L17p2 state.</text>
+<text x="34" y="289" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">Holds 3-pass inference,</text>
+<text x="34" y="306" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6" font-weight="700">twisted 79.3° vs B1₀</text>
+<rect x="22" y="366" width="194" height="114" rx="4" fill="#fef3dc" stroke="#b45309" stroke-width="1.6"/>
+<text x="34" y="387" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">SPACE 3 · KV MEMORY</text>
+<text x="34" y="408" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="700">LoopDelta-TQ</text>
+<text x="34" y="428" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">Prior breath K,V stay</text>
+<text x="34" y="445" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">sealed; new breath gets</text>
+<text x="34" y="462" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6" font-weight="700">fresh 4-bit TQ4 anchors</text>
+<rect x="242" y="56" width="520" height="338" rx="6" fill="#fafafd" stroke="#006c5d" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="256" y="76" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">INSIDE FUSED CUDA KERNEL: apply_breath_bridge_f32 (256 threads / token)</text>
+<rect x="256" y="220" width="124" height="94" rx="4" fill="#ffffff" stroke="#182139" stroke-width="1.5"/>
+<text x="318" y="240" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="middle">01 · NORMALIZE</text>
+<text x="318" y="260" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700" text-anchor="middle">x_c = Ê − μ_E</text>
+<text x="318" y="280" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="middle">Removes scale</text>
+<text x="318" y="296" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="middle">&amp; mean shift</text>
+<line x1="216" y1="267" x2="250" y2="267" stroke="#006c5d" stroke-width="1.9"/>
+<polygon points="256.0,267.0 249.2,263.9 249.2,270.1" fill="#006c5d"/>
+<path d="M 380,250 L 398,250 L 398,172 L 414,172" stroke="#006c5d" stroke-width="2.0"/>
+<polygon points="418.0,172.0 411.2,168.9 411.2,175.1" fill="#006c5d"/>
+<path d="M 380,284 L 398,284 L 398,320 L 414,320" stroke="#be123c" stroke-width="2.0" stroke-dasharray="4 3"/>
+<polygon points="418.0,320.0 411.2,316.9 411.2,323.1" fill="#be123c"/>
+<rect x="418" y="118" width="174" height="112" rx="4" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.8"/>
+<text x="430" y="138" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700">02A · 256D SUBSPACE V</text>
+<text x="430" y="158" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">z = A x_c  (ℝ<tspan font-size="8.5" dy="-4">256</tspan><tspan dy="4">)</tspan></text>
+<text x="430" y="176" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">r = B_T z + μ_B</text>
+<text x="430" y="197" fill="#006c5d" font-family="Liberation Sans,Arial,sans-serif" font-size="11.5" font-weight="700">Orthogonal Procrustes</text>
+<text x="430" y="214" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.4" font-weight="700">cos: 0.185 → 0.762 ✓</text>
+<rect x="418" y="270" width="174" height="106" rx="4" fill="#fde8ee" stroke="#be123c" stroke-width="1.5"/>
+<text x="430" y="290" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700">02B · 2048D COMPLEMENT</text>
+<text x="430" y="310" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">+ α_id · P_⊥ x_c</text>
+<text x="430" y="330" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.4" font-weight="700">α = 0.0: BLOCKED ✓</text>
+<text x="430" y="347" fill="#be123c" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2">α = 1.0 leaks 80° noise</text>
+<text x="430" y="363" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700">(MMLU −7.5 pp @ 12×)</text>
+<path d="M 592,172 L 610,172 L 610,214 L 620,214" stroke="#006c5d" stroke-width="2.0"/>
+<polygon points="624.0,214.0 617.2,210.9 617.2,217.1" fill="#006c5d"/>
+<path d="M 592,320 L 610,320 L 610,256 L 620,256" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="624.0,256.0 618.1,253.3 618.1,258.7" fill="#be123c"/>
+<path d="M 216,94 L 687,94 L 687,162" stroke="#4b409f" stroke-width="2.2"/>
+<polygon points="687.0,166.0 690.3,158.7 683.7,158.7" fill="#4b409f"/>
+<rect x="272" y="84" width="244" height="19" fill="#fafafd"/>
+<text x="394" y="98" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6" font-weight="700" text-anchor="middle">B̂1₀ · weight (1 − β_eff) = 0.70</text>
+<rect x="624" y="166" width="126" height="138" rx="4" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.8"/>
+<text x="687" y="186" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="middle">03 · HALPERN</text>
+<text x="687" y="206" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Spherical Blend</text>
+<text x="687" y="224" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" text-anchor="middle">(1−β)B̂1₀ + βû</text>
+<text x="687" y="242" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" text-anchor="middle">RMS → ‖B1₀‖</text>
+<line x1="636" y1="254" x2="738" y2="254" stroke="#4d7c0f" stroke-width="0.9" opacity="0.4"/>
+<text x="687" y="270" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.6" text-anchor="middle">opt. sigmoid gate:</text>
+<text x="687" y="285" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.6" text-anchor="middle">β_eff = β·σ(wᵀx_c+b)</text>
+<text x="687" y="298" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="9.5" font-weight="700" text-anchor="middle">β=0 → exact identity</text>
+<line x1="750" y1="222" x2="782" y2="222" stroke="#4d7c0f" stroke-width="1.9"/>
+<polygon points="788.0,222.0 781.2,218.9 781.2,225.1" fill="#4d7c0f"/>
+<rect x="788" y="92" width="190" height="174" rx="4" fill="#ffffff" stroke="#4b409f" stroke-width="1.8"/>
+<text x="800" y="114" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">NEXT BREATH ENTRY</text>
+<text x="800" y="136" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="700">B1_new → L6p0</text>
+<line x1="800" y1="146" x2="964" y2="146" stroke="#d5dce4" stroke-width="1"/>
+<text x="800" y="166" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">• 70% verbatim prompt</text>
+<text x="800" y="183" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">  → 9/9 32K UUID needles</text>
+<text x="800" y="204" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">• 30% aligned reasoning</text>
+<text x="800" y="221" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">  → +12.5 pp Formal Logic</text>
+<text x="800" y="238" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">  → 30/30 GSM8K (−33 tok)</text>
+<text x="800" y="256" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11">Norm-matched to L6 weights</text>
+<rect x="788" y="306" width="190" height="174" rx="4" fill="#fef3dc" stroke="#b45309" stroke-width="1.6"/>
+<text x="800" y="328" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">KV SPACE FEEDBACK</text>
+<text x="800" y="350" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="14.5" font-weight="700">Fresh TQ4 Anchors</text>
+<line x1="800" y1="360" x2="964" y2="360" stroke="#b45309" stroke-width="0.9" opacity="0.35"/>
+<text x="800" y="380" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">L11 &amp; L17 write refined</text>
+<text x="800" y="397" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">keys &amp; values for this</text>
+<text x="800" y="414" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12">breath into KV space.</text>
+<text x="800" y="437" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">Later tokens attend to</text>
+<text x="800" y="453" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700">deeper-reasoned history</text>
+<text x="800" y="469" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10">8/8 4-hop JSON @ 8K–24K</text>
+<line x1="883" y1="266" x2="883" y2="300" stroke="#b45309" stroke-width="2.0"/>
+<polygon points="883.0,306.0 886.1,299.2 879.9,299.2" fill="#b45309"/>
+<path d="M 216,430 L 780,430" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 3"/>
+<polygon points="788.0,430.0 781.2,426.9 781.2,433.1" fill="#b45309"/>
+<rect x="372" y="419" width="272" height="20" fill="#ffffff"/>
+<text x="508" y="433" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700" text-anchor="middle">Causal self-attention across 48K context</text>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 568" width="1000" height="568" fill="none" stroke-linejoin="round">
+<title>Inkling-2-Mini Macro-Breath architecture versus naive pass extrapolation</title>
+<desc>Two-tier architecture diagram comparing naive 9-pass extrapolation against the CUDA-graph-safe Macro-Breath engine with per-breath TQ4 KV anchor resets and fused apply_breath_bridge_f32 Procrustes re-entry.</desc>
+<rect x="0" y="0" width="1000" height="568" fill="#ffffff"/>
+<text x="22" y="28" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" letter-spacing="1.0">INKLING-2-MINI ARCHITECTURE · NAIVE EXTRAPOLATION VS. MACRO-BREATH ENGINE</text>
+<line x1="22" y1="40" x2="978" y2="40" stroke="#d5dce4" stroke-width="1.3"/>
+<rect x="22" y="54" width="956" height="152" rx="5" fill="#fdf6f8" stroke="#be123c" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="38" y="75" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">A · NAIVE PASS EXTRAPOLATION (P = 9, breath_len = 0)  —  DRIFTS OFF-MANIFOLD</text>
+<rect x="38" y="92" width="118" height="74" rx="4" fill="#e9edf3" stroke="#475569" stroke-width="1.5"/>
+<text x="97.0" y="114.0" fill="#475569" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">L0–L5 PRELUDE</text>
+<text x="97.0" y="134.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">6 layers · 1×</text>
+<text x="97.0" y="152.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">L5 TQ4 → B1</text>
+<line x1="156" y1="129" x2="178" y2="129" stroke="#182139" stroke-width="1.8"/>
+<polygon points="184.0,129.0 177.2,125.9 177.2,132.1" fill="#182139"/>
+<rect x="184" y="92" width="136" height="74" rx="4" fill="#edeaf8" stroke="#4b409f" stroke-width="1.5"/>
+<text x="252.0" y="114.0" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">PASS p0 (TRAINED)</text>
+<text x="252.0" y="134.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">L6–L17 un-gated</text>
+<text x="252.0" y="152.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">Mints TQ4 anchor</text>
+<line x1="320" y1="129" x2="342" y2="129" stroke="#182139" stroke-width="1.8"/>
+<polygon points="348.0,129.0 341.2,125.9 341.2,132.1" fill="#182139"/>
+<rect x="348" y="92" width="140" height="74" rx="4" fill="#edeaf8" stroke="#4b409f" stroke-width="1.5"/>
+<text x="418.0" y="114.0" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">PASSES p1–p2</text>
+<text x="418.0" y="134.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">L6–L17 msgs</text>
+<text x="418.0" y="152.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">2-bit LD2 deltas</text>
+<line x1="488" y1="129" x2="514" y2="129" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="520.0,129.0 513.2,125.9 513.2,132.1" fill="#be123c"/>
+<rect x="520" y="92" width="224" height="74" rx="4" fill="#fde8ee" stroke="#be123c" stroke-width="1.5"/>
+<text x="632.0" y="114.0" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">UNSEEN PASSES p3…p8</text>
+<text x="632.0" y="134.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Reuses stale B1 &amp; stale p0 TQ4</text>
+<text x="632.0" y="152.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">79.3° phase error accumulates</text>
+<line x1="744" y1="129" x2="768" y2="129" stroke="#be123c" stroke-width="1.8"/>
+<polygon points="774.0,129.0 767.2,125.9 767.2,132.1" fill="#be123c"/>
+<rect x="774" y="92" width="186" height="74" rx="4" fill="#ffffff" stroke="#be123c" stroke-width="1.5"/>
+<text x="867.0" y="114.0" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">L18–L23 CODA → 200K</text>
+<text x="867.0" y="134.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">9× gen: 5/18 (28%)</text>
+<text x="867.0" y="152.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">cos_dist spikes 0.53</text>
+<text x="38" y="191" fill="#be123c" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600">✗ Every extra pass stretches one breath further out of distribution; LD2 residuals quantize against an increasingly wrong p0 anchor.</text>
+<rect x="22" y="224" width="956" height="326" rx="5" fill="#fafafd" stroke="#4b409f" stroke-width="1.5"/>
+<text x="38" y="246" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700">B · MACRO-BREATH ARCHITECTURE (P = k × 3, breath_len = 3, MAX_PASSES = 18)  —  CUDA-GRAPH SAFE</text>
+<rect x="38" y="292" width="118" height="90" rx="4" fill="#e9edf3" stroke="#475569" stroke-width="1.5"/>
+<text x="97.0" y="314.0" fill="#475569" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">L0–L5 PRELUDE</text>
+<text x="97.0" y="334.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">6 layers · 1×</text>
+<text x="97.0" y="352.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">Saves B0 &amp; B1₀</text>
+<line x1="156" y1="337" x2="178" y2="337" stroke="#4b409f" stroke-width="1.8"/>
+<polygon points="184.0,337.0 177.2,333.9 177.2,340.1" fill="#4b409f"/>
+<rect x="184" y="292" width="186" height="90" rx="4" fill="#edeaf8" stroke="#4b409f" stroke-width="1.5"/>
+<text x="277.0" y="314.0" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">BREATH 0 (p0, p1, p2)</text>
+<text x="277.0" y="334.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">p0 un-gated → p1, p2 msgs</text>
+<text x="277.0" y="352.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">Fresh TQ4 + 2×LD2 → E[2]</text>
+<line x1="370" y1="337" x2="398" y2="337" stroke="#006c5d" stroke-width="1.8"/>
+<polygon points="404.0,337.0 397.2,333.9 397.2,340.1" fill="#006c5d"/>
+<rect x="404" y="280" width="210" height="114" rx="5" fill="#e2f3ee" stroke="#006c5d" stroke-width="2.2"/>
+<text x="509" y="299" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">apply_breath_bridge_f32</text>
+<text x="509" y="317" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Rank-256 Procrustes</text>
+<text x="509" y="333" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">+ Halpern Anchor</text>
+<line x1="418" y1="341" x2="600" y2="341" stroke="#006c5d" stroke-width="0.9" opacity="0.4"/>
+<text x="509" y="357" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">B1 ← ‖B1₀‖·norm((1−β)B̂1₀+βû)</text>
+<text x="509" y="373" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" font-weight="700" text-anchor="middle">&lt;20 µs · fixed VRAM buffers</text>
+<text x="509" y="387" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" font-weight="700" text-anchor="middle">zero CUDA graph re-capture</text>
+<line x1="614" y1="337" x2="640" y2="337" stroke="#006c5d" stroke-width="1.8"/>
+<polygon points="646.0,337.0 639.2,333.9 639.2,340.1" fill="#006c5d"/>
+<rect x="646" y="292" width="174" height="90" rx="4" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="733.0" y="314.0" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">BREATH 1…k−1 (×3)</text>
+<text x="733.0" y="334.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Resets local_p = 0, 1, 2</text>
+<text x="733.0" y="352.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">Fresh TQ4 + 2×LD2 each</text>
+<line x1="820" y1="337" x2="840" y2="337" stroke="#4d7c0f" stroke-width="1.8"/>
+<polygon points="846.0,337.0 839.2,333.9 839.2,340.1" fill="#4d7c0f"/>
+<rect x="846" y="292" width="116" height="90" rx="4" fill="#e9edf3" stroke="#475569" stroke-width="1.5"/>
+<text x="904.0" y="314.0" fill="#475569" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">L18–L23 CODA</text>
+<text x="904.0" y="334.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">6 layers · 1×</text>
+<text x="904.0" y="352.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" text-anchor="middle">200,058 logits</text>
+<path d="M 97,292 L 97,266 L 509,266 L 509,280" stroke="#4b409f" stroke-width="2.0" stroke-dasharray="5 3"/>
+<polygon points="509.0,280.0 512.1,273.2 505.9,273.2" fill="#4b409f"/>
+<rect x="196" y="257" width="222" height="17" fill="#fafafd"/>
+<text x="307" y="270" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.5" font-weight="700" text-anchor="middle">Saved B1₀ anchor (Buffers::B1_0)</text>
+<path d="M 733,382 L 733,406 L 509,406 L 509,394" stroke="#4d7c0f" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="509.0,394.0 506.1,400.4 511.9,400.4" fill="#4d7c0f"/>
+<text x="621" y="419" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="middle">Repeat for k = 2, 3, 4, 5 breaths (6×…15×)</text>
+<path d="M 97,382 L 97,430 L 904,430 L 904,382" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="904.0,382.0 901.1,388.4 906.9,388.4" fill="#475569"/>
+<rect x="218" y="421" width="234" height="17" fill="#fafafd"/>
+<text x="335" y="433" fill="#475569" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" text-anchor="middle">B0 skip landmark → Coda (L18–L23)</text>
+<rect x="38" y="452" width="924" height="82" rx="4" fill="#fef3dc" stroke="#b45309" stroke-width="1.3"/>
+<text x="52" y="473" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">LOOPDELTA-TQ KV CACHE LAYOUT (128K MAX_CTX · RTX 4090)</text>
+<rect x="52" y="483" width="82" height="40" rx="3" fill="#e9edf3" stroke="#475569" stroke-width="1.2"/>
+<text x="93.0" y="500" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" font-weight="700" text-anchor="middle">L5 · TQ4</text>
+<text x="93.0" y="515" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.4" text-anchor="middle">528 B/t</text>
+<rect x="142" y="483" width="184" height="40" rx="3" fill="#edeaf8" stroke="#4b409f" stroke-width="1.2"/>
+<text x="234.0" y="500" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" font-weight="700" text-anchor="middle">Breath 0 · L11, L17</text>
+<text x="234.0" y="515" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.4" text-anchor="middle">2×TQ4 + 4×LD2</text>
+<rect x="334" y="483" width="184" height="40" rx="3" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.2"/>
+<text x="426.0" y="500" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" font-weight="700" text-anchor="middle">Breath 1 · L11, L17</text>
+<text x="426.0" y="515" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.4" text-anchor="middle">Fresh 2×TQ4 + 4×LD2</text>
+<rect x="526" y="483" width="184" height="40" rx="3" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.2"/>
+<text x="618.0" y="500" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" font-weight="700" text-anchor="middle">Breath k−1 · L11, L17</text>
+<text x="618.0" y="515" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.4" text-anchor="middle">Fresh 2×TQ4 + 4×LD2</text>
+<rect x="718" y="483" width="86" height="40" rx="3" fill="#e9edf3" stroke="#475569" stroke-width="1.2"/>
+<text x="761.0" y="500" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.0" font-weight="700" text-anchor="middle">L23 · TQ4</text>
+<text x="761.0" y="515" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.4" text-anchor="middle">528 B/t</text>
+<text x="818" y="498" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="10.4" font-weight="700">VRAM Overhead</text>
+<text x="818" y="513" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.4" font-weight="700">6×: +0.80 GiB</text>
+<text x="818" y="527" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="10.4" font-weight="700">12×: +2.36 GiB</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 620" width="840" height="620" fill="none" stroke-linejoin="round">
+<title>Inkling-2-Mini period-3 breathing cycle and Macro-Breath Procrustes re-entry geometry</title>
+<desc>Schematic hypersphere diagram showing Inkling-2-Mini&#x27;s 3-pass loop (inhale p0, refine p1, exhale p2), the 79.3 degree phase twist between E[2] and B1_0, naive runaway drift, and the rank-256 Procrustes plus Halpern spherical bridge restoring alignment.</desc>
+<rect x="0" y="0" width="840" height="620" fill="#ffffff"/>
+<text x="24" y="30" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" letter-spacing="1.0">INKLING-2-MINI · PERIOD-3 PHASE GEOMETRY ON S<tspan font-size="9.5" dy="-4">2303</tspan></text>
+<line x1="24" y1="44" x2="816" y2="44" stroke="#d5dce4" stroke-width="1.3"/>
+<circle cx="414.0" cy="320.0" r="188.0" fill="#fafaf7" stroke="#eceef4" stroke-width="1.2"/>
+<circle cx="414.0" cy="320.0" r="148.0" fill="#ffffff" stroke="#d5dce4" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="414.0" cy="320.0" r="94" fill="#fafafd" stroke="#eceef4" stroke-width="1.0"/>
+<path d="M 414.0,320.0 L 344.1,257.1 A 94,94 0 0 1 462.8,239.7 Z" fill="#fde8ee" opacity="0.65"/>
+<line x1="414.0" y1="320.0" x2="304.0" y2="221.0" stroke="#4b409f" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65"/>
+<line x1="414.0" y1="320.0" x2="490.9" y2="193.5" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65"/>
+<path d="M 353.1,265.1 A 82.0,82.0 0 0 1 456.6,249.9" stroke="#be123c" stroke-width="2.2"/>
+<rect x="358.0" y="252.0" width="112" height="36" rx="4" fill="#ffffff" fill-opacity="0.93" stroke="#be123c" stroke-width="0.9" stroke-opacity="0.4"/>
+<text x="414.0" y="269.0" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="13" font-weight="700" text-anchor="middle">θ = 79.3°</text>
+<text x="414.0" y="283.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="9.8" text-anchor="middle">cos = 0.185</text>
+<text x="414.0" y="336.0" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">L6–L17 Looped Trunk</text>
+<text x="414.0" y="354.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" text-anchor="middle">3-pass breath · H = 2,304</text>
+<text x="414.0" y="370.0" fill="#495a70" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" text-anchor="middle">128E top-8 MoE</text>
+<path d="M 304.0,221.0 A 148.0,148.0 0 0 0 283.3,389.5" stroke="#4b409f" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 283.3,389.5 A 148.0,148.0 0 0 0 520.5,422.8" stroke="#6d5ec9" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M 520.5,422.8 A 148.0,148.0 0 0 0 490.9,193.5" stroke="#b45309" stroke-width="5.2" stroke-linecap="round"/>
+<polygon points="266.1,325.2 269.5,316.8 262.1,317.1" fill="#4b409f"/>
+<polygon points="398.5,467.2 390.7,462.7 390.0,470.0" fill="#6d5ec9"/>
+<polygon points="560.6,299.4 558.1,308.1 565.3,307.0" fill="#b45309"/>
+<path d="M 499.9,192.5 C 552.9,177.5 614.9,205.5 668.9,255.5" stroke="#be123c" stroke-width="2.6" stroke-dasharray="6 4"/>
+<polygon points="668.9,255.5 665.4,247.8 660.8,252.9" fill="#be123c"/>
+<text x="816" y="273.5" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="10.2" font-weight="700" text-anchor="end">Off-manifold drift (P=4…15)</text>
+<rect x="614" y="64" width="204" height="106" rx="4" fill="#fde8ee" stroke="#be123c" stroke-width="1.4"/>
+<text x="626" y="84" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="11" font-weight="700">NAIVE LOOP (P = 4…15)</text>
+<text x="626" y="104" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.2">Continues past E[2] without</text>
+<text x="626" y="120" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12.2">resetting B1 or TQ4 anchors</text>
+<text x="626" y="142" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">Mid-breath drift: 0.53</text>
+<text x="626" y="158" fill="#be123c" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700">9× generation: 5 / 18</text>
+<path d="M 490.9,193.5 L 505.4,169.6" stroke="#006c5d" stroke-width="2.4"/>
+<path d="M 505.4,169.6 A 176.0,176.0 0 0 0 389.5,145.7" stroke="#006c5d" stroke-width="3.6"/>
+<path d="M 389.5,145.7 L 393.4,173.4" stroke="#006c5d" stroke-width="2.4"/>
+<polygon points="393.4,173.4 395.7,165.6 389.0,166.5" fill="#006c5d"/>
+<path d="M 393.4,173.4 A 148.0,148.0 0 0 0 331.2,197.3" stroke="#65a30d" stroke-width="5.0" stroke-linecap="round"/>
+<path d="M 304.0,221.0 A 148.0,148.0 0 0 1 331.2,197.3" stroke="#4b409f" stroke-width="3.0" stroke-dasharray="3 3"/>
+<rect x="246" y="58" width="332" height="46" rx="4" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.5"/>
+<text x="412" y="77" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="11.5" font-weight="700" text-anchor="middle">RANK-256 PROCRUSTES BRIDGE  Q_proc</text>
+<text x="412" y="95" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="12" text-anchor="middle">Rotates E[2] → B1 frame · cos: 0.185 → 0.762</text>
+<line x1="444" y1="104" x2="450.6" y2="143.8" stroke="#006c5d" stroke-width="1.3" stroke-dasharray="3 3"/>
+<rect x="20" y="78" width="206" height="98" rx="4" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.4"/>
+<text x="32" y="98" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.8" font-weight="700">HALPERN RE-ENTRY (β=0.30)</text>
+<text x="32" y="118" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2">B1_new = ‖B1₀‖·norm(</text>
+<text x="32" y="135" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2">  0.70·B̂1₀ + 0.30·û)</text>
+<text x="32" y="159" fill="#4d7c0f" font-family="Liberation Sans,Arial,sans-serif" font-size="11.8" font-weight="700">Anchors prompt · contracts 5×</text>
+<path d="M 226,132 Q 290,132 326.2,188.3" stroke="#4d7c0f" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="304.0" cy="221.0" r="9.5" fill="#4b409f" stroke="#ffffff" stroke-width="2.4"/>
+<text x="288.0" y="233.0" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">B1₀</text>
+<text x="288.0" y="247.0" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="end">Prompt anchor (L6p0)</text>
+<circle cx="331.2" cy="197.3" r="8.2" fill="#65a30d" stroke="#ffffff" stroke-width="2.4"/>
+<text x="317.2" y="193.3" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">B1_new</text>
+<text x="317.2" y="207.3" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="end">Breath 1 entry</text>
+<circle cx="393.4" cy="173.4" r="7.2" fill="#006c5d" stroke="#ffffff" stroke-width="2.4"/>
+<text x="403.4" y="187.4" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="start">û</text>
+<text x="403.4" y="201.4" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="start">Aligned E[2]</text>
+<circle cx="490.9" cy="193.5" r="9.5" fill="#b45309" stroke="#ffffff" stroke-width="2.4"/>
+<text x="506.9" y="169.5" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="start">E[2]</text>
+<text x="506.9" y="183.5" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="start">Exhale (L17p2)</text>
+<circle cx="283.3" cy="389.5" r="8.0" fill="#4b409f" stroke="#ffffff" stroke-width="2.4"/>
+<text x="269.3" y="399.5" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="end">E[0]</text>
+<text x="269.3" y="413.5" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="end">After p0 (TQ4 anchor)</text>
+<circle cx="520.5" cy="422.8" r="8.0" fill="#6d5ec9" stroke="#ffffff" stroke-width="2.4"/>
+<text x="534.5" y="436.8" fill="#182139" font-family="Liberation Mono,Space Mono,monospace" font-size="12.5" font-weight="700" text-anchor="start">E[1]</text>
+<text x="534.5" y="450.8" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="start">After p1 (LD2 delta)</text>
+<text x="202" y="324" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700" text-anchor="end">PHASE 0 · INHALE</text>
+<text x="202" y="339" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="end">Un-gated + fresh TQ4</text>
+<text x="414.0" y="494" fill="#594ab8" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700" text-anchor="middle">PHASE 1 · REFINE (p1 msgs + LD2)</text>
+<text x="612" y="344" fill="#b45309" font-family="Liberation Mono,Space Mono,monospace" font-size="11.2" font-weight="700" text-anchor="start">PHASE 2 · EXHALE</text>
+<text x="612" y="359" fill="#495a70" font-family="Liberation Sans,Arial,sans-serif" font-size="11.2" text-anchor="start">Final msgs → E[2]</text>
+<rect x="24" y="526" width="250" height="70" rx="4" fill="#edeaf8" stroke="#4b409f" stroke-width="1.3"/>
+<text x="36" y="550" fill="#4b409f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6" font-weight="700">ZERO-TRAINING CALIBRATION</text>
+<text x="36" y="574" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13" font-weight="700">6,793 train tokens · 10 s on 4090</text>
+<rect x="294" y="526" width="252" height="70" rx="4" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.3"/>
+<text x="306" y="550" fill="#006c5d" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6" font-weight="700">NEW 6× ZERO-COT PEAK</text>
+<text x="306" y="574" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13" font-weight="700">+5.94 pp MMLU-Hard (p = 0.0013)</text>
+<rect x="566" y="526" width="250" height="70" rx="4" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.3"/>
+<text x="578" y="550" fill="#4d7c0f" font-family="Liberation Mono,Space Mono,monospace" font-size="10.6" font-weight="700">12× GENERATIVE SWEEP</text>
+<text x="578" y="574" fill="#182139" font-family="Liberation Sans,Arial,sans-serif" font-size="13" font-weight="700">30/30 GSM8K · 9/9 32K needles</text>
+</svg>
