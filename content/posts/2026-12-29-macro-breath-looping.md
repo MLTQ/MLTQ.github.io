@@ -395,26 +395,21 @@ If a 3-pass looped trunk learned three distinct functional phases—<em>inhale</
 <li><b>Breath-specific bridges (<code>Q_proc^{(1)} ≠ Q_proc^{(2)}</code>).</b> Right now breaths 1, 2, 3, and 4 all reuse the same static <code>E[2] → B1</code> rotation. Allowing a second lightweight rank-256 matrix specialized for <code>E[5] → B1</code> could turn the gentle post-<code>6×</code> decay into a true monotonic multi-breath climb.</li>
 </ol>
 
-<h3>Reproducing via Autobrane’s live <code>/v1/loop</code> API</h3>
+<h3>Try it yourself inside Autobrane</h3>
 
-<p>Everything in this post runs live inside <code>autobrane-serve</code> with zero restarts. After fitting a rank-256 Procrustes bridge in ~10 seconds from <code>/v1/activations</code>, activating <code>6× (2×3, β = 0.30)</code> is a single JSON call:</p>
+<p>Macro-Breath looping and native GPU Procrustes calibration are built directly into Autobrane’s Inkling runner—with zero Python dependencies—accessible from <strong>Autobrane Studio</strong> (the Inkling card’s <code>LOOP PASSES</code> / <code>MACRO-BREATH</code> / <code>CALIBRATE (~10s)</code> controls), <code>autobrane-ctl</code>, <code>config.yaml</code>, or the live HTTP API:</p>
 
-<pre class="mb-code"><code>POST /v1/loop
-{
-  "model": "inkling",
-  "loop_passes": 6,
-  "breath_len": 3,
-  "breath_beta": 0.30,
-  "breath_mode": 0,          // 0 = Halpern (anchor B1_0), 1 = Mann
-  "breath_alpha_id": 0.0,    // block unrotated 2048D orthogonal complement
-  "breath_bridge": {
-    "rank": 256,
-    "mu_in_b64": "...",      // float32[2304]
-    "mu_out_b64": "...",     // float32[2304]
-    "a_b64": "...",          // float32[256, 2304] (V)
-    "b_t_b64": "..."         // float32[256, 2304] (Q_proc^T V)
-  }
-}</code></pre>
+<pre class="mb-code"><code># 1) One-command native GPU Procrustes calibration + live 6x (2x3) activation:
+autobrane-ctl loop-calibrate inkling --passes 6 --beta 0.30 --alpha-id 0.0
+
+# 2) Or call the HTTP endpoint directly (saves .npz under ~/.local/share/autobrane/breath_bridges/):
+curl -s http://127.0.0.1:8010/v1/loop/calibrate \
+  -H "Content-Type: application/json" \
+  -d '{"model":"inkling","loop_passes":6,"breath_len":3,"breath_beta":0.30,"breath_alpha_id":0.0,"rank":256}'
+
+# 3) Live hot-swap between Stock 3x, Macro-Breath 6x/9x/12x/15x, or Naive (breath_len=0) A/B:
+autobrane-ctl loop-set inkling 12 --breath 3 --beta 0.30 --alpha-id 0.0
+autobrane-ctl loop-set inkling 3  --breath 0 --beta 0.0</code></pre>
 
 <h3>Data, bridges, and companion projects</h3>
 
