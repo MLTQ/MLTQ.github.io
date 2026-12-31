@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" width="1000" height="510" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Only two of twelve looped layers hold long-context memory — and freezing them unlocks 18 passes on one GPU</title>
+<desc>Left: Inkling’s 12 looped layers contain 10 tiny local windows and only 2 full-context memory layers (L11 and L17), cutting VRAM growth by 66% when frozen. Right: Freezing each of the 16 full-context memory heads individually shows Layer 11 Head 5 dominates while freezing Heads 6 and 0 of Layer 11 slightly lowers error.</desc>
+<defs>
+  <pattern id="memDots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9.0" cy="9.0" r="1.05" fill="#dce3ec"/>
+  </pattern>
+</defs>
+<rect width="1000" height="510" fill="#ffffff"/>
+<rect width="1000" height="510" fill="url(#memDots)" opacity="0.45"/>
+<text x="26" y="32" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700">Where the memory actually went — and which heads matter</text>
+<text x="26" y="51" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5">Only 2 of the 12 looped layers store 128K full-context memory (16 key/value heads total). Their keys are 94–95% aligned across cycles.</text>
+<line x1="26" y1="62" x2="974" y2="62" stroke="#d5dce4" stroke-width="1.2"/>
+<rect x="26" y="78" width="460" height="156" rx="6" fill="#ffffff" stroke="#d5dce4" stroke-width="1.2"/>
+<text x="42" y="100" fill="#4b409f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700">A · INSIDE THE 12 LOOPED LAYERS (L6–L17)</text>
+<rect x="44" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="57" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L6</text>
+<rect x="80" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="93" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L7</text>
+<rect x="116" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="129" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L8</text>
+<rect x="152" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="165" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L9</text>
+<rect x="188" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="201" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L10</text>
+<rect x="224" y="116" width="26" height="82" rx="3" fill="#fef3dc" stroke="#b45309" stroke-width="2.0"/>
+<line x1="227" y1="126.2" x2="247" y2="126.2" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="227" y1="136.5" x2="247" y2="136.5" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="227" y1="146.8" x2="247" y2="146.8" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="227" y1="157.0" x2="247" y2="157.0" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="227" y1="167.2" x2="247" y2="167.2" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="227" y1="177.5" x2="247" y2="177.5" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="227" y1="187.8" x2="247" y2="187.8" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<text x="237" y="216" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" text-anchor="middle">L11</text>
+<rect x="260" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="273" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L12</text>
+<rect x="296" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="309" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L13</text>
+<rect x="332" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="345" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L14</text>
+<rect x="368" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="381" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L15</text>
+<rect x="404" y="166" width="26" height="32" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.1"/>
+<text x="417" y="216" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400" text-anchor="middle">L16</text>
+<rect x="440" y="116" width="26" height="82" rx="3" fill="#fef3dc" stroke="#b45309" stroke-width="2.0"/>
+<line x1="443" y1="126.2" x2="463" y2="126.2" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="443" y1="136.5" x2="463" y2="136.5" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="443" y1="146.8" x2="463" y2="146.8" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="443" y1="157.0" x2="463" y2="157.0" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="443" y1="167.2" x2="463" y2="167.2" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="443" y1="177.5" x2="463" y2="177.5" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<line x1="443" y1="187.8" x2="463" y2="187.8" stroke="#b45309" stroke-width="0.7" opacity="0.45"/>
+<text x="453" y="216" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" text-anchor="middle">L17</text>
+<text x="128" y="148" fill="#475569" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">10 local-window layers</text>
+<text x="128" y="162" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.5" text-anchor="middle">1,024-token ring (~4 MiB)</text>
+<text x="342" y="118" fill="#b45309" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Only 2 full-context layers</text>
+<text x="342" y="132" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.5" text-anchor="middle">L11 &amp; L17 · 8 KV heads each (128K)</text>
+<rect x="26" y="248" width="460" height="238" rx="6" fill="#ffffff" stroke="#d5dce4" stroke-width="1.2"/>
+<text x="42" y="270" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700">B · EXTRA GPU MEMORY ABOVE STOCK 3 PASSES (128K CTX)</text>
+<text x="104" y="301" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="end">6 passes</text>
+<rect x="114" y="286" width="89.8" height="11" rx="2" fill="#be123c" opacity="0.78"/>
+<text x="209.8" y="295.5" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+816 MiB</text>
+<rect x="114" y="299" width="30.8" height="11" rx="2" fill="#006c5d"/>
+<text x="150.8" y="308.5" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+280 MiB</text>
+<text x="104" y="335" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="end">9 passes</text>
+<rect x="114" y="320" width="178.9" height="11" rx="2" fill="#be123c" opacity="0.78"/>
+<text x="298.9" y="329.5" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+1,626 MiB</text>
+<rect x="114" y="333" width="57.9" height="11" rx="2" fill="#006c5d"/>
+<text x="177.9" y="342.5" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+526 MiB</text>
+<text x="104" y="369" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="end">12 passes</text>
+<rect x="114" y="354" width="267.7" height="11" rx="2" fill="#be123c" opacity="0.78"/>
+<text x="387.7" y="363.5" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+2,434 MiB</text>
+<rect x="114" y="367" width="85.6" height="11" rx="2" fill="#006c5d"/>
+<text x="205.6" y="376.5" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+778 MiB</text>
+<text x="104" y="403" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="end">15 passes</text>
+<rect x="114" y="388" width="286" height="11" rx="2" fill="#fde8ee" stroke="#be123c" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="257.0" y="397" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.0" font-weight="700" text-anchor="middle">OUT OF MEMORY ON 24 GB RTX 4090</text>
+<rect x="114" y="401" width="114.0" height="11" rx="2" fill="#006c5d"/>
+<text x="234.0" y="410.5" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+1,036 MiB</text>
+<text x="104" y="437" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="end">18 passes</text>
+<rect x="114" y="422" width="286" height="11" rx="2" fill="#fde8ee" stroke="#be123c" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="257.0" y="431" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.0" font-weight="700" text-anchor="middle">OUT OF MEMORY ON 24 GB RTX 4090</text>
+<rect x="114" y="435" width="143.4" height="11" rx="2" fill="#006c5d"/>
+<text x="263.4" y="444.5" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.6" font-weight="700">+1,304 MiB</text>
+<rect x="114" y="465" width="11" height="8" rx="1.5" fill="#be123c" opacity="0.8"/>
+<text x="130" y="473" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.6">Separate KV per cycle</text>
+<rect x="256" y="465" width="11" height="8" rx="1.5" fill="#006c5d"/>
+<text x="272" y="473" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.6">Frozen Cycle-1 KV (0 MiB extra full KV)</text>
+<rect x="504" y="78" width="470" height="408" rx="6" fill="#ffffff" stroke="#d5dce4" stroke-width="1.2"/>
+<text x="520" y="100" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700">C · FREEZING EACH OF THE 16 LONG-MEMORY HEADS ALONE</text>
+<text x="520" y="117" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5">Change in next-token prediction error (NLL) when freezing only that head at 6 passes</text>
+<line x1="716" y1="136" x2="716" y2="446" stroke="#182139" stroke-width="1.3"/>
+<text x="706" y="132" fill="#006c5d" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.2" font-weight="700" text-anchor="end">← Freezing helped</text>
+<text x="726" y="132" fill="#be123c" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.2" font-weight="700">Freezing hurt →</text>
+<text x="520" y="158" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="700">L11 · Head 5</text>
+<rect x="716.0" y="148" width="137.5" height="12.5" rx="2" fill="#be123c" opacity="0.95"/>
+<text x="859.5" y="158" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">+0.0057 (#1 drift)</text>
+<text x="520" y="175.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L11 · Head 4</text>
+<rect x="716.0" y="165.5" width="74.6" height="12.5" rx="2" fill="#d97706" opacity="0.78"/>
+<text x="796.6" y="175.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0031</text>
+<text x="520" y="193.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L11 · Head 2</text>
+<rect x="716.0" y="183.0" width="72.7" height="12.5" rx="2" fill="#d97706" opacity="0.78"/>
+<text x="794.7" y="193.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0030</text>
+<text x="520" y="210.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L11 · Head 7</text>
+<rect x="716.0" y="200.5" width="59.0" height="12.5" rx="2" fill="#d97706" opacity="0.78"/>
+<text x="781.0" y="210.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0025</text>
+<text x="520" y="228.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L11 · Head 1</text>
+<rect x="716.0" y="218.0" width="50.2" height="12.5" rx="2" fill="#d97706" opacity="0.78"/>
+<text x="772.2" y="228.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0021</text>
+<text x="520" y="245.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L11 · Head 3</text>
+<rect x="716.0" y="235.5" width="29.0" height="12.5" rx="2" fill="#d97706" opacity="0.78"/>
+<text x="751.0" y="245.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0012</text>
+<text x="520" y="263.0" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="700">L11 · Head 0</text>
+<rect x="705.2" y="253.0" width="10.8" height="12.5" rx="2" fill="#006c5d" opacity="0.95"/>
+<text x="699.2" y="263.0" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" text-anchor="end">-0.0004</text>
+<text x="520" y="280.5" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="700">L11 · Head 6</text>
+<rect x="671.8" y="270.5" width="44.2" height="12.5" rx="2" fill="#006c5d" opacity="0.95"/>
+<text x="665.8" y="280.5" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" text-anchor="end">-0.0018</text>
+<line x1="520" y1="289.0" x2="958" y2="289.0" stroke="#d5dce4" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="520" y="306.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 1</text>
+<rect x="716.0" y="296.0" width="61.7" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="783.7" y="306.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0026</text>
+<text x="520" y="323.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 4</text>
+<rect x="716.0" y="313.5" width="48.2" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="770.2" y="323.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0020</text>
+<text x="520" y="341.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 5</text>
+<rect x="716.0" y="331.0" width="45.1" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="767.1" y="341.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0019</text>
+<text x="520" y="358.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 3</text>
+<rect x="716.0" y="348.5" width="43.7" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="765.7" y="358.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0018</text>
+<text x="520" y="376.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 6</text>
+<rect x="716.0" y="366.0" width="37.7" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="759.7" y="376.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0016</text>
+<text x="520" y="393.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 2</text>
+<rect x="716.0" y="383.5" width="28.8" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="750.8" y="393.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0012</text>
+<text x="520" y="411.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 7</text>
+<rect x="716.0" y="401.0" width="24.2" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="746.2" y="411.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0010</text>
+<text x="520" y="428.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.0" font-weight="400">L17 · Head 0</text>
+<rect x="716.0" y="418.5" width="15.4" height="12.5" rx="2" fill="#7c72c9" opacity="0.78"/>
+<text x="737.4" y="428.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" font-weight="400">+0.0006</text>
+<text x="739.0" y="472" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" text-anchor="middle">Layer 11 is 2× more sensitive than Layer 17; freezing 8 of 16 heads still beats dense 6×.</text>
+</svg>

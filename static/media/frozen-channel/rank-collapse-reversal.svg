@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>The Reversal: Shrinking the Bridge Between Cycles Hurts With Separate Memory, Helps With Frozen Memory</title>
+<desc>Measured 520-question multiple-choice accuracy across bridge widths from 0 to 256 dimensions out of 2,304. With separate KV memory per cycle, narrow bridges fail (71.0%); with frozen Cycle-1 memory, narrow bridges (1 to 4 dimensions) beat wide bridges and exceed the stock baseline.</desc>
+<defs>
+  <pattern id="revDots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9.0" cy="9.0" r="1.05" fill="#dce3ec"/>
+  </pattern>
+</defs>
+<rect width="1000" height="540" fill="#ffffff"/>
+<rect width="1000" height="540" fill="url(#revDots)" opacity="0.55"/>
+<text x="26" y="32" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700">Why freezing memory flips the optimal channel width upside down</text>
+<text x="26" y="51" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5">Measured on 6-pass Inkling-2-Mini (520 hard multiple-choice questions: MMLU-Hard + ARC-Challenge, clean base, RTX 4090)</text>
+<line x1="26" y1="62" x2="974" y2="62" stroke="#d5dce4" stroke-width="1.2"/>
+<rect x="80" y="102" width="528" height="332" rx="4" fill="#ffffff" stroke="#d5dce4" stroke-width="1.1"/>
+<rect x="144.9" y="103" width="133.8" height="330" fill="#e2f3ee" opacity="0.65"/>
+<text x="211.8" y="120" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" text-anchor="middle">1–4 DIMS PEAK</text>
+<line x1="80" y1="434.0" x2="608" y2="434.0" stroke="#d5dce4" stroke-width="0.8" opacity="0.7"/>
+<text x="70" y="438.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" text-anchor="end">70%</text>
+<line x1="80" y1="378.7" x2="608" y2="378.7" stroke="#d5dce4" stroke-width="0.8" opacity="0.7"/>
+<text x="70" y="382.7" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" text-anchor="end">71%</text>
+<line x1="80" y1="323.3" x2="608" y2="323.3" stroke="#d5dce4" stroke-width="0.8" opacity="0.7"/>
+<text x="70" y="327.3" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" text-anchor="end">72%</text>
+<line x1="80" y1="268.0" x2="608" y2="268.0" stroke="#d5dce4" stroke-width="0.8" opacity="0.7"/>
+<text x="70" y="272.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" text-anchor="end">73%</text>
+<line x1="80" y1="212.7" x2="608" y2="212.7" stroke="#d5dce4" stroke-width="0.8" opacity="0.7"/>
+<text x="70" y="216.7" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" text-anchor="end">74%</text>
+<line x1="80" y1="157.3" x2="608" y2="157.3" stroke="#d5dce4" stroke-width="0.8" opacity="0.7"/>
+<text x="70" y="161.3" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" text-anchor="end">75%</text>
+<line x1="80" y1="102.0" x2="608" y2="102.0" stroke="#d5dce4" stroke-width="0.8" opacity="0.7"/>
+<text x="70" y="106.0" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" text-anchor="end">76%</text>
+<line x1="80" y1="210.5" x2="608" y2="210.5" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="600" y="200.5" fill="#475569" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">Stock 3-pass baseline (74.0%)</text>
+<line x1="106.0" y1="434" x2="106.0" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="106.0" y="454" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" text-anchor="middle">0*</text>
+<line x1="158.9" y1="434" x2="158.9" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="158.9" y="454" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" text-anchor="middle">1</text>
+<line x1="211.8" y1="434" x2="211.8" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="211.8" y="454" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" text-anchor="middle">2</text>
+<line x1="264.7" y1="434" x2="264.7" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="264.7" y="454" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" text-anchor="middle">4</text>
+<line x1="317.6" y1="434" x2="317.6" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="317.6" y="454" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" text-anchor="middle">8</text>
+<line x1="370.4" y1="434" x2="370.4" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="370.4" y="454" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" text-anchor="middle">16</text>
+<line x1="423.3" y1="434" x2="423.3" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="423.3" y="454" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" text-anchor="middle">32</text>
+<line x1="476.2" y1="434" x2="476.2" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="476.2" y="454" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" text-anchor="middle">64</text>
+<line x1="529.1" y1="434" x2="529.1" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="529.1" y="454" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" text-anchor="middle">128</text>
+<line x1="582.0" y1="434" x2="582.0" y2="439" stroke="#495a70" stroke-width="1"/>
+<text x="582.0" y="454" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" text-anchor="middle">256</text>
+<text x="344.0" y="476" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Dimensions passed from Cycle 1 to Cycle 2  (out of 2,304 total)</text>
+<text x="344.0" y="493" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" text-anchor="middle">*0 = constant re-centering control (zero token-specific numbers carried from Cycle 1’s output)</text>
+<text x="26" y="268.0" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(-90 26 268.0)">520-question accuracy (higher is better)</text>
+<path d="M 106.0,348.8 L 264.7,338.3 L 317.6,380.9 L 423.3,327.8 L 582.0,221.0" stroke="#be123c" stroke-width="2.6" stroke-dasharray="6 4"/>
+<circle cx="106.0" cy="348.8" r="5" fill="#ffffff" stroke="#be123c" stroke-width="2.4"/>
+<circle cx="264.7" cy="338.3" r="5" fill="#ffffff" stroke="#be123c" stroke-width="2.4"/>
+<circle cx="317.6" cy="380.9" r="5" fill="#ffffff" stroke="#be123c" stroke-width="2.4"/>
+<circle cx="423.3" cy="327.8" r="5" fill="#ffffff" stroke="#be123c" stroke-width="2.4"/>
+<circle cx="582.0" cy="221.0" r="5" fill="#ffffff" stroke="#be123c" stroke-width="2.4"/>
+<text x="317.6" y="401.9" fill="#be123c" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Separate KV: crashes at small bridges (71.0%)</text>
+<text x="584.0" y="266.0" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" text-anchor="end">Sep 73.9%</text>
+<path d="M 106.0,157.3 L 158.9,146.8 L 211.8,178.4 L 264.7,199.9 L 317.6,178.4 L 370.4,199.9 L 423.3,242.5 L 476.2,263.6 L 529.1,242.5 L 582.0,232.0" stroke="#006c5d" stroke-width="3.0"/>
+<circle cx="106.0" cy="157.3" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="158.9" cy="146.8" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="211.8" cy="178.4" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="264.7" cy="199.9" r="6.5" fill="#4d7c0f" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="317.6" cy="178.4" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="370.4" cy="199.9" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="423.3" cy="242.5" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="476.2" cy="263.6" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="529.1" cy="242.5" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="582.0" cy="232.0" r="4.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<text x="158.9" y="135.8" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">75.2% (r=1)</text>
+<path d="M 261.7,206.9 L 248.7,264" stroke="#4d7c0f" stroke-width="1.6"/>
+<rect x="108" y="264" width="234" height="50" rx="4" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="120" y="283" fill="#4d7c0f" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700">r = 4 (0.17% of dims): Sweet spot</text>
+<text x="120" y="300" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11">Best NLL (1.197) + 100% GSM8K &amp; JSON</text>
+<line x1="476.2" y1="257.6" x2="476.2" y2="172.3" stroke="#006c5d" stroke-width="1.3" stroke-dasharray="3 2"/>
+<text x="476.2" y="164.0" fill="#006c5d" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Wider bridge adds drift (73.1%)</text>
+<rect x="636" y="102" width="338" height="152" rx="6" fill="#fde8ee" stroke="#be123c" stroke-width="1.5"/>
+<text x="652" y="126" fill="#be123c" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700">REGIME A · SEPARATE KV PER CYCLE</text>
+<text x="652" y="148" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="14" font-weight="700">Cycle 2 rewrites its own notes</text>
+<text x="652" y="170" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12">Because Cycle 2 builds a brand-new KV cache,</text>
+<text x="652" y="187" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12">any approximation in the bridge corrupts the</text>
+<text x="652" y="204" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12">keys and values that future tokens attend to.</text>
+<text x="652" y="232" fill="#be123c" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700">→ Forces a wide 256D bridge + 792 MiB extra KV</text>
+<rect x="636" y="274" width="338" height="160" rx="6" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.8"/>
+<text x="652" y="298" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700">REGIME B · FROZEN CYCLE-1 KV</text>
+<text x="652" y="320" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="14" font-weight="700">Memory stays clean; bridge just steers</text>
+<text x="652" y="342" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12">Cycle 1’s KV cache is locked read-only, so</text>
+<text x="652" y="359" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12">long-range context can never drift. Now the</text>
+<text x="652" y="376" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12">bridge doesn’t have to reconstruct the prompt—</text>
+<text x="652" y="393" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12">just 4 rotated numbers steer a sharper second read.</text>
+<text x="652" y="418" fill="#006c5d" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700">→ 0 MiB extra full KV · +244 MiB total · Low-rank update</text>
+</svg>

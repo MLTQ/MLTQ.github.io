@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Half of all tokens are already done after Cycle 1 — a cascading token funnel beats uniform looping at half the compute</title>
+<desc>Left: Breakdown of 3,472 tokens by their true best stopping cycle (30.6% at 3 passes, 32.9% at 6, 17.2% at 9, 19.3% at 12) and domain curves showing factual recall peaking at 6 while arithmetic reaches its lowest loss to 12. Right: A 4-tier cascading funnel routing only uncertain tokens deeper beats uniform 6, 9, and 12 passes at 5.61 average passes.</desc>
+<defs>
+  <pattern id="funDots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9.0" cy="9.0" r="1.05" fill="#dce3ec"/>
+  </pattern>
+</defs>
+<rect width="1000" height="550" fill="#ffffff"/>
+<rect width="1000" height="550" fill="url(#funDots)" opacity="0.45"/>
+<text x="26" y="32" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700">Where extra passes help and where they hurt</text>
+<text x="26" y="51" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5">Measured token-by-token across 3,472 tokens in 6 domains (prose, facts, code, logic, arithmetic, long-range variable binding)</text>
+<line x1="26" y1="62" x2="974" y2="62" stroke="#d5dce4" stroke-width="1.2"/>
+<rect x="26" y="78" width="456" height="446" rx="6" fill="#ffffff" stroke="#d5dce4" stroke-width="1.2"/>
+<text x="42" y="100" fill="#4b409f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700">A · WHICH DEPTH EACH TOKEN ACTUALLY WANTS (3,472 TOKENS)</text>
+<rect x="42.0" y="114" width="128.0" height="46" rx="3" fill="#eef2f6" stroke="#475569" stroke-width="1.6"/>
+<text x="106.0" y="134" fill="#475569" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="middle">30.6%</text>
+<text x="106.0" y="150" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.2" text-anchor="middle">3 passes</text>
+<rect x="172.0" y="114" width="137.5" height="46" rx="3" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.6"/>
+<text x="240.7" y="134" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="middle">32.9%</text>
+<text x="240.7" y="150" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.2" text-anchor="middle">6 passes</text>
+<rect x="311.4" y="114" width="70.9" height="46" rx="3" fill="#edeaf8" stroke="#4b409f" stroke-width="1.6"/>
+<text x="346.9" y="134" fill="#4b409f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="middle">17.2%</text>
+<text x="346.9" y="150" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.2" text-anchor="middle">9 passes</text>
+<rect x="384.3" y="114" width="79.7" height="46" rx="3" fill="#fef3dc" stroke="#b45309" stroke-width="1.6"/>
+<text x="424.1" y="134" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="12" font-weight="700" text-anchor="middle">19.3%</text>
+<text x="424.1" y="150" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.2" text-anchor="middle">12 passes</text>
+<rect x="42" y="174" width="424" height="58" rx="4" fill="#fef3dc" stroke="#b45309" stroke-width="1.2"/>
+<text x="254" y="196" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Running Cycle 2 on every token: 50.5% improve, 49.5% get worse.</text>
+<text x="254" y="216" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.4" text-anchor="middle">Stopping each token at its best cycle gives a <tspan fill="#b45309" font-weight="700">7.4× bigger gain</tspan> than uniform 6×.</text>
+<text x="42" y="256" fill="#4b409f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.8" font-weight="700">DIFFERENT TASKS HAVE DIFFERENT OPTIMAL LOOP COUNTS</text>
+<rect x="42" y="270" width="206" height="104" rx="4" fill="#fafbfd" stroke="#d5dce4" stroke-width="1"/>
+<text x="52" y="288" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700">Factual recall</text>
+<text x="52" y="302" fill="#be123c" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4" font-weight="700">Peaks at 6×, then overcooks</text>
+<path d="M 66.0,322.6 L 118.0,347.7 L 170.0,322.3 L 222.0,327.3" stroke="#be123c" stroke-width="2.3"/>
+<circle cx="66.0" cy="322.6" r="3.2" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<text x="66.0" y="368" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">3×</text>
+<circle cx="118.0" cy="347.7" r="4.6" fill="#be123c" stroke="#be123c" stroke-width="2"/>
+<text x="118.0" y="368" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" text-anchor="middle">6×</text>
+<circle cx="170.0" cy="322.3" r="3.2" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<text x="170.0" y="368" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">9×</text>
+<circle cx="222.0" cy="327.3" r="3.2" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<text x="222.0" y="368" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">12×</text>
+<rect x="260" y="270" width="206" height="104" rx="4" fill="#fafbfd" stroke="#d5dce4" stroke-width="1"/>
+<text x="270" y="288" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700">Formal logic</text>
+<text x="270" y="302" fill="#4b409f" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4" font-weight="700">Peaks at 6×</text>
+<path d="M 284.0,322.3 L 336.0,347.7 L 388.0,329.7 L 440.0,335.2" stroke="#4b409f" stroke-width="2.3"/>
+<circle cx="284.0" cy="322.3" r="3.2" fill="#ffffff" stroke="#4b409f" stroke-width="2"/>
+<text x="284.0" y="368" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">3×</text>
+<circle cx="336.0" cy="347.7" r="4.6" fill="#4b409f" stroke="#4b409f" stroke-width="2"/>
+<text x="336.0" y="368" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" text-anchor="middle">6×</text>
+<circle cx="388.0" cy="329.7" r="3.2" fill="#ffffff" stroke="#4b409f" stroke-width="2"/>
+<text x="388.0" y="368" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">9×</text>
+<circle cx="440.0" cy="335.2" r="3.2" fill="#ffffff" stroke="#4b409f" stroke-width="2"/>
+<text x="440.0" y="368" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">12×</text>
+<rect x="42" y="386" width="206" height="104" rx="4" fill="#fafbfd" stroke="#d5dce4" stroke-width="1"/>
+<text x="52" y="404" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700">Arithmetic</text>
+<text x="52" y="418" fill="#006c5d" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4" font-weight="700">Lowest loss at 12×</text>
+<path d="M 66.0,444.2 L 118.0,438.3 L 170.0,455.0 L 222.0,463.7" stroke="#006c5d" stroke-width="2.3"/>
+<circle cx="66.0" cy="444.2" r="3.2" fill="#ffffff" stroke="#006c5d" stroke-width="2"/>
+<text x="66.0" y="484" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">3×</text>
+<circle cx="118.0" cy="438.3" r="3.2" fill="#ffffff" stroke="#006c5d" stroke-width="2"/>
+<text x="118.0" y="484" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">6×</text>
+<circle cx="170.0" cy="455.0" r="3.2" fill="#ffffff" stroke="#006c5d" stroke-width="2"/>
+<text x="170.0" y="484" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">9×</text>
+<circle cx="222.0" cy="463.7" r="4.6" fill="#006c5d" stroke="#006c5d" stroke-width="2"/>
+<text x="222.0" y="484" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" text-anchor="middle">12×</text>
+<rect x="260" y="386" width="206" height="104" rx="4" fill="#fafbfd" stroke="#d5dce4" stroke-width="1"/>
+<text x="270" y="404" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700">Open prose</text>
+<text x="270" y="418" fill="#4d7c0f" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4" font-weight="700">Lowest loss at 12×</text>
+<path d="M 284.0,438.3 L 336.0,455.6 L 388.0,462.4 L 440.0,463.7" stroke="#4d7c0f" stroke-width="2.3"/>
+<circle cx="284.0" cy="438.3" r="3.2" fill="#ffffff" stroke="#4d7c0f" stroke-width="2"/>
+<text x="284.0" y="484" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">3×</text>
+<circle cx="336.0" cy="455.6" r="3.2" fill="#ffffff" stroke="#4d7c0f" stroke-width="2"/>
+<text x="336.0" y="484" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">6×</text>
+<circle cx="388.0" cy="462.4" r="3.2" fill="#ffffff" stroke="#4d7c0f" stroke-width="2"/>
+<text x="388.0" y="484" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="400" text-anchor="middle">9×</text>
+<circle cx="440.0" cy="463.7" r="4.6" fill="#4d7c0f" stroke="#4d7c0f" stroke-width="2"/>
+<text x="440.0" y="484" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" text-anchor="middle">12×</text>
+<text x="254" y="512" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.8" text-anchor="middle">Across 109 frequent learned concepts (SAE): 26 peak at 3× · 45 at 6× · 12 at 9× · 26 at 12×</text>
+<rect x="500" y="78" width="474" height="446" rx="6" fill="#ffffff" stroke="#d5dce4" stroke-width="1.2"/>
+<text x="516" y="100" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11" font-weight="700">B · THE CASCADING TOKEN FUNNEL (ZERO EXTRA TRAINING)</text>
+<path d="M 603.0,114.0 L 789.0,114.0 L 742.5,144.0 L 649.5,144.0 Z" fill="#edeaf8" stroke="#4b409f" stroke-width="1.7"/>
+<text x="696.0" y="133" fill="#4b409f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" text-anchor="middle">100%</text>
+<text x="516" y="133" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700">Cycle 1 (3×)</text>
+<line x1="794.0" y1="129" x2="818" y2="129" stroke="#4b409f" stroke-width="1.4" stroke-dasharray="3 2"/>
+<polygon points="822.0,129.0 816.0,126.1 816.0,131.9" fill="#4b409f"/>
+<text x="829" y="133" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.6">Confident 50% exit early</text>
+<path d="M 649.5,152.0 L 742.5,152.0 L 719.2,182.0 L 672.8,182.0 Z" fill="#e2f3ee" stroke="#006c5d" stroke-width="1.7"/>
+<text x="696.0" y="171" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" text-anchor="middle">50%</text>
+<text x="516" y="171" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700">Cycle 2 (6×)</text>
+<line x1="747.5" y1="167" x2="818" y2="167" stroke="#006c5d" stroke-width="1.4" stroke-dasharray="3 2"/>
+<polygon points="822.0,167.0 816.0,164.1 816.0,169.9" fill="#006c5d"/>
+<text x="829" y="171" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.6">Next 25% exit</text>
+<path d="M 672.8,190.0 L 719.2,190.0 L 707.2,220.0 L 684.8,220.0 Z" fill="#edf7df" stroke="#4d7c0f" stroke-width="1.7"/>
+<text x="696.0" y="209" fill="#4d7c0f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" text-anchor="middle">25%</text>
+<text x="516" y="209" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700">Cycle 3 (9×)</text>
+<line x1="724.2" y1="205" x2="818" y2="205" stroke="#4d7c0f" stroke-width="1.4" stroke-dasharray="3 2"/>
+<polygon points="822.0,205.0 816.0,202.1 816.0,207.9" fill="#4d7c0f"/>
+<text x="829" y="209" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.6">Next 13% exit</text>
+<path d="M 684.8,228.0 L 707.2,228.0 L 704.0,258.0 L 688.0,258.0 Z" fill="#fef3dc" stroke="#b45309" stroke-width="1.7"/>
+<text x="696.0" y="247" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" text-anchor="middle">12%</text>
+<text x="516" y="247" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700">Cycle 4 (12×)</text>
+<line x1="712.2" y1="243" x2="818" y2="243" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3 2"/>
+<polygon points="822.0,243.0 816.0,240.1 816.0,245.9" fill="#b45309"/>
+<text x="829" y="247" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.6">Hardest 12% finish</text>
+<rect x="562" y="304" width="390" height="162" rx="4" fill="#fafbfd" stroke="#d5dce4" stroke-width="1"/>
+<text x="757.0" y="294" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Measured compute vs. prediction error (lower is better)</text>
+<line x1="562" y1="450.6" x2="952" y2="450.6" stroke="#d5dce4" stroke-width="0.7"/>
+<text x="556" y="454.1" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="end">1.005</text>
+<line x1="562" y1="412.0" x2="952" y2="412.0" stroke="#d5dce4" stroke-width="0.7"/>
+<text x="556" y="415.5" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="end">1.010</text>
+<line x1="562" y1="373.4" x2="952" y2="373.4" stroke="#d5dce4" stroke-width="0.7"/>
+<text x="556" y="376.9" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="end">1.015</text>
+<line x1="562" y1="334.9" x2="952" y2="334.9" stroke="#d5dce4" stroke-width="0.7"/>
+<text x="556" y="338.4" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="end">1.020</text>
+<text x="578.0" y="481" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="middle">3×</text>
+<text x="691.1" y="481" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="middle">6×</text>
+<text x="804.1" y="481" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="middle">9×</text>
+<text x="917.2" y="481" fill="#495a70" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="9.5" text-anchor="middle">12×</text>
+<text x="757.0" y="498" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Average passes spent per token</text>
+<path d="M 578.0,319.9 L 691.1,423.5 L 804.1,405.4 L 917.2,422.6" stroke="#475569" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="578.0" cy="319.9" r="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<circle cx="691.1" cy="423.5" r="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<circle cx="804.1" cy="405.4" r="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<circle cx="917.2" cy="422.6" r="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<line x1="691.1" y1="418.5" x2="713.7" y2="381.3" stroke="#475569" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="717.4" y="380.3" fill="#475569" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.0" font-weight="700">Uniform 6× (1.0085)</text>
+<text x="921.2" y="404.6" fill="#475569" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.0" font-weight="700" text-anchor="end">Uniform 12× (1.0086)</text>
+<path d="M 578.0,319.9 L 634.5,431.6 L 662.8,439.7 L 676.4,443.2" stroke="#006c5d" stroke-width="2.6"/>
+<circle cx="676.4" cy="443.2" r="5.8" fill="#006c5d" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="676.4" cy="427.9" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="682.4" y1="427.9" x2="728.7" y2="433.1" stroke="#b45309" stroke-width="1.2"/>
+<text x="732.5" y="436.1" fill="#b45309" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.2" font-weight="700">Feature clarity (5.61×): 1.0079</text>
+<line x1="682.4" y1="443.2" x2="728.7" y2="453.7" stroke="#006c5d" stroke-width="1.2"/>
+<text x="732.5" y="456.7" fill="#006c5d" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4" font-weight="700">Confidence gap (5.61×): 1.0060</text>
+<text x="737.0" y="512" fill="#006c5d" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Beats uniform 6×, 9×, and 12× simultaneously at less than half the compute of 12×.</text>
+</svg>

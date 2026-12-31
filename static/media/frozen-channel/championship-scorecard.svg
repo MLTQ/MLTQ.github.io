@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 512" width="1000" height="512" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Full RTX 4090 Benchmark Scorecard: Frozen Cycle-1 Memory, 4-Number Bridge, and Live GPU Funnel</title>
+<desc>Visual comparison across extra GPU memory, decode speed, GSM8K math (30q), MBPP Python (30q), and 8K/24K multi-hop JSON tool calls (8 tasks), showing Frozen 6x/9x r=4 and Live Funnel 9x r=4 beating both Stock 3x and Old Dense 6x.</desc>
+<defs>
+  <pattern id="scDots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9.0" cy="9.0" r="1.05" fill="#dce3ec"/>
+  </pattern>
+</defs>
+<rect width="1000" height="512" fill="#ffffff"/>
+<rect width="1000" height="512" fill="url(#scDots)" opacity="0.4"/>
+<text x="26" y="32" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700">Full RTX 4090 scorecard: live funnel speed, smaller memory, higher scores</text>
+<text x="26" y="51" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5">Clean base Inkling-2-Mini (128K context, greedy decoding) · All configs also scored 100% on 16K and 48K exact-fact needle tests</text>
+<line x1="26" y1="62" x2="974" y2="62" stroke="#d5dce4" stroke-width="1.2"/>
+<rect x="26" y="130" width="948" height="50" rx="5" fill="#ffffff" stroke="#d5dce4" stroke-width="0.9"/>
+<circle cx="42" cy="154" r="5.5" fill="#475569"/>
+<text x="55" y="151" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.8" font-weight="700">Stock 3×</text>
+<text x="55" y="168" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4">Baseline · 62.5% MMLU</text>
+<rect x="26" y="186" width="948" height="50" rx="5" fill="#ffffff" stroke="#d5dce4" stroke-width="0.9"/>
+<circle cx="42" cy="210" r="5.5" fill="#be123c"/>
+<text x="55" y="207" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.8" font-weight="700">Old Dense 6×</text>
+<text x="55" y="224" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4">Sep KV · r=256 · 62.5% MMLU</text>
+<rect x="26" y="242" width="948" height="50" rx="5" fill="#e2f3ee" opacity="0.58" stroke="#006c5d" stroke-width="1.3"/>
+<circle cx="42" cy="266" r="5.5" fill="#006c5d"/>
+<text x="55" y="263" fill="#006c5d" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.8" font-weight="700">Frozen 6× · r=4</text>
+<text x="55" y="280" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4">Shared KV · 63.8% MMLU</text>
+<rect x="26" y="298" width="948" height="50" rx="5" fill="#edf7df" opacity="0.58" stroke="#4d7c0f" stroke-width="1.3"/>
+<circle cx="42" cy="322" r="5.5" fill="#4d7c0f"/>
+<text x="55" y="319" fill="#4d7c0f" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.8" font-weight="700">Frozen 9× · r=4</text>
+<text x="55" y="336" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4">Shared KV · 64.4% MMLU</text>
+<rect x="26" y="354" width="948" height="50" rx="5" fill="#fef3dc" opacity="0.58" stroke="#b45309" stroke-width="1.3"/>
+<circle cx="42" cy="378" r="5.5" fill="#b45309"/>
+<text x="55" y="375" fill="#b45309" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.8" font-weight="700">Live Funnel 9× · r=4</text>
+<text x="55" y="392" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4">CUDA funnel τ=3.5 · 5.1× avg</text>
+<rect x="26" y="410" width="948" height="50" rx="5" fill="#ffffff" stroke="#d5dce4" stroke-width="0.9"/>
+<circle cx="42" cy="434" r="5.5" fill="#4b409f"/>
+<text x="55" y="431" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.8" font-weight="700">Frozen 12× · r=256</text>
+<text x="55" y="448" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.4">Shared KV · 63.8% MMLU</text>
+<text x="293.0" y="96" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Extra GPU VRAM</text>
+<text x="293.0" y="112" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.5" text-anchor="middle">lower is better</text>
+<line x1="224" y1="120" x2="360" y2="120" stroke="#d5dce4" stroke-width="1"/>
+<rect x="228" y="158" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="228" y="158" width="5.0" height="10" rx="5" fill="#475569" opacity="0.75"/>
+<text x="230" y="151" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">+0 MiB</text>
+<rect x="228" y="214" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="228" y="214" width="110.9" height="10" rx="5" fill="#be123c" opacity="0.75"/>
+<text x="230" y="207" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">+792 MiB</text>
+<rect x="228" y="270" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="228" y="270" width="34.2" height="10" rx="5" fill="#006c5d" opacity="0.95"/>
+<text x="230" y="263" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">+244 MiB</text>
+<rect x="228" y="326" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="228" y="326" width="71.8" height="10" rx="5" fill="#4d7c0f" opacity="0.95"/>
+<text x="230" y="319" fill="#4d7c0f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">+513 MiB</text>
+<rect x="228" y="382" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="228" y="382" width="76.3" height="10" rx="5" fill="#b45309" opacity="0.95"/>
+<text x="230" y="375" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">+545 MiB</text>
+<rect x="228" y="438" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="228" y="438" width="103.9" height="10" rx="5" fill="#4b409f" opacity="0.75"/>
+<text x="230" y="431" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">+742 MiB</text>
+<text x="443.0" y="96" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Live Decode Speed</text>
+<text x="443.0" y="112" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.5" text-anchor="middle">tok/s on RTX 4090</text>
+<line x1="374" y1="120" x2="510" y2="120" stroke="#d5dce4" stroke-width="1"/>
+<rect x="378" y="158" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="378" y="158" width="118.0" height="10" rx="5" fill="#475569" opacity="0.75"/>
+<text x="380" y="151" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">135.8 t/s</text>
+<rect x="378" y="214" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="378" y="214" width="66.0" height="10" rx="5" fill="#be123c" opacity="0.75"/>
+<text x="380" y="207" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">76.0 t/s</text>
+<rect x="378" y="270" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="378" y="270" width="69.5" height="10" rx="5" fill="#006c5d" opacity="0.95"/>
+<text x="380" y="263" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">80.0 t/s</text>
+<rect x="378" y="326" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="378" y="326" width="49.6" height="10" rx="5" fill="#4d7c0f" opacity="0.95"/>
+<text x="380" y="319" fill="#4d7c0f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">57.1 t/s</text>
+<rect x="378" y="382" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="378" y="382" width="74.3" height="10" rx="5" fill="#b45309" opacity="0.95"/>
+<text x="380" y="375" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">85.5 t/s</text>
+<rect x="378" y="438" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="378" y="438" width="38.2" height="10" rx="5" fill="#4b409f" opacity="0.75"/>
+<text x="380" y="431" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">44.0 t/s</text>
+<text x="593.0" y="96" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">GSM8K Math (30q)</text>
+<text x="593.0" y="112" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.5" text-anchor="middle">exact answer</text>
+<line x1="524" y1="120" x2="660" y2="120" stroke="#d5dce4" stroke-width="1"/>
+<rect x="528" y="158" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="528" y="158" width="68.5" height="10" rx="5" fill="#475569" opacity="0.75"/>
+<text x="530" y="151" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">29/30</text>
+<rect x="528" y="214" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="528" y="214" width="94.5" height="10" rx="5" fill="#be123c" opacity="0.75"/>
+<text x="530" y="207" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">30/30</text>
+<rect x="528" y="270" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="528" y="270" width="94.5" height="10" rx="5" fill="#006c5d" opacity="0.95"/>
+<text x="530" y="263" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">30/30</text>
+<rect x="528" y="326" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="528" y="326" width="94.5" height="10" rx="5" fill="#4d7c0f" opacity="0.95"/>
+<text x="530" y="319" fill="#4d7c0f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">30/30</text>
+<rect x="528" y="382" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="528" y="382" width="68.5" height="10" rx="5" fill="#b45309" opacity="0.95"/>
+<text x="530" y="375" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">29/30</text>
+<rect x="528" y="438" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="528" y="438" width="94.5" height="10" rx="5" fill="#4b409f" opacity="0.75"/>
+<text x="530" y="431" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">30/30</text>
+<text x="743.0" y="96" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">MBPP Code (30q)</text>
+<text x="743.0" y="112" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.5" text-anchor="middle">unit-tested Python</text>
+<line x1="674" y1="120" x2="810" y2="120" stroke="#d5dce4" stroke-width="1"/>
+<rect x="678" y="158" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="678" y="158" width="63.0" height="10" rx="5" fill="#475569" opacity="0.75"/>
+<text x="680" y="151" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">18/30</text>
+<rect x="678" y="214" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="678" y="214" width="42.2" height="10" rx="5" fill="#be123c" opacity="0.75"/>
+<text x="680" y="207" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">17/30</text>
+<rect x="678" y="270" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="678" y="270" width="83.8" height="10" rx="5" fill="#006c5d" opacity="0.95"/>
+<text x="680" y="263" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">19/30</text>
+<rect x="678" y="326" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="678" y="326" width="83.8" height="10" rx="5" fill="#4d7c0f" opacity="0.95"/>
+<text x="680" y="319" fill="#4d7c0f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">19/30</text>
+<rect x="678" y="382" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="678" y="382" width="105.2" height="10" rx="5" fill="#b45309" opacity="0.95"/>
+<text x="680" y="375" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">20/30</text>
+<rect x="678" y="438" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="678" y="438" width="83.8" height="10" rx="5" fill="#4b409f" opacity="0.75"/>
+<text x="680" y="431" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">19/30</text>
+<text x="893.0" y="96" fill="#182139" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">8K + 24K JSON (8)</text>
+<text x="893.0" y="112" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="10.5" text-anchor="middle">strict JSON tools</text>
+<line x1="824" y1="120" x2="960" y2="120" stroke="#d5dce4" stroke-width="1"/>
+<rect x="828" y="158" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="828" y="158" width="105.0" height="10" rx="5" fill="#475569" opacity="0.75"/>
+<text x="830" y="151" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">8/8</text>
+<rect x="828" y="214" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="828" y="214" width="52.5" height="10" rx="5" fill="#be123c" opacity="0.75"/>
+<text x="830" y="207" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">7/8</text>
+<rect x="828" y="270" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="828" y="270" width="105.0" height="10" rx="5" fill="#006c5d" opacity="0.95"/>
+<text x="830" y="263" fill="#006c5d" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">8/8</text>
+<rect x="828" y="326" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="828" y="326" width="105.0" height="10" rx="5" fill="#4d7c0f" opacity="0.95"/>
+<text x="830" y="319" fill="#4d7c0f" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">8/8</text>
+<rect x="828" y="382" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="828" y="382" width="105.0" height="10" rx="5" fill="#b45309" opacity="0.95"/>
+<text x="830" y="375" fill="#b45309" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">8/8</text>
+<rect x="828" y="438" width="126" height="10" rx="5" fill="#e9eef4"/>
+<rect x="828" y="438" width="105.0" height="10" rx="5" fill="#4b409f" opacity="0.75"/>
+<text x="830" y="431" fill="#182139" font-family="Liberation Mono, Space Mono, ui-monospace, monospace" font-size="11.5" font-weight="700">8/8</text>
+<text x="500" y="490" fill="#495a70" font-family="Liberation Sans, Inter, system-ui, Arial, sans-serif" font-size="11.2" text-anchor="middle">Live Funnel 9× runs faster than uniform 6× (85.5 vs. 80.0 t/s), hits 20/30 Python (best overall) &amp; 8/8 JSON tasks, with 82.8% of JSON tokens exiting at 3×.</text>
+</svg>
