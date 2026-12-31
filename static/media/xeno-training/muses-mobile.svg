@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="660" viewBox="0 0 420 660" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>KD1 · Source composition by Muse</title>
+<text x="10" y="29" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="600">What each Muse studied</text>
+<circle cx="18.00" cy="58.00" r="7" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="32" y="63" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Math</text>
+<circle cx="149.00" cy="58.00" r="7" fill="#3175af" stroke="white" stroke-width="2"/>
+<text x="163" y="63" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Code</text>
+<circle cx="280.00" cy="58.00" r="7" fill="#007365" stroke="white" stroke-width="2"/>
+<text x="294" y="63" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Textbook</text>
+<circle cx="18.00" cy="85.00" r="7" fill="#57a695" stroke="white" stroke-width="2"/>
+<text x="32" y="90" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Web</text>
+<circle cx="149.00" cy="85.00" r="7" fill="#bf6926" stroke="white" stroke-width="2"/>
+<text x="163" y="90" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Wiki</text>
+<circle cx="280.00" cy="85.00" r="7" fill="#933969" stroke="white" stroke-width="2"/>
+<text x="294" y="90" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Books</text>
+<text x="10" y="135" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Urania</text>
+<text x="410" y="135" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Math  82.6%</text>
+<rect x="10" y="145" width="330.26666666666665" height="15" fill="#5144ac"/>
+<rect x="340.26666666666665" y="145" width="47.733333333333334" height="15" fill="#3175af"/>
+<rect x="388.0" y="145" width="2.311111111111111" height="15" fill="#007365"/>
+<rect x="390.31111111111113" y="145" width="11.066666666666666" height="15" fill="#57a695"/>
+<rect x="401.3777777777778" y="145" width="8.177777777777777" height="15" fill="#bf6926"/>
+<rect x="409.55555555555554" y="145" width="0.4444444444444444" height="15" fill="#933969"/>
+<text x="10" y="193" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Polyhymnia</text>
+<text x="410" y="193" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Math  66.6%</text>
+<rect x="10" y="203" width="266.4888888888889" height="15" fill="#5144ac"/>
+<rect x="276.4888888888889" y="203" width="0.17777777777777778" height="15" fill="#3175af"/>
+<rect x="276.6666666666667" y="203" width="100.35555555555555" height="15" fill="#007365"/>
+<rect x="377.02222222222224" y="203" width="30.133333333333333" height="15" fill="#57a695"/>
+<rect x="407.15555555555557" y="203" width="1.1555555555555554" height="15" fill="#bf6926"/>
+<rect x="408.31111111111113" y="203" width="1.6888888888888889" height="15" fill="#933969"/>
+<text x="10" y="251" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Terpsichore</text>
+<text x="410" y="251" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Code  70.9%</text>
+<rect x="10" y="261" width="22.755555555555556" height="15" fill="#5144ac"/>
+<rect x="32.75555555555556" y="261" width="283.55555555555554" height="15" fill="#3175af"/>
+<rect x="316.31111111111113" y="261" width="26.844444444444445" height="15" fill="#007365"/>
+<rect x="343.15555555555557" y="261" width="49.86666666666667" height="15" fill="#57a695"/>
+<rect x="393.02222222222224" y="261" width="16.622222222222224" height="15" fill="#bf6926"/>
+<rect x="409.64444444444445" y="261" width="0.35555555555555557" height="15" fill="#933969"/>
+<text x="10" y="309" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Thalia</text>
+<text x="410" y="309" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Textbook  71.6%</text>
+<rect x="10" y="319" width="2.933333333333333" height="15" fill="#5144ac"/>
+<rect x="12.933333333333334" y="319" width="0.0" height="15" fill="#3175af"/>
+<rect x="12.933333333333334" y="319" width="286.31111111111113" height="15" fill="#007365"/>
+<rect x="299.24444444444447" y="319" width="99.28888888888889" height="15" fill="#57a695"/>
+<rect x="398.53333333333336" y="319" width="10.666666666666666" height="15" fill="#bf6926"/>
+<rect x="409.20000000000005" y="319" width="0.8" height="15" fill="#933969"/>
+<text x="10" y="367" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Erato</text>
+<text x="410" y="367" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Web  58.5%</text>
+<rect x="10" y="377" width="1.1788282447247436" height="15" fill="#5144ac"/>
+<rect x="11.178828244724743" y="377" width="0.047153129788989744" height="15" fill="#3175af"/>
+<rect x="11.225981374513733" y="377" width="102.79382293999764" height="15" fill="#007365"/>
+<rect x="114.01980431451138" y="377" width="234.11528940233407" height="15" fill="#57a695"/>
+<rect x="348.13509371684546" y="377" width="59.22433101497112" height="15" fill="#bf6926"/>
+<rect x="407.3594247318166" y="377" width="2.640575268183426" height="15" fill="#933969"/>
+<text x="10" y="425" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Melpomene</text>
+<text x="410" y="425" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Textbook  32.8%</text>
+<rect x="10" y="435" width="9.606882542717171" height="15" fill="#5144ac"/>
+<rect x="19.606882542717173" y="435" width="0.3823634842872506" height="15" fill="#3175af"/>
+<rect x="19.989246027004423" y="435" width="131.38965228820646" height="15" fill="#007365"/>
+<rect x="151.37889831521088" y="435" width="126.2755406858645" height="15" fill="#57a695"/>
+<rect x="277.6544390010754" y="435" width="127.13585852551081" height="15" fill="#bf6926"/>
+<rect x="404.7902975265862" y="435" width="5.209702473413789" height="15" fill="#933969"/>
+<text x="10" y="483" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Euterpe</text>
+<text x="410" y="483" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Wiki  41.6%</text>
+<rect x="10" y="493" width="3.8222222222222224" height="15" fill="#5144ac"/>
+<rect x="13.822222222222223" y="493" width="0.5333333333333333" height="15" fill="#3175af"/>
+<rect x="14.355555555555556" y="493" width="118.57777777777778" height="15" fill="#007365"/>
+<rect x="132.93333333333334" y="493" width="56.266666666666666" height="15" fill="#57a695"/>
+<rect x="189.2" y="493" width="166.57777777777778" height="15" fill="#bf6926"/>
+<rect x="355.77777777777777" y="493" width="54.22222222222222" height="15" fill="#933969"/>
+<text x="10" y="541" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Calliope</text>
+<text x="410" y="541" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Wiki  59.7%</text>
+<rect x="10" y="551" width="0.8888888888888888" height="15" fill="#5144ac"/>
+<rect x="10.88888888888889" y="551" width="0.0" height="15" fill="#3175af"/>
+<rect x="10.88888888888889" y="551" width="125.86666666666666" height="15" fill="#007365"/>
+<rect x="136.75555555555556" y="551" width="28.444444444444443" height="15" fill="#57a695"/>
+<rect x="165.2" y="551" width="238.84444444444443" height="15" fill="#bf6926"/>
+<rect x="404.0444444444444" y="551" width="5.955555555555556" height="15" fill="#933969"/>
+<text x="10" y="599" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Clio</text>
+<text x="410" y="599" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Wiki  39.8%</text>
+<rect x="10" y="609" width="0.5777777777777777" height="15" fill="#5144ac"/>
+<rect x="10.577777777777778" y="609" width="0.0" height="15" fill="#3175af"/>
+<rect x="10.577777777777778" y="609" width="40.53333333333333" height="15" fill="#007365"/>
+<rect x="51.11111111111111" y="609" width="56.044444444444444" height="15" fill="#57a695"/>
+<rect x="107.15555555555555" y="609" width="159.06666666666666" height="15" fill="#bf6926"/>
+<rect x="266.22222222222223" y="609" width="143.77777777777777" height="15" fill="#933969"/>
+<text x="10" y="649" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="15" font-weight="600">Tap for exact shares and sample sizes.</text>
+</svg>

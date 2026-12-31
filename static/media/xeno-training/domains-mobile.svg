@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="556" viewBox="0 0 420 556" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Weak features by domain · Base to XT</title>
+<text x="8" y="29" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="600">Weak matches by domain</text>
+<text x="10" y="57" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Base</text>
+<text x="72" y="57" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">→ XT</text>
+<text x="410" y="57" text-anchor="end" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="15" font-weight="600">Share below r = 0.25</text>
+<text x="10" y="99" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Textbooks</text>
+<text x="315" y="99" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">41.2%</text>
+<text x="407" y="99" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">30.4%</text>
+<path d="M12 114h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 114h350.20000000000005" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<path d="M12 126h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 126h258.4" stroke="#007565" stroke-width="6" opacity="1"/>
+<text x="10" y="176" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">FineWeb-Edu</text>
+<text x="315" y="176" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">35.8%</text>
+<text x="407" y="176" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">25.3%</text>
+<path d="M12 191h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 191h304.29999999999995" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<path d="M12 203h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 203h215.05" stroke="#007565" stroke-width="6" opacity="1"/>
+<text x="10" y="253" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Gutenberg</text>
+<text x="315" y="253" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">31.9%</text>
+<text x="407" y="253" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">23.5%</text>
+<path d="M12 268h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 268h271.15" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<path d="M12 280h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 280h199.75" stroke="#007565" stroke-width="6" opacity="1"/>
+<text x="10" y="330" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">FineMath</text>
+<text x="315" y="330" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">26.4%</text>
+<text x="407" y="330" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">19.3%</text>
+<path d="M12 345h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 345h224.39999999999998" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<path d="M12 357h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 357h164.05" stroke="#007565" stroke-width="6" opacity="1"/>
+<text x="10" y="407" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Code</text>
+<text x="315" y="407" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.1%</text>
+<text x="407" y="407" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">17.5%</text>
+<path d="M12 422h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 422h204.85000000000002" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<path d="M12 434h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 434h148.75" stroke="#007565" stroke-width="6" opacity="1"/>
+<text x="10" y="484" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Wikipedia</text>
+<text x="315" y="484" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">18.6%</text>
+<text x="407" y="484" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">13.1%</text>
+<path d="M12 499h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 499h158.10000000000002" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<path d="M12 511h394" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M12 511h111.35" stroke="#007565" stroke-width="6" opacity="1"/>
+</svg>

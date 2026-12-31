@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="465" viewBox="0 0 420 465" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>How reordering MMLU choices changes accuracy</title>
+<text x="8" y="29" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="600">MMLU accuracy (%)</text>
+<text x="116" y="69" text-anchor="middle" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Original</text>
+<text x="233" y="69" text-anchor="middle" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Shuffled</text>
+<text x="350" y="69" text-anchor="middle" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Numeric</text>
+<text x="8" y="111" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Base</text>
+<text x="116" y="111" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">22.81</text>
+<path d="M68 124h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M68 124h68.42999999999999" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="233" y="111" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">23.33</text>
+<path d="M185 124h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M185 124h69.99" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="350" y="111" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.04</text>
+<path d="M302 124h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M302 124h72.12" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="8" y="172" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">R2</text>
+<text x="116" y="172" text-anchor="middle" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">29.30</text>
+<path d="M68 185h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M68 185h87.9" stroke="#ae501a" stroke-width="5" opacity="1"/>
+<text x="233" y="172" text-anchor="middle" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.04</text>
+<path d="M185 185h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M185 185h72.12" stroke="#ae501a" stroke-width="5" opacity="1"/>
+<text x="350" y="172" text-anchor="middle" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.21</text>
+<path d="M302 185h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M302 185h72.63" stroke="#ae501a" stroke-width="5" opacity="1"/>
+<text x="8" y="233" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">R3</text>
+<text x="116" y="233" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">23.68</text>
+<path d="M68 246h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M68 246h71.03999999999999" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="233" y="233" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">23.33</text>
+<path d="M185 246h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M185 246h69.99" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="350" y="233" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.21</text>
+<path d="M302 246h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M302 246h72.63" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="8" y="294" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">KD1</text>
+<text x="116" y="294" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">23.16</text>
+<path d="M68 307h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M68 307h69.48" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="233" y="294" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">25.79</text>
+<path d="M185 307h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M185 307h77.37" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="350" y="294" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.21</text>
+<path d="M302 307h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M302 307h72.63" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="8" y="355" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">KD2</text>
+<text x="116" y="355" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">26.32</text>
+<path d="M68 368h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M68 368h78.96000000000001" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="233" y="355" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">22.46</text>
+<path d="M185 368h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M185 368h67.38" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="350" y="355" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.21</text>
+<path d="M302 368h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M302 368h72.63" stroke="#18243d" stroke-width="5" opacity="1"/>
+<text x="8" y="416" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">XT</text>
+<text x="116" y="416" text-anchor="middle" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">25.96</text>
+<path d="M68 429h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M68 429h77.88" stroke="#007565" stroke-width="5" opacity="1"/>
+<text x="233" y="416" text-anchor="middle" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">23.51</text>
+<path d="M185 429h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M185 429h70.53" stroke="#007565" stroke-width="5" opacity="1"/>
+<text x="350" y="416" text-anchor="middle" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.21</text>
+<path d="M302 429h96" stroke="#d5dbe6" stroke-width="5" opacity="1"/>
+<path d="M302 429h72.63" stroke="#007565" stroke-width="5" opacity="1"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="235" viewBox="0 0 780 235" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Checkpoint lineage from Base to XT. R2 and R3 were separate branches.</title>
+<path d="M44 113H152" stroke="#5144ac" stroke-width="3" opacity="1"/>
+<path d="M152 113C220 113 200 39 284 39" stroke="#ae501a" stroke-width="3" opacity="1"/>
+<path d="M152 113C220 113 200 188 284 188" stroke="#4c5870" stroke-width="3" opacity="1"/>
+<path d="M152 113H284" stroke="#5144ac" stroke-width="3" opacity="1"/>
+<path d="M284 113C386 113 373 174 456 174S533 113 615 113" stroke="#007565" stroke-width="3" opacity="1"/>
+<path d="M284 113C386 113 373 52 456 52S533 113 615 113" stroke="#5144ac" stroke-width="3" opacity="1"/>
+<path d="M615 113H737" stroke="#007565" stroke-width="3" opacity="1"/>
+<circle cx="44.00" cy="113.00" r="10" fill="#18243d" stroke="white" stroke-width="2"/>
+<text x="44" y="95" text-anchor="middle" fill="#18243d" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">Base</text>
+<circle cx="152.00" cy="113.00" r="10" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="152" y="95" text-anchor="middle" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">R1</text>
+<circle cx="284.00" cy="39.00" r="10" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="284" y="21" text-anchor="middle" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">R2</text>
+<circle cx="284.00" cy="188.00" r="10" fill="#4c5870" stroke="white" stroke-width="2"/>
+<text x="284" y="170" text-anchor="middle" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">R3</text>
+<circle cx="284.00" cy="113.00" r="10" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="284" y="95" text-anchor="middle" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">KD1</text>
+<circle cx="456.00" cy="174.00" r="10" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="456" y="156" text-anchor="middle" fill="#007565" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">KD2</text>
+<circle cx="615.00" cy="113.00" r="10" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="615" y="95" text-anchor="middle" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">50/50</text>
+<circle cx="737.00" cy="113.00" r="10" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="737" y="95" text-anchor="middle" fill="#007565" font-family="Liberation Mono,monospace" font-size="20" font-weight="600">XT</text>
+<text x="308" y="45" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Rejected</text>
+<text x="309" y="196" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">CE</text>
+<text x="458" y="39" text-anchor="middle" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">KD1 weights</text>
+<text x="456" y="209" text-anchor="middle" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Distilled</text>
+<text x="615" y="150" text-anchor="middle" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="16" font-weight="600">Merge</text>
+</svg>

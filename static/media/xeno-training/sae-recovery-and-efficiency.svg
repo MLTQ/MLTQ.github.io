@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="490" viewBox="0 0 840 490" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Where did the weak matches shrink?</title>
+<text x="18" y="35" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="600">Where did the weak matches shrink?</text>
+<text x="18" y="68" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="400">Share of features below r = 0.25, grouped by strongest domain</text>
+<path d="M18 90H822" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<path d="M192.0 145V453" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="192.0" y="132" text-anchor="middle" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="16" font-weight="600">0%</text>
+<path d="M300.5 145V453" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="300.5" y="132" text-anchor="middle" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="16" font-weight="600">10%</text>
+<path d="M409.0 145V453" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="409.0" y="132" text-anchor="middle" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="16" font-weight="600">20%</text>
+<path d="M517.5 145V453" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="517.5" y="132" text-anchor="middle" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="16" font-weight="600">30%</text>
+<path d="M626.0 145V453" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="626.0" y="132" text-anchor="middle" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="16" font-weight="600">40%</text>
+<text x="812" y="132" text-anchor="end" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Change</text>
+<text x="18" y="182" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="19" font-weight="600">Textbooks</text>
+<path d="M521.8399999999999 176H639.02" stroke="#d5dbe6" stroke-width="6" opacity="1"/>
+<circle cx="521.84" cy="176.00" r="8" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="639.02" cy="176.00" r="8" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="508.8399999999999" y="182" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">30.4</text>
+<text x="652.02" y="182" text-anchor="start" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">41.2</text>
+<text x="820" y="182" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">−10.8 pp</text>
+<text x="18" y="232" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="19" font-weight="600">FineWeb-Edu</text>
+<path d="M466.505 226H580.43" stroke="#d5dbe6" stroke-width="6" opacity="1"/>
+<circle cx="466.50" cy="226.00" r="8" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="580.43" cy="226.00" r="8" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="453.505" y="232" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">25.3</text>
+<text x="593.43" y="232" text-anchor="start" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">35.8</text>
+<text x="820" y="232" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">−10.5 pp</text>
+<text x="18" y="282" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="19" font-weight="600">Gutenberg</text>
+<path d="M446.975 276H538.115" stroke="#d5dbe6" stroke-width="6" opacity="1"/>
+<circle cx="446.98" cy="276.00" r="8" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="538.12" cy="276.00" r="8" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="433.975" y="282" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">23.5</text>
+<text x="551.115" y="282" text-anchor="start" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">31.9</text>
+<text x="820" y="282" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">−8.4 pp</text>
+<text x="18" y="332" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="19" font-weight="600">FineMath</text>
+<path d="M401.405 326H478.44" stroke="#d5dbe6" stroke-width="6" opacity="1"/>
+<circle cx="401.40" cy="326.00" r="8" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="478.44" cy="326.00" r="8" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="388.405" y="332" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">19.3</text>
+<text x="491.44" y="332" text-anchor="start" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">26.4</text>
+<text x="820" y="332" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">−7.1 pp</text>
+<text x="18" y="382" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="19" font-weight="600">Code</text>
+<path d="M381.875 376H453.485" stroke="#d5dbe6" stroke-width="6" opacity="1"/>
+<circle cx="381.88" cy="376.00" r="8" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="453.49" cy="376.00" r="8" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="368.875" y="382" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">17.5</text>
+<text x="466.485" y="382" text-anchor="start" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">24.1</text>
+<text x="820" y="382" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">−6.6 pp</text>
+<text x="18" y="432" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="19" font-weight="600">Wikipedia</text>
+<path d="M334.135 426H393.81" stroke="#d5dbe6" stroke-width="6" opacity="1"/>
+<circle cx="334.13" cy="426.00" r="8" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="393.81" cy="426.00" r="8" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="321.135" y="432" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">13.1</text>
+<text x="406.81" y="432" text-anchor="start" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">18.6</text>
+<text x="820" y="432" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">−5.5 pp</text>
+<circle cx="328.00" cy="472.00" r="8" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="344" y="478" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Base</text>
+<circle cx="488.00" cy="472.00" r="8" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="504" y="478" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Choir XT</text>
+</svg>
