@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="500" height="948" viewBox="0 0 500 948" fill="none" stroke-linecap="round"><defs><g id="plots"><title>Stretching one breath versus restarting the core</title>
+<text x="16" y="42" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="24" font-weight="600">One long run or two short ones?</text>
+<text x="16" y="74" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="400">All 3,490 positions  /  NLL in nats  ↓</text>
+<path d="M16 96h448" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<text x="534" y="42" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="24" font-weight="600">Seven-task accuracy</text>
+<text x="534" y="74" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="400">Change from four passes, percentage points  ↑</text>
+<path d="M534 96h448" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<path d="M499 16V455" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="16" y="126" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Native · 4 passes</text>
+<text x="458" y="126" text-anchor="end" fill="#18243d" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.78859</text>
+<path d="M16 141h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="151.25" cy="141.00" r="7" fill="#18243d" stroke="white" stroke-width="2"/>
+<text x="16" y="185" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Euler · 8 passes</text>
+<text x="458" y="185" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79489</text>
+<path d="M16 200h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="336.89" cy="200.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="16" y="244" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Euler · 12 passes</text>
+<text x="458" y="244" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79847</text>
+<path d="M16 259h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="442.38" cy="259.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="16" y="303" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen · 4 + 4</text>
+<text x="458" y="303" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.78732</text>
+<path d="M16 318h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="113.83" cy="318.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="16" y="362" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen · 4 + 4 + 4</text>
+<text x="458" y="362" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.78703</text>
+<path d="M16 377h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="105.28" cy="377.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="16" y="421" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Soft V · 4 + 4</text>
+<text x="458" y="421" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.78424</text>
+<path d="M16 436h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="23.07" cy="436.00" r="7" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="534" y="126" text-anchor="start" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">Trunk   /   baseline 49.09%</text>
+<path d="M809 136v128" stroke="#18243d" stroke-width="1" opacity="1"/>
+<text x="534" y="165" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Euler 8</text>
+<path d="M809 159h-20.6" stroke="#ae501a" stroke-width="7" opacity="1"/>
+<circle cx="788.40" cy="159.00" r="6" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="978" y="165" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">-0.10</text>
+<text x="534" y="207" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 128</text>
+<path d="M809 201h59.739999999999995" stroke="#5144ac" stroke-width="7" opacity="1"/>
+<circle cx="868.74" cy="201.00" r="6" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="978" y="207" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">+0.29</text>
+<text x="534" y="249" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 4</text>
+<path d="M809 243h65.92" stroke="#007565" stroke-width="7" opacity="1"/>
+<circle cx="874.92" cy="243.00" r="6" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="978" y="249" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">+0.32</text>
+<text x="534" y="300" text-anchor="start" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="17" font-weight="600">Nine Muses   /   baseline 48.64%</text>
+<path d="M809 310v128" stroke="#18243d" stroke-width="1" opacity="1"/>
+<text x="534" y="339" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Euler 8</text>
+<path d="M809 333h-103.0" stroke="#ae501a" stroke-width="7" opacity="1"/>
+<circle cx="706.00" cy="333.00" r="6" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="978" y="339" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">-0.50</text>
+<text x="534" y="381" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 128</text>
+<path d="M809 375h0.0" stroke="#5144ac" stroke-width="7" opacity="1"/>
+<circle cx="809.00" cy="375.00" r="6" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="978" y="381" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">+0.00</text>
+<text x="534" y="423" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 4</text>
+<path d="M809 417h88.58" stroke="#007565" stroke-width="7" opacity="1"/>
+<circle cx="897.58" cy="417.00" r="6" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="978" y="423" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">+0.43</text>
+</g></defs><svg y="0" width="500" height="464" viewBox="0 0 496 464" overflow="hidden"><use xlink:href="#plots"/></svg><svg y="484" width="500" height="464" viewBox="504 0 496 464" overflow="hidden"><use xlink:href="#plots"/></svg></svg>

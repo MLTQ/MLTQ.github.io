@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Offline loss on the base model and live throughput on the chat model</title>
+<text x="16" y="42" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="24" font-weight="600">Base XT   /   offline replay</text>
+<text x="16" y="74" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="400">1,448 held-out tokens  ·  NLL in nats  ↓</text>
+<path d="M16 96h448" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<text x="534" y="42" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="24" font-weight="600">XT Chat   /   live decode</text>
+<text x="534" y="74" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="400">RTX 4090  ·  greedy tokens per second  ↑</text>
+<path d="M534 96h448" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<path d="M499 16V454" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="16" y="126" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Muse entropy</text>
+<text x="458" y="126" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79236</text>
+<path d="M16 141h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="47.82" cy="141.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="16" y="185" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Native 4</text>
+<text x="458" y="185" text-anchor="end" fill="#18243d" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79372</text>
+<path d="M16 200h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="168.05" cy="200.00" r="7" fill="#18243d" stroke="white" stroke-width="2"/>
+<text x="16" y="244" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 8</text>
+<text x="458" y="244" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79519</text>
+<path d="M16 259h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="298.00" cy="259.00" r="7" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="16" y="303" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 12</text>
+<text x="458" y="303" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79483</text>
+<path d="M16 318h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="266.17" cy="318.00" r="7" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="16" y="362" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 16</text>
+<text x="458" y="362" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79553</text>
+<path d="M16 377h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="328.05" cy="377.00" r="7" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="16" y="421" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Top-two gap</text>
+<text x="458" y="421" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79629</text>
+<path d="M16 436h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="395.24" cy="436.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="534" y="126" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Native 4</text>
+<text x="976" y="126" text-anchor="end" fill="#18243d" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">72.4</text>
+<path d="M534 141h442" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<path d="M534 141h426.7362666666666" stroke="#18243d" stroke-width="6" opacity="1"/>
+<text x="534" y="185" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Muse · cap 8</text>
+<text x="976" y="185" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">52.2</text>
+<path d="M534 200h442" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<path d="M534 200h307.4552" stroke="#007565" stroke-width="6" opacity="1"/>
+<text x="534" y="244" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Muse · cap 12</text>
+<text x="976" y="244" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">45.0</text>
+<path d="M534 259h442" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<path d="M534 259h265.1410666666667" stroke="#007565" stroke-width="6" opacity="1"/>
+<text x="534" y="303" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 8</text>
+<text x="976" y="303" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">41.1</text>
+<path d="M534 318h442" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<path d="M534 318h242.39280000000005" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<text x="534" y="362" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Gap · cap 12</text>
+<text x="976" y="362" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">39.7</text>
+<path d="M534 377h442" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<path d="M534 377h233.78853333333333" stroke="#ae501a" stroke-width="6" opacity="1"/>
+<text x="534" y="421" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen 12</text>
+<text x="976" y="421" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">29.1</text>
+<path d="M534 436h442" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<path d="M534 436h171.20133333333334" stroke="#5144ac" stroke-width="6" opacity="1"/>
+<path d="M16 484H984" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<text x="17" y="515" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Rank 256   /   depth assigned after four passes</text>
+<text x="983" y="515" text-anchor="end" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Rank 4   /   gate checked at each exit</text>
+</svg>

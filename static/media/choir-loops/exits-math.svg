@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="492" viewBox="0 0 840 492" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Math routing decisions across three exits</title>
+<text x="16" y="41" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="31" font-weight="600">Math</text>
+<text x="824" y="41" text-anchor="end" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="600">5.48 passes per token</text>
+<path d="M16 65H824 M16 438H824" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<path d="M18 141.00C260 141.00 308 85.45 528 85.45" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 143.00C260 143.00 308 86.69 528 86.69" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 145.00C260 145.00 308 87.93 528 87.93" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 146.99C260 146.99 308 89.16 528 89.16" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 148.99C260 148.99 308 90.40 528 90.40" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 150.99C260 150.99 308 91.64 528 91.64" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 152.99C260 152.99 308 92.88 528 92.88" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 154.99C260 154.99 308 94.12 528 94.12" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 156.98C260 156.98 308 95.36 528 95.36" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 158.98C260 158.98 308 96.60 528 96.60" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 160.98C260 160.98 308 97.84 528 97.84" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 162.98C260 162.98 308 99.08 528 99.08" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 164.98C260 164.98 308 100.31 528 100.31" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 166.97C260 166.97 308 101.55 528 101.55" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 168.97C260 168.97 308 102.79 528 102.79" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 170.97C260 170.97 308 104.03 528 104.03" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 172.97C260 172.97 308 105.27 528 105.27" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 174.97C260 174.97 308 106.51 528 106.51" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 176.96C260 176.96 308 107.75 528 107.75" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 178.96C260 178.96 308 108.99 528 108.99" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 180.96C260 180.96 308 110.22 528 110.22" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 182.96C260 182.96 308 111.46 528 111.46" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 184.96C260 184.96 308 112.70 528 112.70" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 186.96C260 186.96 308 113.94 528 113.94" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 188.95C260 188.95 308 115.18 528 115.18" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 190.95C260 190.95 308 116.42 528 116.42" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 192.95C260 192.95 308 117.66 528 117.66" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 194.95C260 194.95 308 118.90 528 118.90" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 196.95C260 196.95 308 120.13 528 120.13" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 198.94C260 198.94 308 121.37 528 121.37" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 200.94C260 200.94 308 122.61 528 122.61" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 202.94C260 202.94 308 123.85 528 123.85" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 204.94C260 204.94 308 125.09 528 125.09" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 206.94C260 206.94 308 126.33 528 126.33" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 208.93C260 208.93 308 127.57 528 127.57" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 210.93C260 210.93 308 128.81 528 128.81" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 212.93C260 212.93 308 130.04 528 130.04" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 214.93C260 214.93 308 131.28 528 131.28" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 216.93C260 216.93 308 132.52 528 132.52" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 218.92C260 218.92 308 133.76 528 133.76" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 220.92C260 220.92 308 135.00 528 135.00" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 222.92C260 222.92 308 136.24 528 136.24" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 224.92C260 224.92 308 137.48 528 137.48" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 226.92C260 226.92 308 138.72 528 138.72" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 228.91C260 228.91 308 139.96 528 139.96" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 230.91C260 230.91 308 141.19 528 141.19" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 232.91C260 232.91 308 142.43 528 142.43" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 234.91C260 234.91 308 143.67 528 143.67" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 236.91C260 236.91 308 144.91 528 144.91" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 238.90C260 238.90 308 146.15 528 146.15" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 240.90C260 240.90 308 147.39 528 147.39" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 242.90C260 242.90 308 148.63 528 148.63" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 244.90C260 244.90 308 149.87 528 149.87" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 246.90C260 246.90 308 151.10 528 151.10" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 248.89C260 248.89 308 152.34 528 152.34" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 250.89C260 250.89 308 153.58 528 153.58" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 252.89C260 252.89 308 154.82 528 154.82" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 254.89C260 254.89 308 156.06 528 156.06" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 256.89C260 256.89 308 157.30 528 157.30" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 258.88C260 258.88 308 158.54 528 158.54" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 260.88C260 260.88 308 159.78 528 159.78" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 262.88C260 262.88 308 161.01 528 161.01" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 264.88C260 264.88 308 162.25 528 162.25" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 266.88C260 266.88 308 163.49 528 163.49" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 268.88C260 268.88 308 164.73 528 164.73" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 270.87C260 270.87 308 165.97 528 165.97" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 272.87C260 272.87 308 167.21 528 167.21" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 274.87C260 274.87 308 168.45 528 168.45" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 276.87C260 276.87 308 169.69 528 169.69" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 278.87C260 278.87 308 170.92 528 170.92" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 280.86C260 280.86 308 172.16 528 172.16" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 282.86C260 282.86 308 173.40 528 173.40" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 284.86C260 284.86 308 174.64 528 174.64" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 286.86C260 286.86 308 175.88 528 175.88" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 288.86C260 288.86 308 177.12 528 177.12" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 290.85C260 290.85 308 178.36 528 178.36" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 292.85C260 292.85 308 179.60 528 179.60" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 294.85C260 294.85 308 180.84 528 180.84" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 296.85C260 296.85 308 182.07 528 182.07" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 298.85C260 298.85 308 183.31 528 183.31" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 300.84C260 300.84 308 184.55 528 184.55" stroke="#5144ac" stroke-width="1.4" opacity="0.83"/>
+<text x="560" y="139" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="40" font-weight="600">72.7%</text>
+<text x="820" y="137" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="600">4 passes</text>
+<text x="562" y="167" text-anchor="start" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">279 exits</text>
+<path d="M18 300.84C260 300.84 308 238.92 528 238.92" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 302.79C260 302.79 308 240.13 528 240.13" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 304.74C260 304.74 308 241.34 528 241.34" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 306.69C260 306.69 308 242.55 528 242.55" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 308.64C260 308.64 308 243.75 528 243.75" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 310.58C260 310.58 308 244.96 528 244.96" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 312.53C260 312.53 308 246.17 528 246.17" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 314.48C260 314.48 308 247.38 528 247.38" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 316.43C260 316.43 308 248.58 528 248.58" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 318.38C260 318.38 308 249.79 528 249.79" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 320.32C260 320.32 308 251.00 528 251.00" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 322.27C260 322.27 308 252.21 528 252.21" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 324.22C260 324.22 308 253.42 528 253.42" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 326.17C260 326.17 308 254.62 528 254.62" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 328.11C260 328.11 308 255.83 528 255.83" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 330.06C260 330.06 308 257.04 528 257.04" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 332.01C260 332.01 308 258.25 528 258.25" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 333.96C260 333.96 308 259.45 528 259.45" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 335.91C260 335.91 308 260.66 528 260.66" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 337.85C260 337.85 308 261.87 528 261.87" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 339.80C260 339.80 308 263.08 528 263.08" stroke="#007565" stroke-width="1.4" opacity="0.83"/>
+<text x="560" y="255" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="40" font-weight="600">17.7%</text>
+<text x="820" y="253" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="600">8 passes</text>
+<text x="562" y="283" text-anchor="start" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">68 exits</text>
+<path d="M18 339.80C260 339.80 308 360.43 528 360.43" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 341.73C260 341.73 308 361.62 528 361.62" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 343.66C260 343.66 308 362.82 528 362.82" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 345.58C260 345.58 308 364.01 528 364.01" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 347.51C260 347.51 308 365.21 528 365.21" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 349.44C260 349.44 308 366.40 528 366.40" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 351.36C260 351.36 308 367.60 528 367.60" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 353.29C260 353.29 308 368.79 528 368.79" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 355.22C260 355.22 308 369.99 528 369.99" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 357.15C260 357.15 308 371.18 528 371.18" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 359.07C260 359.07 308 372.38 528 372.38" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<path d="M18 361.00C260 361.00 308 373.57 528 373.57" stroke="#ae501a" stroke-width="1.4" opacity="0.83"/>
+<text x="560" y="371" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="40" font-weight="600">9.6%</text>
+<text x="820" y="369" text-anchor="end" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="600">12 passes</text>
+<text x="562" y="399" text-anchor="start" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">37 exits</text>
+<text x="16" y="475" text-anchor="start" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">384 decisions  /  XT Chat</text>
+<text x="824" y="475" text-anchor="end" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">Initial threshold 0.78</text>
+</svg>

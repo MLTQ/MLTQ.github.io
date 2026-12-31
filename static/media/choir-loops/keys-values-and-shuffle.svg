@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Key and value drift by layer and the cost of freezing the cache</title>
+<text x="16" y="42" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="24" font-weight="600">How far did the cache move?</text>
+<text x="16" y="74" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="400">Breath 1 to 2  /  drift = 1 − cosine similarity</text>
+<path d="M16 96h448" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<text x="534" y="42" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="24" font-weight="600">What if we freeze it?</text>
+<text x="534" y="74" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="400">Within four passes  /  added NLL in nats  ↓</text>
+<path d="M534 96h448" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<path d="M499 16V479" stroke="#d5dbe6" stroke-width="1" opacity="1"/>
+<text x="18" y="130" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Layer</text>
+<text x="107" y="130" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Keys</text>
+<text x="296" y="130" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Values</text>
+<text x="412" y="130" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Ratio</text>
+<text x="18" y="170" text-anchor="start" fill="#18243d" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">L2</text>
+<path d="M121.34200000000007 164H313.5820000000007" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<circle cx="121.34" cy="164.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="313.58" cy="164.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="461" y="170" text-anchor="end" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">4.2×</text>
+<text x="18" y="226" text-anchor="start" fill="#18243d" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">L3</text>
+<path d="M111.55199999999917 220H305.038" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<circle cx="111.55" cy="220.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="305.04" cy="220.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="461" y="226" text-anchor="end" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">4.8×</text>
+<text x="18" y="282" text-anchor="start" fill="#18243d" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">L4</text>
+<path d="M146.08400000000012 276H283.85599999999954" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<circle cx="146.08" cy="276.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="283.86" cy="276.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="461" y="282" text-anchor="end" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">2.6×</text>
+<text x="18" y="338" text-anchor="start" fill="#18243d" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">L5</text>
+<path d="M130.77600000000064 332H321.59199999999976" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<circle cx="130.78" cy="332.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="321.59" cy="332.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="461" y="338" text-anchor="end" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">3.7×</text>
+<text x="18" y="394" text-anchor="start" fill="#18243d" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">L6</text>
+<path d="M139.85400000000078 388H306.2840000000002" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<circle cx="139.85" cy="388.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="306.28" cy="388.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="461" y="394" text-anchor="end" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">3.1×</text>
+<text x="18" y="450" text-anchor="start" fill="#18243d" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">L7</text>
+<path d="M146.08400000000012 444H296.31600000000014" stroke="#d5dbe6" stroke-width="4" opacity="1"/>
+<circle cx="146.08" cy="444.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<circle cx="296.32" cy="444.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="461" y="450" text-anchor="end" fill="#4c5870" font-family="Liberation Mono,monospace" font-size="18" font-weight="600">2.8×</text>
+<text x="534" y="134" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Freeze keys</text>
+<text x="976" y="134" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">+0.155</text>
+<path d="M534 149h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="697.12" cy="149.00" r="7" fill="#007565" stroke="white" stroke-width="2"/>
+<text x="534" y="192" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Freeze both</text>
+<text x="976" y="192" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">+0.305</text>
+<path d="M534 207h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="854.98" cy="207.00" r="7" fill="#5144ac" stroke="white" stroke-width="2"/>
+<text x="534" y="250" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Freeze values</text>
+<text x="976" y="250" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">+0.397</text>
+<path d="M534 265h442" stroke="#d5dbe6" stroke-width="3" opacity="1"/>
+<circle cx="951.80" cy="265.00" r="7" fill="#ae501a" stroke="white" stroke-width="2"/>
+<text x="534" y="317" text-anchor="start" fill="#18243d" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="600">Between two breaths</text>
+<text x="534" y="345" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="400">Eight passes, rank 4  /  corpus NLL  ↓</text>
+<text x="534" y="389" text-anchor="start" fill="#ae501a" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Separate cache</text>
+<text x="978" y="389" text-anchor="end" fill="#ae501a" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.79386</text>
+<text x="534" y="428" text-anchor="start" fill="#5144ac" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen cache</text>
+<text x="978" y="428" text-anchor="end" fill="#5144ac" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.78862</text>
+<text x="534" y="467" text-anchor="start" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="18" font-weight="600">Frozen keys · 50% values</text>
+<text x="978" y="467" text-anchor="end" fill="#007565" font-family="Liberation Mono,monospace" font-size="19" font-weight="600">1.78651</text>
+<path d="M16 498H984" stroke="#d5dbe6" stroke-width="1.5" opacity="1"/>
+<text x="17" y="529" text-anchor="start" fill="#4c5870" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">Mean drift     K  0.00402     V  0.01368</text>
+<text x="983" y="529" text-anchor="end" fill="#007565" font-family="Arial,Liberation Sans,sans-serif" font-size="17" font-weight="600">All six layers attend to the full context.</text>
+</svg>
