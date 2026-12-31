@@ -36,6 +36,7 @@ custom_header: true
 <a href="#scorecard">Scorecard</a>
 <a href="#implications">Implications</a>
 <a href="#try-it">Try it</a>
+<a href="#addendum">Addendum</a>
 </nav>
 
 <aside class="mb-findings" aria-label="Key findings">
@@ -512,6 +513,194 @@ autobrane-ctl loop-set inkling 6 --breath 3 --beta 0.30 --kv-share frozen --rank
 autobrane-ctl loop-set inkling 12 --breath 3 --beta 0.30 --kv-share frozen --rank 4 --funnel 3.0
 &#10;# 3) Inspect live GPU exit counts &amp; average passes per token:
 autobrane-ctl loop inkling</code></pre>
+
+<h2 class="xb-section" id="addendum"><span>08</span>Addendum: what if we partially unfreeze the memory?</h2>
+
+<p>Right after publishing the first draft, a natural follow-up came up: freezing all 16 full-context heads after Cycle 1 eliminated KV cache holes and cut extra VRAM by 69%, <strong>but shouldn’t some small fraction of memory still update on later cycles?</strong></p>
+
+<p>To test that cleanly, we separated each full-context attention head into its two halves: <strong>Keys</strong> (the index queries match against—<em>where</em> to look) and <strong>Values</strong> (the payload returned once matched—<em>what</em> a token concludes). Running clean separate-KV ablations at six passes with the rank-four bridge across all 3,472 tokens split the two halves sharply:</p>
+
+<div class="xb-table" tabindex="0" role="region" aria-label="Separate-KV Keys vs Values partial unfreezing attribution on 3,472 tokens">
+<table>
+<caption>Clean separate-KV attribution (6×, rank-4 bridge, 3,472 tokens; lower NLL is better)</caption>
+<thead>
+<tr>
+  <th scope="col">What updates in Cycle 2</th>
+  <th scope="col" class="num">Train NLL</th>
+  <th scope="col" class="num">Held-out Test NLL</th>
+  <th scope="col" class="num">All NLL</th>
+  <th scope="col" class="num">Δ vs. All-Frozen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th scope="row">Nothing (<code>all frozen</code>)</th>
+  <td class="num">1.17388</td>
+  <td class="num">1.23393</td>
+  <td class="num">1.19790</td>
+  <td class="num">0.00000</td>
+</tr>
+<tr>
+  <th scope="row"><strong>Keys only</strong> (all 16 Keys unfrozen, all Values frozen)</th>
+  <td class="num">1.17666</td>
+  <td class="num">1.23626</td>
+  <td class="num">1.20050</td>
+  <td class="num">+0.00260</td>
+</tr>
+<tr class="hi">
+  <th scope="row"><strong>Values only</strong> (all 16 Keys frozen, all Values unfrozen)</th>
+  <td class="num">1.17089</td>
+  <td class="num">1.23003</td>
+  <td class="num">1.19454</td>
+  <td class="num"><strong>−0.00335</strong></td>
+</tr>
+<tr class="hi">
+  <th scope="row"><strong>1 Value head only</strong> (<code>L11 Head 5</code> V-only · 1/32 of KV)</th>
+  <td class="num">1.16822</td>
+  <td class="num">1.23305</td>
+  <td class="num">1.19415</td>
+  <td class="num"><strong>−0.00375</strong></td>
+</tr>
+<tr>
+  <th scope="row">1 Key head only (<code>L11 Head 5</code> K-only, control)</th>
+  <td class="num">1.17425</td>
+  <td class="num">1.23372</td>
+  <td class="num">1.19804</td>
+  <td class="num">+0.00014</td>
+</tr>
+<tr>
+  <th scope="row">Everything (<code>all unfrozen</code>, full dense separate KV)</th>
+  <td class="num">1.16891</td>
+  <td class="num">1.23009</td>
+  <td class="num">1.19338</td>
+  <td class="num">−0.00452</td>
+</tr>
+<tr class="hi">
+  <th scope="row"><strong>Top-8 Values</strong> (all Keys frozen · ranked on train)</th>
+  <td class="num">1.16711</td>
+  <td class="num">1.22914</td>
+  <td class="num">1.19192</td>
+  <td class="num"><strong>−0.00597</strong></td>
+</tr>
+<tr class="hi">
+  <th scope="row"><strong>Top-8 K+V</strong> (50% of KV · ranked on train)</th>
+  <td class="num">1.16615</td>
+  <td class="num"><strong>1.22698</strong></td>
+  <td class="num"><strong>1.19048</strong></td>
+  <td class="num"><strong>−0.00742</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>The division of labor is stark: <strong>Keys are an immutable address book; Values are editable working notes.</strong> Unfreezing Keys alone strictly hurt both training and held-out error (<code>+0.00260</code>). Unfreezing <strong>just one Value head</strong>—<code>L11 Head 5</code>, 3.1% of the full-context cache—cut error by <code>−0.00375</code>, beating all 16 Values unfrozen together, while unfreezing Layer 11’s Values alone beat full dense separate-KV on held-out test (<code>1.22898</code> vs. <code>1.23009</code>).</p>
+
+<h3>Letting a sparse optimizer pick the fraction at +0 MiB VRAM</h3>
+
+<p>To keep partial unfreezing compatible with our zero-VRAM early-exit token funnel (zero extra cache and zero KV holes), we added a per-head soft in-place blend knob <code>α ∈ [0, 1]</code> to every Key and Value head in Cycle 1’s cache—<code>slot ← (1 − α) · Cycle1 + α · CycleN</code>—and ran L1-penalized coordinate descent over all 32 scalars (16 Keys + 16 Values) strictly on the 18 training prompts.</p>
+
+<p>Given zero prior bias between Keys and Values, the optimizer snapped <strong>15 of 16 Key weights straight to 0.0</strong> and selected <strong>6 of 16 Value heads</strong> (<code>L11 H5: 1.0</code>, <code>L17 H1: 1.0</code>, <code>L11 H7: 0.65</code>, <code>L17 H4: 0.65</code>, <code>L11 H2: 0.20</code>, <code>L17 H7: 0.20</code>—an effective <strong>11.6%</strong> of the cache). Zeroing its single remaining Key (<code>L17 H6</code>) to pure <code>K = 0</code> V-only actually <em>improved</em> both held-out test (<code>1.23033</code> vs. <code>1.23051</code>; overall <code>1.19062</code>, <code>Δ = −0.00728</code>) and zero-shot 9-pass transfer (<code>1.19262</code> vs. all-frozen 9× <code>1.20051</code>, <code>Δ = −0.00790</code>—beating dense separate-KV 6× at <strong>+0 MiB</strong> extra memory).</p>
+
+<h3>520-question MC &amp; live 9× funnel decode: soft 50/50 Value blending</h3>
+
+<p>Testing those zero-VRAM Value-update modes on 520 multiple-choice questions and live inside the CUDA-conditional <code>Live Funnel 9× (r=4, τ=3.5)</code> uncovered one more surprise: <strong>you don’t even need a per-head mask—a single uniform 50/50 Value blend with all Keys frozen (<code>α_K = 0, α_V = 0.50</code>) beat hard <code>α = 1.0</code> overwrites on both MC and Python coding.</strong></p>
+
+<div class="xb-table" tabindex="0" role="region" aria-label="Downstream MC and live 9x funnel benchmarks for zero-VRAM partial Value unfreezing">
+<table>
+<caption>Zero-VRAM in-place Value unfreezing (<code>r=4</code>, <code>+0 MiB</code> vs. all-frozen · RTX 4090)</caption>
+<thead>
+<tr>
+  <th scope="col">Configuration</th>
+  <th scope="col" class="num">MMLU-320</th>
+  <th scope="col" class="num">ARC-200</th>
+  <th scope="col" class="num">520q Total</th>
+  <th scope="col" class="num">Live 9× Decode</th>
+  <th scope="col" class="num">GSM8K</th>
+  <th scope="col" class="num">MBPP</th>
+  <th scope="col" class="num">JSON (8)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th scope="row"><code>All-Frozen 6×</code> (baseline)</th>
+  <td class="num">62.81%</td>
+  <td class="num">91.00%</td>
+  <td class="num">73.65% (383)</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr>
+  <th scope="row"><code>Sparse-32 Fit 6×</code> (+0 MiB)</th>
+  <td class="num"><strong>64.69%</strong></td>
+  <td class="num">89.00%</td>
+  <td class="num">74.04% (385)</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr class="hi">
+  <th scope="row"><code>Soft V-only 50/50 6×</code> (<code>α_K=0, α_V=0.50</code>) ★</th>
+  <td class="num"><strong>64.38%</strong></td>
+  <td class="num"><strong>91.50%</strong></td>
+  <td class="num"><strong>74.81% (389)</strong></td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+  <td class="num">—</td>
+</tr>
+<tr>
+  <th scope="row"><code>All-Frozen 9×</code> + Live Funnel 9×</th>
+  <td class="num">63.75%</td>
+  <td class="num">90.50%</td>
+  <td class="num">74.04% (385)</td>
+  <td class="num">85.5 t/s</td>
+  <td class="num">29/30</td>
+  <td class="num"><strong>20/30</strong></td>
+  <td class="num"><strong>8/8</strong></td>
+</tr>
+<tr>
+  <th scope="row"><code>Sparse V-only 9×</code> (<code>α=1.0</code> on H5/H1, all 3 passes)</th>
+  <td class="num">61.88%</td>
+  <td class="num">91.00%</td>
+  <td class="num">73.08% (380)</td>
+  <td class="num">86.4 t/s</td>
+  <td class="num"><strong>30/30</strong></td>
+  <td class="num">17/30</td>
+  <td class="num"><strong>8/8</strong></td>
+</tr>
+<tr>
+  <th scope="row"><code>Sparse V-only 9×</code> (anchor-safe LD2 passes 1–2 only)</th>
+  <td class="num"><strong>64.38%</strong></td>
+  <td class="num">89.50%</td>
+  <td class="num">74.04% (385)</td>
+  <td class="num">78.7 t/s</td>
+  <td class="num">29/30</td>
+  <td class="num">19/30</td>
+  <td class="num">7/8</td>
+</tr>
+<tr class="hi">
+  <th scope="row"><code>Soft V-only 50/50 9×</code> (<code>α_K=0, α_V=0.50</code>)* ★</th>
+  <td class="num"><strong>64.06%</strong></td>
+  <td class="num">90.50%</td>
+  <td class="num"><strong>74.23% (386)</strong></td>
+  <td class="num"><strong>87.1 t/s</strong></td>
+  <td class="num">29/30</td>
+  <td class="num"><strong>20/30</strong></td>
+  <td class="num"><strong>8/8</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p><small>*For <code>Soft V-only 50/50 9×</code>, MC scores use anchor-safe passes 1–2 only (<code>pm=6</code>, leaving Pass 0’s TQ4 quantization anchor untouched; touching the anchor dipped 9× MMLU to 62.81%), while live 9× decode used all three passes (<code>pm=7</code>, averaging 83.2% Breath-1 exit on JSON and 4.84–5.37 passes overall).</small></p>
+
+<aside class="mb-note is-teal">
+<b>The honest catch with in-place Value updates:</b>
+Because an in-place update writes back into Cycle 1’s slot, Token <em>t+1</em>’s first cycle reads Token <em>t</em>’s refined Cycle-2/3 Value. Hard <code>α = 1.0</code> overwrites on <code>L11 H5</code> recovered 30/30 on GSM8K but dropped MBPP from 20/30 to 17/30. Soft 50/50 Value blending eliminated the MBPP drop (20/30 at 87.1 tok/s, 8/8 JSON, and our highest 6× MC score at 389/520) and kept the 48K needle clean (<code>COBALT-8834</code>), but still introduced a double-echo on the 16K needle (<code>ZIRCON-7491ZIRCON-7491</code>). Keeping a tiny separate Value-only buffer for just 1–4 heads (~17–68 MiB)—or staying all-frozen when strict EOS cleanliness matters most—avoids that cross-breath feedback completely.
+</aside>
 
 <h3>Companion posts</h3>
 
